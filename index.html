@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#0f1014" id="meta-theme" />
+  <meta name="theme-color" content="#0b0c10" id="meta-theme" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>Studydoro</title>
@@ -11,47 +11,51 @@
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
   <style>
     :root {
-      --bg: #0f1014;
-      --surface: #171920;
-      --surface-2: #21242e;
-      --border: #2a2e3b;
-      --text: #f4f5f8;
-      --text-muted: #8b90a0;
+      --bg: #0b0c10;
+      --surface: #14161e;
+      --surface-2: #1d202b;
+      --border: #272b38;
+      --text: #f4f6fb;
+      --text-muted: #8a90a2;
       --accent: #ff6b1a;
-      --accent-soft: rgba(255, 107, 26, 0.16);
+      --active-color: #ff6b1a;
       --break: #22c55e;
       --danger: #ef4444;
-      --ring-track: #262934;
-      --play-bg: #f4f5f8;
-      --play-fg: #0f1014;
-      --heat-0: #1d2028;
+      --ring-track: #222532;
+      --tick-color: rgba(255, 255, 255, 0.14);
+      --tick-major: rgba(255, 255, 255, 0.34);
+      --play-bg: #f4f6fb;
+      --play-fg: #0b0c10;
+      --heat-0: #1a1d26;
       --heat-1: #4a2a19;
       --heat-2: #8a3f17;
       --heat-3: #cc5716;
       --heat-4: #ff6b1a;
-      --shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.48);
     }
 
     [data-theme="light"] {
-      --bg: #f5f6fa;
+      --bg: #f3f5f9;
       --surface: #ffffff;
-      --surface-2: #eceff5;
-      --border: #dde1ea;
-      --text: #14161e;
-      --text-muted: #656c7d;
+      --surface-2: #eaedf4;
+      --border: #dce1ec;
+      --text: #12151f;
+      --text-muted: #646c80;
       --accent: #ea580c;
-      --accent-soft: rgba(234, 88, 12, 0.12);
+      --active-color: #ea580c;
       --break: #16a34a;
       --danger: #dc2626;
-      --ring-track: #e1e5ee;
-      --play-bg: #14161e;
+      --ring-track: #e1e6f0;
+      --tick-color: rgba(18, 21, 31, 0.14);
+      --tick-major: rgba(18, 21, 31, 0.32);
+      --play-bg: #12151f;
       --play-fg: #ffffff;
-      --heat-0: #e7eaf0;
+      --heat-0: #e5e9f2;
       --heat-1: #fed7aa;
       --heat-2: #fdba74;
       --heat-3: #f97316;
       --heat-4: #c2410c;
-      --shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
+      --shadow: 0 10px 26px rgba(15, 23, 42, 0.08);
     }
 
     * {
@@ -73,7 +77,8 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
       min-height: 100dvh;
       overflow-x: hidden;
-      transition: background 0.2s, color 0.2s;
+      overscroll-behavior-y: contain;
+      transition: background 0.22s, color 0.22s;
     }
 
     button {
@@ -91,7 +96,8 @@
       min-height: 100dvh;
       display: flex;
       flex-direction: column;
-      padding: env(safe-area-inset-top, 12px) 16px calc(env(safe-area-inset-bottom, 16px) + 16px);
+      padding: env(safe-area-inset-top, 10px) 16px calc(env(safe-area-inset-bottom, 16px) + 14px);
+      position: relative;
     }
 
     .view { display: none; flex-direction: column; flex: 1; }
@@ -102,13 +108,14 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      padding: 10px 0 14px;
+      gap: 6px;
+      padding: 8px 0 12px;
+      z-index: 2;
     }
 
     .icon-btn {
-      width: 40px;
-      height: 40px;
+      width: 38px;
+      height: 38px;
       border-radius: 50%;
       background: var(--surface);
       border: 1px solid var(--border);
@@ -116,10 +123,15 @@
       align-items: center;
       justify-content: center;
       color: var(--text);
-      transition: transform 0.12s, background 0.15s;
+      transition: transform 0.12s, background 0.15s, border-color 0.2s, color 0.2s;
     }
-    .icon-btn:active { transform: scale(0.93); }
-    .icon-btn svg { width: 19px; height: 19px; stroke-width: 2; }
+    .icon-btn:active { transform: scale(0.92); }
+    .icon-btn.active-toggle {
+      border-color: var(--active-color);
+      color: var(--active-color);
+      background: color-mix(in srgb, var(--active-color) 14%, var(--surface));
+    }
+    .icon-btn svg { width: 18px; height: 18px; stroke-width: 2; }
 
     .pill-btn {
       height: 36px;
@@ -133,8 +145,9 @@
       align-items: center;
       gap: 6px;
       color: var(--text);
+      transition: transform 0.12s;
     }
-    .pill-btn:active { transform: scale(0.96); }
+    .pill-btn:active { transform: scale(0.95); }
 
     /* Mode Switcher */
     .mode-switch {
@@ -146,7 +159,7 @@
       gap: 2px;
     }
     .mode-btn {
-      padding: 7px 12px;
+      padding: 6px 11px;
       border-radius: 999px;
       font-size: 12px;
       font-weight: 600;
@@ -156,30 +169,36 @@
     .mode-btn.active {
       background: var(--surface-2);
       color: var(--text);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
     }
 
     /* Daily Goal Header */
     .goal-header {
       text-align: center;
-      margin: 4px auto 12px;
+      margin: 2px auto 6px;
       width: 100%;
-      max-width: 260px;
+      max-width: 270px;
+      padding: 8px 14px;
+      border-radius: 16px;
+      transition: background 0.15s;
+      z-index: 2;
     }
+    .goal-header:active { background: var(--surface); }
     .goal-tag-title {
       font-size: 20px;
       font-weight: 700;
-      letter-spacing: -0.2px;
-      margin-bottom: 4px;
+      letter-spacing: -0.3px;
+      margin-bottom: 3px;
       display: inline-flex;
       align-items: center;
       gap: 6px;
     }
     .goal-nums {
-      font-size: 15px;
+      font-size: 14px;
       font-weight: 600;
       color: var(--text);
       font-variant-numeric: tabular-nums;
-      margin-bottom: 8px;
+      margin-bottom: 7px;
     }
     .goal-nums span { color: var(--text-muted); font-weight: 500; }
     .goal-bar-wrap {
@@ -193,12 +212,13 @@
       height: 100%;
       width: 0%;
       border-radius: 999px;
-      background: var(--accent);
-      transition: width 0.35s ease;
+      background: var(--active-color);
+      transition: width 0.35s ease, background 0.25s ease;
     }
     .goal-pct {
-      font-size: 12px;
+      font-size: 11px;
       color: var(--text-muted);
+      font-weight: 600;
       font-variant-numeric: tabular-nums;
     }
 
@@ -209,34 +229,54 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      margin: 4px 0 12px;
+      margin: 2px 0 8px;
+      position: relative;
     }
+
+    .ring-ambient {
+      position: absolute;
+      width: min(290px, 76vw);
+      height: min(290px, 76vw);
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--active-color) 0%, transparent 70%);
+      opacity: 0.11;
+      filter: blur(26px);
+      pointer-events: none;
+      transition: background 0.3s ease, opacity 0.25s ease, transform 0.25s ease;
+    }
+    .ring-ambient.dragging { opacity: 0.22; transform: scale(1.06); }
 
     .ring-wrap {
       position: relative;
-      width: min(300px, 78vw);
-      height: min(300px, 78vw);
+      width: min(306px, 80vw);
+      height: min(306px, 80vw);
       display: flex;
       align-items: center;
       justify-content: center;
+      touch-action: none;
     }
     .ring-svg {
       width: 100%;
       height: 100%;
       overflow: visible;
+      touch-action: none;
+      cursor: grab;
     }
+    .ring-svg.dragging { cursor: grabbing; }
+    .ring-svg.locked { cursor: default; }
 
     .ring-center {
       position: absolute;
-      inset: 0;
+      inset: 52px;
+      border-radius: 50%;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       pointer-events: none;
-      gap: 8px;
+      gap: 6px;
     }
-    .ring-center > * { pointer-events: auto; }
+    .ring-center > button { pointer-events: auto; }
 
     .tag-pill {
       display: inline-flex;
@@ -249,8 +289,10 @@
       font-size: 13px;
       font-weight: 600;
       color: var(--text);
-      max-width: 185px;
+      max-width: 175px;
+      transition: transform 0.12s, border-color 0.2s;
     }
+    .tag-pill:active { transform: scale(0.95); }
     .tag-dot {
       width: 9px;
       height: 9px;
@@ -266,65 +308,49 @@
     .phase-label {
       font-size: 11px;
       font-weight: 700;
-      letter-spacing: 1.5px;
+      letter-spacing: 1.6px;
       text-transform: uppercase;
       color: var(--text-muted);
       margin-top: 2px;
     }
 
-    .time-display {
-      font-size: clamp(44px, 12vw, 56px);
+    .time-btn {
+      font-size: clamp(44px, 12vw, 54px);
       font-weight: 500;
-      letter-spacing: -1px;
-      line-height: 1;
+      letter-spacing: -1.2px;
+      line-height: 1.05;
       font-variant-numeric: tabular-nums;
       color: var(--text);
+      padding: 2px 10px;
+      border-radius: 14px;
+      transition: background 0.15s, transform 0.1s;
     }
+    .time-btn:active { background: var(--surface-2); transform: scale(0.97); }
+
+    .drag-hint {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      opacity: 0.75;
+      min-height: 16px;
+      transition: color 0.15s;
+    }
+    .drag-hint.active { color: var(--active-color); opacity: 1; }
 
     .cycle-badge {
-      min-width: 30px;
-      height: 26px;
+      min-width: 36px;
+      height: 24px;
       padding: 0 10px;
       border-radius: 999px;
       background: var(--surface);
       border: 1px solid var(--border);
-      font-size: 12px;
-      font-weight: 600;
+      font-size: 11px;
+      font-weight: 700;
       color: var(--text-muted);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      margin-top: 4px;
     }
-
-    /* Quick Adjust Row */
-    .adjust-row {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      margin: 10px 0 18px;
-      flex-wrap: wrap;
-    }
-    .adj-btn {
-      height: 36px;
-      min-width: 52px;
-      padding: 0 12px;
-      border-radius: 12px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--text-muted);
-      font-variant-numeric: tabular-nums;
-      transition: transform 0.1s, border-color 0.15s, color 0.15s;
-    }
-    .adj-btn.primary {
-      color: var(--text);
-      border-color: var(--accent);
-      background: var(--accent-soft);
-    }
-    .adj-btn:active { transform: scale(0.93); }
 
     /* Presets for Timer Mode */
     .preset-row {
@@ -332,7 +358,7 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
-      margin-bottom: 10px;
+      margin: 4px 0 8px;
     }
     .preset-row.show { display: flex; }
     .preset-chip {
@@ -343,8 +369,42 @@
       font-size: 12px;
       font-weight: 600;
       color: var(--text-muted);
+      transition: all 0.15s;
     }
-    .preset-chip:active { transform: scale(0.95); }
+    .preset-chip.current {
+      border-color: var(--active-color);
+      color: var(--text);
+      background: color-mix(in srgb, var(--active-color) 14%, var(--surface));
+    }
+    .preset-chip:active { transform: scale(0.94); }
+
+    /* Quick Adjust Row */
+    .adjust-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin: 6px 0 16px;
+    }
+    .adj-btn {
+      height: 38px;
+      min-width: 56px;
+      padding: 0 12px;
+      border-radius: 13px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+      transition: transform 0.1s, border-color 0.2s, background 0.2s, color 0.2s;
+    }
+    .adj-btn.primary {
+      color: var(--text);
+      border-color: color-mix(in srgb, var(--active-color) 65%, var(--border));
+      background: color-mix(in srgb, var(--active-color) 14%, var(--surface));
+    }
+    .adj-btn:active { transform: scale(0.92); }
 
     /* Main Controls */
     .controls {
@@ -352,7 +412,7 @@
       align-items: center;
       justify-content: center;
       gap: 24px;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
     .ctrl-side {
       width: 52px;
@@ -364,10 +424,10 @@
       align-items: center;
       justify-content: center;
       color: var(--text);
-      transition: transform 0.12s;
+      transition: transform 0.12s, background 0.15s;
     }
-    .ctrl-side:active { transform: scale(0.92); }
-    .ctrl-side svg { width: 22px; height: 22px; }
+    .ctrl-side:active { transform: scale(0.91); background: var(--surface-2); }
+    .ctrl-side svg { width: 21px; height: 21px; }
 
     .ctrl-play {
       width: 74px;
@@ -381,7 +441,7 @@
       box-shadow: var(--shadow);
       transition: transform 0.12s;
     }
-    .ctrl-play:active { transform: scale(0.93); }
+    .ctrl-play:active { transform: scale(0.92); }
     .ctrl-play svg { width: 30px; height: 30px; }
 
     .sub-controls {
@@ -389,13 +449,13 @@
       justify-content: center;
       gap: 14px;
       min-height: 28px;
-      margin-bottom: 4px;
+      margin-bottom: 2px;
     }
     .text-link-btn {
       font-size: 12px;
       font-weight: 600;
       color: var(--text-muted);
-      padding: 4px 8px;
+      padding: 4px 10px;
       border-radius: 8px;
     }
     .text-link-btn:active { background: var(--surface-2); }
@@ -407,7 +467,7 @@
       letter-spacing: 1.4px;
       text-transform: uppercase;
       color: var(--text-muted);
-      margin: 14px 0 8px;
+      margin: 16px 0 8px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -416,7 +476,7 @@
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 16px;
+      border-radius: 18px;
       padding: 14px;
     }
 
@@ -481,7 +541,7 @@
     .heatmap-detail {
       margin-top: 10px;
       padding: 8px 12px;
-      border-radius: 10px;
+      border-radius: 12px;
       background: var(--surface-2);
       font-size: 12px;
       display: none;
@@ -496,7 +556,7 @@
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: 12px;
       overflow: hidden;
       margin-top: 16px;
       background: var(--surface);
@@ -545,42 +605,40 @@
     .today-chip {
       font-size: 11px;
       font-weight: 700;
-      padding: 3px 8px;
+      padding: 4px 10px;
       border-radius: 999px;
-      background: var(--accent-soft);
-      color: var(--accent);
+      background: color-mix(in srgb, var(--active-color) 16%, var(--surface));
+      color: var(--active-color);
     }
 
     /* Summary KPIs */
     .kpi-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(4, 1fr);
       text-align: center;
-      padding: 16px 8px;
-      gap: 8px;
+      padding: 14px 4px;
+      gap: 6px;
     }
     .kpi-val {
-      font-size: 26px;
-      font-weight: 600;
+      font-size: 21px;
+      font-weight: 700;
       font-variant-numeric: tabular-nums;
       line-height: 1.15;
     }
     .kpi-lbl {
-      font-size: 12px;
+      font-size: 11px;
       color: var(--text-muted);
       margin-top: 4px;
     }
 
     /* Bar Chart */
-    .chart-wrap {
-      margin-top: 6px;
-    }
+    .chart-wrap { margin-top: 4px; }
     .bar-chart {
-      height: 150px;
+      height: 152px;
       display: flex;
       align-items: flex-end;
       gap: 4px;
-      padding: 18px 2px 4px;
+      padding: 16px 2px 4px;
       border-bottom: 1px solid var(--border);
     }
     .bar-col {
@@ -596,17 +654,17 @@
     .bar-fill {
       width: 100%;
       max-width: 24px;
-      min-height: 2px;
-      border-radius: 4px 4px 1px 1px;
-      background: var(--accent);
-      opacity: 0.85;
+      min-height: 3px;
+      border-radius: 5px 5px 1px 1px;
+      background: linear-gradient(180deg, var(--active-color), color-mix(in srgb, var(--active-color) 55%, transparent));
+      opacity: 0.9;
       transition: height 0.25s ease, opacity 0.15s;
     }
     .bar-fill.empty {
       background: var(--surface-2);
-      opacity: 0.6;
+      opacity: 0.65;
     }
-    .bar-col.active .bar-fill { opacity: 1; filter: brightness(1.15); }
+    .bar-col.active .bar-fill { opacity: 1; filter: brightness(1.18); }
     .bar-labels {
       display: flex;
       gap: 4px;
@@ -686,9 +744,9 @@
       gap: 6px;
     }
     .filter-chip.active {
-      border-color: var(--accent);
+      border-color: var(--active-color);
       color: var(--text);
-      background: var(--accent-soft);
+      background: color-mix(in srgb, var(--active-color) 14%, var(--surface));
     }
 
     .history-list {
@@ -765,8 +823,8 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.65);
-      backdrop-filter: blur(4px);
+      background: rgba(0, 0, 0, 0.68);
+      backdrop-filter: blur(5px);
       display: none;
       align-items: flex-end;
       justify-content: center;
@@ -781,7 +839,7 @@
       overflow-y: auto;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 20px;
+      border-radius: 22px;
       padding: 18px;
       box-shadow: var(--shadow);
       animation: slideUp 0.18s ease;
@@ -796,14 +854,9 @@
       justify-content: space-between;
       margin-bottom: 16px;
     }
-    .modal-title {
-      font-size: 17px;
-      font-weight: 700;
-    }
+    .modal-title { font-size: 17px; font-weight: 700; }
 
-    .form-group {
-      margin-bottom: 14px;
-    }
+    .form-group { margin-bottom: 14px; }
     .form-label {
       display: block;
       font-size: 12px;
@@ -821,9 +874,7 @@
       font-size: 14px;
       outline: none;
     }
-    .form-input:focus, .form-select:focus {
-      border-color: var(--accent);
-    }
+    .form-input:focus, .form-select:focus { border-color: var(--active-color); }
     .form-row {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -833,8 +884,8 @@
     .btn-primary {
       width: 100%;
       padding: 12px;
-      border-radius: 12px;
-      background: var(--accent);
+      border-radius: 13px;
+      background: var(--active-color);
       color: #ffffff;
       font-size: 14px;
       font-weight: 700;
@@ -842,7 +893,7 @@
     .btn-secondary {
       width: 100%;
       padding: 11px;
-      border-radius: 12px;
+      border-radius: 13px;
       background: var(--surface-2);
       border: 1px solid var(--border);
       color: var(--text);
@@ -852,7 +903,7 @@
     .btn-danger {
       width: 100%;
       padding: 11px;
-      border-radius: 12px;
+      border-radius: 13px;
       background: rgba(239, 68, 68, 0.14);
       border: 1px solid rgba(239, 68, 68, 0.35);
       color: var(--danger);
@@ -860,21 +911,18 @@
       font-weight: 700;
     }
 
-    .color-row {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
+    .color-row { display: flex; gap: 8px; flex-wrap: wrap; }
     .color-swatch {
       width: 28px;
       height: 28px;
       border-radius: 50%;
       cursor: pointer;
       border: 2px solid transparent;
+      transition: transform 0.12s;
     }
     .color-swatch.selected {
       border-color: var(--text);
-      transform: scale(1.12);
+      transform: scale(1.14);
     }
 
     .tag-list-modal {
@@ -893,21 +941,24 @@
       border: 1px solid transparent;
       cursor: pointer;
     }
-    .tag-row-item.active { border-color: var(--accent); }
+    .tag-row-item.active { border-color: var(--active-color); }
     .tag-row-left {
       display: flex;
       align-items: center;
       gap: 10px;
       font-weight: 600;
       font-size: 14px;
+      min-width: 0;
     }
-    .tag-del-btn {
+    .tag-actions { display: flex; align-items: center; gap: 4px; }
+    .tag-act-btn {
       font-size: 12px;
       color: var(--text-muted);
       padding: 4px 8px;
       border-radius: 8px;
+      font-weight: 600;
     }
-    .tag-del-btn:hover { color: var(--danger); }
+    .tag-act-btn.del:hover { color: var(--danger); }
 
     .quick-min-row {
       display: flex;
@@ -950,7 +1001,7 @@
     }
     .toast.show { transform: translateX(-50%) translateY(0); }
     .toast-act {
-      color: var(--accent);
+      color: var(--active-color);
       font-weight: 700;
       padding: 3px 6px;
     }
@@ -972,7 +1023,10 @@
           <button class="mode-btn" data-mode="stopwatch">Watch</button>
         </div>
 
-        <div style="display:flex; gap:6px;">
+        <div style="display:flex; gap:5px;">
+          <button class="icon-btn" id="btn-wakelock" title="Keep Screen Awake">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
           <button class="icon-btn" id="btn-theme" title="Toggle Theme"></button>
           <button class="icon-btn" id="btn-open-settings" title="Settings">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
@@ -990,6 +1044,7 @@
 
       <!-- Ring & Time -->
       <div class="ring-section">
+        <div class="ring-ambient" id="ring-ambient"></div>
         <div class="ring-wrap">
           <svg class="ring-svg" viewBox="0 0 280 280" id="ring-svg"></svg>
           <div class="ring-center">
@@ -998,13 +1053,14 @@
               <span class="tag-pill-name" id="active-tag-name">Study</span>
             </button>
             <div class="phase-label" id="phase-label">READY</div>
-            <div class="time-display" id="time-display">25:00</div>
+            <button class="time-btn" id="time-display" title="Tap to type exact minutes">25:00</button>
+            <div class="drag-hint" id="drag-hint">Drag ring to set time</div>
             <div class="cycle-badge" id="cycle-badge">1 / 4</div>
           </div>
         </div>
       </div>
 
-      <!-- Timer Presets (Only in Timer mode) -->
+      <!-- Timer Presets (Only in Timer mode when idle) -->
       <div class="preset-row" id="timer-presets">
         <button class="preset-chip" data-min="15">15m</button>
         <button class="preset-chip" data-min="30">30m</button>
@@ -1113,6 +1169,10 @@
           <div class="kpi-lbl">focus</div>
         </div>
         <div>
+          <div class="kpi-val" id="kpi-avg">0m</div>
+          <div class="kpi-lbl" id="kpi-avg-lbl">avg/session</div>
+        </div>
+        <div>
           <div class="kpi-val" id="kpi-streak">0</div>
           <div class="kpi-lbl">streak</div>
         </div>
@@ -1146,6 +1206,21 @@
 
   <!-- ==================== MODALS ==================== -->
 
+  <!-- Quick Set Duration Modal (when tapping center time) -->
+  <div class="modal-backdrop" id="modal-quick-time">
+    <div class="modal">
+      <div class="modal-head">
+        <div class="modal-title">Set Duration</div>
+        <button class="icon-btn" data-close="modal-quick-time">✕</button>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Minutes (1 to 300)</label>
+        <input type="number" class="form-input" id="quick-time-input" min="1" max="300" inputmode="numeric" />
+      </div>
+      <button class="btn-primary" id="btn-apply-quick-time">Apply Duration</button>
+    </div>
+  </div>
+
   <!-- Tag Picker & Manager Modal -->
   <div class="modal-backdrop" id="modal-tags">
     <div class="modal">
@@ -1156,14 +1231,17 @@
       <div class="tag-list-modal" id="tag-list-modal"></div>
       <div style="border-top:1px solid var(--border); padding-top:14px;">
         <div class="form-group">
-          <label class="form-label">New Tag Name (e.g. Study Neuro)</label>
+          <label class="form-label" id="tag-form-label">New Tag Name (e.g. Study Neuro, Jarahi)</label>
           <input class="form-input" id="new-tag-name" placeholder="Enter tag name..." maxlength="32" />
         </div>
         <div class="form-group">
           <label class="form-label">Color</label>
           <div class="color-row" id="new-tag-colors"></div>
         </div>
-        <button class="btn-primary" id="btn-create-tag">Create & Select Tag</button>
+        <div style="display:flex; gap:8px;">
+          <button class="btn-primary" id="btn-create-tag">Create & Select Tag</button>
+          <button class="btn-secondary" id="btn-cancel-tag-edit" style="display:none; width:auto; padding:0 16px;">Cancel</button>
+        </div>
       </div>
     </div>
   </div>
@@ -1391,18 +1469,16 @@
     const isLeapJalaali = (jy) => jalCal(jy).leap === 0;
     const jalaaliMonthLength = (jy, jm) => (jm <= 6 ? 31 : jm <= 11 ? 30 : isLeapJalaali(jy) ? 30 : 29);
 
-    function dateToJ(d) {
-      return toJalaali(d.getFullYear(), d.getMonth() + 1, d.getDate());
-    }
+    function dateToJ(d) { return toJalaali(d.getFullYear(), d.getMonth() + 1, d.getDate()); }
     function jToDate(jy, jm, jd) {
       const g = toGregorian(jy, jm, jd);
       return new Date(g.gy, g.gm - 1, g.gd, 0, 0, 0, 0);
     }
 
-    function pad2(n) { return String(n).padStart(2, '0'); }
-    function getLocalDayKey(d) {
-      return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
-    }
+    const pad2 = (n) => String(n).padStart(2, '0');
+    const getLocalDayKey = (d) => `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
+    const haptic = (ms = 8) => { if (navigator.vibrate) { try { navigator.vibrate(ms); } catch {} } };
+
     function formatDate(d, calMode) {
       if (calMode === 'shamsi') {
         const j = dateToJ(d);
@@ -1446,7 +1522,7 @@
       ACTIVE: 'studydoro_active_v1'
     };
 
-    const SWATCHES = ['#ff6b1a', '#3b82f6', '#22c55e', '#a855f7', '#ec4899', '#eab308', '#06b6d4', '#ef4444'];
+    const SWATCHES = ['#ff6b1a', '#22c55e', '#3b82f6', '#a855f7', '#ec4899', '#eab308', '#06b6d4', '#ef4444'];
 
     const DEFAULT_TAGS = [
       { id: 'tag_study', name: 'Study', color: '#ff6b1a' },
@@ -1461,7 +1537,7 @@
       pomoLongMin: 15,
       pomoCycles: 4,
       timerDefaultMin: 30,
-      dailyGoalMin: 420, // 7h
+      dailyGoalMin: 420,
       calendar: 'shamsi',
       theme: 'dark',
       selectedTagId: 'tag_study'
@@ -1471,13 +1547,9 @@
       try {
         const raw = localStorage.getItem(key);
         return raw ? JSON.parse(raw) : fallback;
-      } catch {
-        return fallback;
-      }
+      } catch { return fallback; }
     }
-    function saveJSON(key, val) {
-      localStorage.setItem(key, JSON.stringify(val));
-    }
+    const saveJSON = (key, val) => localStorage.setItem(key, JSON.stringify(val));
 
     let tags = loadJSON(KEYS.TAGS, DEFAULT_TAGS);
     if (!Array.isArray(tags) || tags.length === 0) tags = [...DEFAULT_TAGS];
@@ -1496,7 +1568,7 @@
           : 0;
       return {
         mode,
-        phase: 'focus', // 'focus' | 'short' | 'long'
+        phase: 'focus',
         cycle: 1,
         running: false,
         startedAt: null,
@@ -1513,18 +1585,61 @@
     const saveSettings = () => saveJSON(KEYS.SETTINGS, settings);
     const saveSessions = () => saveJSON(KEYS.SESSIONS, sessions);
     const saveActive = () => saveJSON(KEYS.ACTIVE, active);
-
     const getTag = (id) => tags.find((t) => t.id === id) || tags[0];
 
-    /* ==================== 3. THEME ==================== */
+    /* ==================== 3. THEME & WAKE LOCK ==================== */
     function applyTheme() {
       document.documentElement.setAttribute('data-theme', settings.theme);
-      document.getElementById('meta-theme').setAttribute('content', settings.theme === 'dark' ? '#0f1014' : '#f5f6fa');
+      document.getElementById('meta-theme').setAttribute('content', settings.theme === 'dark' ? '#0b0c10' : '#f3f5f9');
       const btn = document.getElementById('btn-theme');
       btn.innerHTML = settings.theme === 'dark'
         ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>'
         : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
     }
+
+    function applyActiveColor() {
+      const tag = getTag(settings.selectedTagId);
+      const isBreak = active.mode === 'pomodoro' && active.phase !== 'focus';
+      const color = isBreak ? (settings.theme === 'dark' ? '#22c55e' : '#16a34a') : tag.color;
+      document.documentElement.style.setProperty('--active-color', color);
+    }
+
+    let wakeLockEnabled = false;
+    let wakeLockSentinel = null;
+
+    async function requestWakeLock() {
+      if (!('wakeLock' in navigator)) return false;
+      try {
+        wakeLockSentinel = await navigator.wakeLock.request('screen');
+        wakeLockSentinel.addEventListener('release', () => {
+          if (!wakeLockEnabled) document.getElementById('btn-wakelock').classList.remove('active-toggle');
+        });
+        return true;
+      } catch {
+        return false;
+      }
+    }
+
+    document.getElementById('btn-wakelock').addEventListener('click', async () => {
+      if (!('wakeLock' in navigator)) {
+        showToast('Keep Screen On is not supported on this browser');
+        return;
+      }
+      haptic(10);
+      if (wakeLockEnabled) {
+        wakeLockEnabled = false;
+        if (wakeLockSentinel) { try { await wakeLockSentinel.release(); } catch {} wakeLockSentinel = null; }
+        document.getElementById('btn-wakelock').classList.remove('active-toggle');
+        showToast('Screen sleep restored');
+      } else {
+        const ok = await requestWakeLock();
+        if (ok) {
+          wakeLockEnabled = true;
+          document.getElementById('btn-wakelock').classList.add('active-toggle');
+          showToast('Screen will stay awake');
+        }
+      }
+    });
 
     /* ==================== 4. TOAST WITH UNDO/EDIT ==================== */
     let toastTimer = null;
@@ -1565,7 +1680,7 @@
     }
 
     function logSession(durationSec, startTs, mode) {
-      if (durationSec < 15) return null; // ignore accidental taps under 15s
+      if (durationSec < 15) return null;
       const endTs = startTs + durationSec * 1000;
       const item = {
         id: 's_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
@@ -1619,6 +1734,7 @@
 
     function stepBackPomodoroPhase() {
       if (active.mode !== 'pomodoro') return;
+      haptic(8);
       active.running = false;
       active.startedAt = null;
       active.sessionStartTs = null;
@@ -1628,13 +1744,9 @@
         active.phase = 'focus';
         active.targetSec = settings.pomoFocusMin * 60;
       } else {
-        if (active.cycle > 1) {
-          active.cycle -= 1;
-          active.phase = 'focus';
-          active.targetSec = settings.pomoFocusMin * 60;
-        } else {
-          active.targetSec = settings.pomoFocusMin * 60;
-        }
+        if (active.cycle > 1) active.cycle -= 1;
+        active.phase = 'focus';
+        active.targetSec = settings.pomoFocusMin * 60;
       }
       saveActive();
       renderTimerView();
@@ -1642,9 +1754,7 @@
     }
 
     function checkCompletion() {
-      if (!active.running) return;
-      if (active.mode === 'stopwatch') return;
-
+      if (!active.running || active.mode === 'stopwatch') return;
       const now = Date.now();
       const elapsed = getElapsedSec(now);
       if (elapsed >= active.targetSec) {
@@ -1662,6 +1772,7 @@
     }
 
     function togglePlayPause() {
+      haptic(14);
       const now = Date.now();
       if (active.running) {
         active.elapsedBeforePauseSec = getElapsedSec(now);
@@ -1679,6 +1790,7 @@
     function discardCurrent() {
       const elapsed = getElapsedSec();
       if (elapsed >= 120 && !confirm(`Discard ${formatDuration(elapsed)} without saving?`)) return;
+      haptic(10);
       active.running = false;
       active.startedAt = null;
       active.sessionStartTs = null;
@@ -1696,6 +1808,7 @@
     }
 
     function finishAndSave() {
+      haptic(12);
       const now = Date.now();
       const elapsed = getElapsedSec(now);
 
@@ -1736,6 +1849,7 @@
     }
 
     function adjustTime(deltaMin) {
+      haptic(6);
       const deltaSec = deltaMin * 60;
       const now = Date.now();
       const elapsed = getElapsedSec(now);
@@ -1749,7 +1863,7 @@
         }
       } else {
         const minAllowed = active.running || elapsed > 0 ? elapsed + 5 : 60;
-        active.targetSec = Math.max(minAllowed, Math.min(24 * 3600, active.targetSec + deltaSec));
+        active.targetSec = Math.max(minAllowed, Math.min(300 * 60, active.targetSec + deltaSec));
       }
       saveActive();
       renderTimerView();
@@ -1759,12 +1873,18 @@
       if (active.mode === newMode) return;
       const elapsed = getElapsedSec();
       if (elapsed >= 60 && !confirm('Switch mode? Current unsaved timer will reset.')) return;
+      haptic(8);
       active = createIdleActive(newMode);
       saveActive();
       renderTimerView();
     }
 
-    /* ==================== 6. RING SVG RENDERER ==================== */
+    /* ==================== 6. INTERACTIVE RING & DRAG-TO-SET DIAL ==================== */
+    let isDraggingRing = false;
+    let lastDragDeg = 0;
+    let dragFloatMin = 30;
+    let lastSnappedMin = 30;
+
     function polar(cx, cy, r, deg) {
       const rad = ((deg - 90) * Math.PI) / 180;
       return { x: cx + r * Math.cos(rad), y: cy + r * Math.sin(rad) };
@@ -1780,61 +1900,186 @@
       return `M ${p1.x.toFixed(2)} ${p1.y.toFixed(2)} A ${r} ${r} 0 ${large} 1 ${p2.x.toFixed(2)} ${p2.y.toFixed(2)}`;
     }
 
+    // Precompute 60 watch-style dial ticks once
+    const DIAL_TICKS_SVG = (() => {
+      let out = '';
+      for (let i = 0; i < 60; i++) {
+        const deg = i * 6;
+        const major = i % 5 === 0;
+        const p1 = polar(140, 140, major ? 99 : 103, deg);
+        const p2 = polar(140, 140, 108, deg);
+        out += `<line x1="${p1.x.toFixed(1)}" y1="${p1.y.toFixed(1)}" x2="${p2.x.toFixed(1)}" y2="${p2.y.toFixed(1)}" stroke="${major ? 'var(--tick-major)' : 'var(--tick-color)'}" stroke-width="${major ? '2' : '1.2'}" stroke-linecap="round"/>`;
+      }
+      return out;
+    })();
+
+    function canDragRing() {
+      return active.mode !== 'stopwatch' && !active.running;
+    }
+
+    function getPointerDeg(e) {
+      const svg = document.getElementById('ring-svg');
+      const rect = svg.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+      const dx = e.clientX - cx;
+      const dy = e.clientY - cy;
+      return (Math.atan2(dy, dx) * 180 / Math.PI + 90 + 360) % 360;
+    }
+
+    function applyDraggedMinutes(mins) {
+      const clamped = Math.max(1, Math.min(180, mins));
+      const elapsed = getElapsedSec();
+      if (elapsed > 0) {
+        active.targetSec = elapsed + clamped * 60;
+      } else {
+        active.targetSec = clamped * 60;
+      }
+    }
+
+    const ringSvgEl = document.getElementById('ring-svg');
+
+    ringSvgEl.addEventListener('pointerdown', (e) => {
+      if (!canDragRing()) return;
+      const rect = ringSvgEl.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+      const dist = Math.hypot(e.clientX - cx, e.clientY - cy);
+      const radius = rect.width * 0.42;
+      // Only initiate drag near the ring track (outer area), ignore accidental taps in deep center
+      if (dist < radius * 0.62) return;
+
+      e.preventDefault();
+      ringSvgEl.setPointerCapture(e.pointerId);
+      isDraggingRing = true;
+      ringSvgEl.classList.add('dragging');
+      document.getElementById('ring-ambient').classList.add('dragging');
+
+      const elapsed = getElapsedSec();
+      const currentRemMin = Math.max(1, Math.round(Math.max(60, active.targetSec - elapsed) / 60));
+      const currentLap = Math.floor((currentRemMin - 1) / 60);
+
+      const deg = getPointerDeg(e);
+      let clickedMin = Math.round(deg / 6);
+      if (clickedMin === 0) clickedMin = deg > 180 ? 60 : 1;
+
+      dragFloatMin = Math.max(1, Math.min(180, currentLap * 60 + clickedMin));
+      lastDragDeg = deg;
+      lastSnappedMin = Math.round(dragFloatMin);
+
+      applyDraggedMinutes(lastSnappedMin);
+      haptic(8);
+      renderTimerView();
+    });
+
+    ringSvgEl.addEventListener('pointermove', (e) => {
+      if (!isDraggingRing) return;
+      e.preventDefault();
+      const deg = getPointerDeg(e);
+      let delta = deg - lastDragDeg;
+      if (delta > 180) delta -= 360;
+      if (delta < -180) delta += 360;
+      lastDragDeg = deg;
+
+      dragFloatMin = Math.max(1, Math.min(180, dragFloatMin + delta / 6));
+      const snapped = Math.round(dragFloatMin);
+      if (snapped !== lastSnappedMin) {
+        lastSnappedMin = snapped;
+        applyDraggedMinutes(snapped);
+        haptic(5);
+        renderTimerView();
+      }
+    });
+
+    function endRingDrag(e) {
+      if (!isDraggingRing) return;
+      isDraggingRing = false;
+      ringSvgEl.classList.remove('dragging');
+      document.getElementById('ring-ambient').classList.remove('dragging');
+      try { ringSvgEl.releasePointerCapture(e.pointerId); } catch {}
+      saveActive();
+      renderTimerView();
+    }
+    ringSvgEl.addEventListener('pointerup', endRingDrag);
+    ringSvgEl.addEventListener('pointercancel', endRingDrag);
+
     function renderRing(elapsed) {
       const svg = document.getElementById('ring-svg');
-      const cx = 140, cy = 140, r = 118;
-      const tag = getTag(settings.selectedTagId);
+      const cx = 140, cy = 140, r = 122;
+      const strokeColor = 'var(--active-color)';
       const isBreak = active.mode === 'pomodoro' && active.phase !== 'focus';
-      const strokeColor = isBreak ? 'var(--break)' : tag.color;
+      const remaining = Math.max(0, active.targetSec - elapsed);
 
-      let html = '';
+      svg.classList.toggle('locked', !canDragRing());
 
-      if (active.mode === 'pomodoro' && !isBreak) {
+      let html = DIAL_TICKS_SVG;
+
+      // Invisible generous touch hit-area for smooth thumb dragging
+      if (canDragRing()) {
+        html += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="transparent" stroke-width="44"/>`;
+      }
+
+      const knobR = isDraggingRing ? 13 : 10;
+
+      if (isDraggingRing || active.mode === 'timer' || (active.mode === 'pomodoro' && isBreak)) {
+        // 60-minute analog dial (supports multi-lap up to 180 min)
+        html += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="var(--ring-track)" stroke-width="11"/>`;
+
+        if (remaining > 0) {
+          const laps = Math.floor((remaining - 1) / 3600);
+          const remInLap = remaining - laps * 3600; // 1..3600
+          const deg = Math.min(359.8, (remInLap / 3600) * 360);
+
+          if (laps >= 1) {
+            // Base completed hour ring
+            html += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${strokeColor}" stroke-width="11" opacity="0.35"/>`;
+          }
+          if (deg > 0.3) {
+            html += `<path d="${describeArc(cx, cy, r, 0, deg)}" fill="none" stroke="${strokeColor}" stroke-width="${laps >= 1 ? 12 : 11}" stroke-linecap="round"/>`;
+          }
+          const knobDeg = deg >= 359.7 ? 0 : deg;
+          const dot = polar(cx, cy, r, knobDeg);
+          if (isDraggingRing) {
+            html += `<circle cx="${dot.x.toFixed(2)}" cy="${dot.y.toFixed(2)}" r="20" fill="${strokeColor}" opacity="0.25"/>`;
+          }
+          html += `<circle cx="${dot.x.toFixed(2)}" cy="${dot.y.toFixed(2)}" r="${knobR}" fill="${strokeColor}" stroke="#ffffff" stroke-width="3.5"/>`;
+        } else {
+          const dot = polar(cx, cy, r, 0);
+          html += `<circle cx="${dot.x.toFixed(2)}" cy="${dot.y.toFixed(2)}" r="${knobR}" fill="${strokeColor}" stroke="#ffffff" stroke-width="3.5"/>`;
+        }
+      } else if (active.mode === 'pomodoro') {
+        // Segmented cycle ring
         const N = Math.max(1, settings.pomoCycles);
         const gap = N === 1 ? 14 : Math.min(16, 48 / N);
         const segSpan = (360 / N) - gap;
-        const remFrac = Math.max(0, Math.min(1, (active.targetSec - elapsed) / Math.max(1, active.targetSec)));
+        const remFrac = Math.max(0, Math.min(1, remaining / Math.max(1, active.targetSec)));
 
         for (let i = 0; i < N; i++) {
           const start = i * (360 / N) + gap / 2;
           const end = start + segSpan;
-          // Track
           html += `<path d="${describeArc(cx, cy, r, start, end)}" fill="none" stroke="var(--ring-track)" stroke-width="11" stroke-linecap="round"/>`;
 
           if (i < active.cycle - 1) {
-            // Completed cycle
-            html += `<path d="${describeArc(cx, cy, r, start, end)}" fill="none" stroke="${strokeColor}" stroke-width="11" stroke-linecap="round" opacity="0.45"/>`;
+            html += `<path d="${describeArc(cx, cy, r, start, end)}" fill="none" stroke="${strokeColor}" stroke-width="11" stroke-linecap="round" opacity="0.4"/>`;
           } else if (i === active.cycle - 1) {
-            // Active cycle: drains counter-clockwise from end or fills; let's drain cleanly from start
             const activeEnd = start + segSpan * remFrac;
             if (remFrac > 0.005) {
               html += `<path d="${describeArc(cx, cy, r, start, activeEnd)}" fill="none" stroke="${strokeColor}" stroke-width="11" stroke-linecap="round"/>`;
             }
-            const dotPos = polar(cx, cy, r, activeEnd);
-            html += `<circle cx="${dotPos.x.toFixed(2)}" cy="${dotPos.y.toFixed(2)}" r="10" fill="${strokeColor}" stroke="#ffffff" stroke-width="3.5"/>`;
+            const dot = polar(cx, cy, r, activeEnd);
+            html += `<circle cx="${dot.x.toFixed(2)}" cy="${dot.y.toFixed(2)}" r="${knobR}" fill="${strokeColor}" stroke="#ffffff" stroke-width="3.5"/>`;
           }
         }
-      } else if (active.mode === 'stopwatch') {
-        const start = 7, span = 346;
-        const lapFrac = (elapsed % 60) / 60;
-        const activeEnd = start + span * (lapFrac === 0 && elapsed > 0 ? 1 : lapFrac);
-        html += `<path d="${describeArc(cx, cy, r, start, start + span)}" fill="none" stroke="var(--ring-track)" stroke-width="11" stroke-linecap="round"/>`;
-        if (elapsed > 0) {
-          html += `<path d="${describeArc(cx, cy, r, start, activeEnd)}" fill="none" stroke="${strokeColor}" stroke-width="11" stroke-linecap="round"/>`;
-        }
-        const dotPos = polar(cx, cy, r, elapsed > 0 ? activeEnd : start);
-        html += `<circle cx="${dotPos.x.toFixed(2)}" cy="${dotPos.y.toFixed(2)}" r="10" fill="${strokeColor}" stroke="#ffffff" stroke-width="3.5"/>`;
       } else {
-        // Timer OR Pomodoro Break: single 346deg ring
-        const start = 7, span = 346;
-        const remFrac = Math.max(0, Math.min(1, (active.targetSec - elapsed) / Math.max(1, active.targetSec)));
-        const activeEnd = start + span * remFrac;
-        html += `<path d="${describeArc(cx, cy, r, start, start + span)}" fill="none" stroke="var(--ring-track)" stroke-width="11" stroke-linecap="round"/>`;
-        if (remFrac > 0.004) {
-          html += `<path d="${describeArc(cx, cy, r, start, activeEnd)}" fill="none" stroke="${strokeColor}" stroke-width="11" stroke-linecap="round"/>`;
+        // Stopwatch mode
+        const lapFrac = (elapsed % 60) / 60;
+        const deg = elapsed > 0 ? (lapFrac === 0 ? 359.8 : lapFrac * 360) : 0;
+        html += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="var(--ring-track)" stroke-width="11"/>`;
+        if (deg > 0.3) {
+          html += `<path d="${describeArc(cx, cy, r, 0, deg)}" fill="none" stroke="${strokeColor}" stroke-width="11" stroke-linecap="round"/>`;
         }
-        const dotPos = polar(cx, cy, r, activeEnd);
-        html += `<circle cx="${dotPos.x.toFixed(2)}" cy="${dotPos.y.toFixed(2)}" r="10" fill="${strokeColor}" stroke="#ffffff" stroke-width="3.5"/>`;
+        const dot = polar(cx, cy, r, deg >= 359.7 ? 0 : deg);
+        html += `<circle cx="${dot.x.toFixed(2)}" cy="${dot.y.toFixed(2)}" r="10" fill="${strokeColor}" stroke="#ffffff" stroke-width="3.5"/>`;
       }
 
       svg.innerHTML = html;
@@ -1851,15 +2096,15 @@
 
     function renderTimerView() {
       checkCompletion();
+      applyActiveColor();
       const elapsed = getElapsedSec();
       const tag = getTag(settings.selectedTagId);
 
-      // Mode buttons
       document.querySelectorAll('.mode-btn').forEach((b) => {
         b.classList.toggle('active', b.dataset.mode === active.mode);
       });
 
-      // Today's progress toward Daily Goal
+      // Today's progress
       const todayKey = getLocalDayKey(new Date());
       const todaySec = sessions
         .filter((s) => getLocalDayKey(new Date(s.startTime)) === todayKey)
@@ -1872,27 +2117,27 @@
       headerTag.style.color = tag.color;
       document.getElementById('header-goal-nums').innerHTML =
         `${formatDurationHM(todaySec)} <span>/ ${formatDurationHM(goalSec)}</span>`;
-      const bar = document.getElementById('header-goal-bar');
-      bar.style.width = `${pct}%`;
-      bar.style.background = tag.color;
+      document.getElementById('header-goal-bar').style.width = `${pct}%`;
       document.getElementById('header-goal-pct').textContent = `${pct} %`;
 
-      // Active Tag Pill
       document.getElementById('active-tag-dot').style.background = tag.color;
       document.getElementById('active-tag-name').textContent = tag.name;
 
-      // Phase label & Time display
       const phaseEl = document.getElementById('phase-label');
       const timeEl = document.getElementById('time-display');
       const cycleEl = document.getElementById('cycle-badge');
+      const hintEl = document.getElementById('drag-hint');
 
       if (active.mode === 'stopwatch') {
         phaseEl.textContent = active.running ? 'RUNNING' : (elapsed > 0 ? 'PAUSED' : 'STOPWATCH');
         timeEl.textContent = formatTimerText(elapsed);
         cycleEl.style.display = 'none';
+        hintEl.textContent = '';
+        hintEl.classList.remove('active');
       } else {
         const remaining = Math.max(0, active.targetSec - elapsed);
         timeEl.textContent = formatTimerText(remaining);
+
         if (active.mode === 'pomodoro') {
           const pName = active.phase === 'focus' ? 'FOCUS' : active.phase === 'short' ? 'SHORT BREAK' : 'LONG BREAK';
           phaseEl.textContent = active.running ? pName : (elapsed > 0 ? 'PAUSED' : pName);
@@ -1902,10 +2147,29 @@
           phaseEl.textContent = active.running ? 'COUNTDOWN' : (elapsed > 0 ? 'PAUSED' : 'TIMER');
           cycleEl.style.display = 'none';
         }
+
+        if (isDraggingRing) {
+          const mins = Math.round(remaining / 60);
+          hintEl.textContent = mins > 60 ? `${Math.floor(mins / 60)}h ${mins % 60}m selected` : `${mins} min selected`;
+          hintEl.classList.add('active');
+        } else if (!active.running) {
+          hintEl.textContent = 'Drag ring or tap time';
+          hintEl.classList.remove('active');
+        } else {
+          hintEl.textContent = '';
+          hintEl.classList.remove('active');
+        }
       }
 
-      // Presets only in Timer when idle
-      document.getElementById('timer-presets').classList.toggle('show', active.mode === 'timer' && !active.running && elapsed === 0);
+      // Timer presets highlight
+      const showPresets = active.mode === 'timer' && !active.running && elapsed === 0;
+      document.getElementById('timer-presets').classList.toggle('show', showPresets);
+      if (showPresets) {
+        const curMin = Math.round(active.targetSec / 60);
+        document.querySelectorAll('.preset-chip').forEach((c) => {
+          c.classList.toggle('current', parseInt(c.dataset.min, 10) === curMin);
+        });
+      }
 
       // Play/Pause Icon
       document.getElementById('btn-play-pause').innerHTML = active.running
@@ -1913,12 +2177,10 @@
         : '<svg viewBox="0 0 24 24" fill="currentColor" style="margin-left:3px;"><polygon points="6 4 20 12 6 20 6 4"/></svg>';
 
       // Finish button icon
-      const finBtn = document.getElementById('btn-finish');
-      finBtn.innerHTML = active.mode === 'pomodoro'
+      document.getElementById('btn-finish').innerHTML = active.mode === 'pomodoro'
         ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19"/></svg>'
         : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
 
-      // Sub controls (only for Pomodoro)
       document.getElementById('sub-controls').style.visibility = active.mode === 'pomodoro' ? 'visible' : 'hidden';
 
       renderRing(elapsed);
@@ -1926,8 +2188,8 @@
 
     /* ==================== 7. STATS, HEATMAP & CHARTS ==================== */
     let currentView = 'timer';
-    let statsPeriod = 'day'; // 'day' | 'week' | 'month' | 'year'
-    let periodAnchor = new Date(); // Date inside current selected period
+    let statsPeriod = 'day';
+    let periodAnchor = new Date();
     let historyTagFilter = 'all';
     let selectedHeatDayKey = null;
 
@@ -1940,9 +2202,7 @@
       let streak = 0;
       const d = new Date();
       d.setHours(0, 0, 0, 0);
-      if ((dayTotals.get(getLocalDayKey(d)) || 0) < 60) {
-        d.setDate(d.getDate() - 1);
-      }
+      if ((dayTotals.get(getLocalDayKey(d)) || 0) < 60) d.setDate(d.getDate() - 1);
       while ((dayTotals.get(getLocalDayKey(d)) || 0) >= 60) {
         streak++;
         d.setDate(d.getDate() - 1);
@@ -1959,7 +2219,6 @@
         end = new Date(a.getFullYear(), a.getMonth(), a.getDate(), 23, 59, 59, 999);
         label = formatDate(a, calMode);
       } else if (period === 'week') {
-        // Shamsi week starts Saturday; Gregorian starts Monday
         const dow = calMode === 'shamsi' ? (a.getDay() + 1) % 7 : (a.getDay() + 6) % 7;
         start = new Date(a);
         start.setDate(a.getDate() - dow);
@@ -2042,7 +2301,6 @@
       today.setHours(0, 0, 0, 0);
       const todayDow = calMode === 'shamsi' ? (today.getDay() + 1) % 7 : (today.getDay() + 6) % 7;
 
-      // 52 weeks ending on the current week
       const endOfWeek = new Date(today);
       endOfWeek.setDate(today.getDate() + (6 - todayDow));
       const startDate = new Date(endOfWeek);
@@ -2097,7 +2355,6 @@
         }
       }
 
-      // Scroll to the rightmost (most recent) side
       const scroller = document.getElementById('heatmap-scroll');
       requestAnimationFrame(() => { scroller.scrollLeft = scroller.scrollWidth; });
     }
@@ -2220,6 +2477,18 @@
       document.getElementById('kpi-focus').textContent = formatDuration(totalSec);
       document.getElementById('kpi-streak').textContent = computeStreak();
 
+      // Avg metric: avg/session for day, avg/active-day for week/month/year
+      if (statsPeriod === 'day') {
+        const avg = periodSessions.length ? totalSec / periodSessions.length : 0;
+        document.getElementById('kpi-avg').textContent = formatDuration(avg);
+        document.getElementById('kpi-avg-lbl').textContent = 'avg/sess';
+      } else {
+        const activeDays = new Set(periodSessions.map((s) => getLocalDayKey(new Date(s.startTime)))).size;
+        const avg = activeDays ? totalSec / activeDays : 0;
+        document.getElementById('kpi-avg').textContent = formatDuration(avg);
+        document.getElementById('kpi-avg-lbl').textContent = 'avg/day';
+      }
+
       renderHeatmap();
       renderBarChart(periodSessions, bounds);
 
@@ -2312,7 +2581,7 @@
       }
     }
 
-    /* ==================== 8. MODALS (TAGS, SETTINGS, SESSION EDIT, EXPORT) ==================== */
+    /* ==================== 8. MODALS ==================== */
     function openModal(id) { document.getElementById(id).classList.add('open'); }
     function closeModal(id) { document.getElementById(id).classList.remove('open'); }
 
@@ -2323,8 +2592,55 @@
       bd.addEventListener('click', (e) => { if (e.target === bd) bd.classList.remove('open'); });
     });
 
-    // --- Tag Modal ---
+    // --- Quick Time Modal (Tap on big digits) ---
+    document.getElementById('time-display').addEventListener('click', () => {
+      if (active.mode === 'stopwatch' || active.running) return;
+      const elapsed = getElapsedSec();
+      const remMin = Math.max(1, Math.round(Math.max(60, active.targetSec - elapsed) / 60));
+      const inp = document.getElementById('quick-time-input');
+      inp.value = remMin;
+      openModal('modal-quick-time');
+      setTimeout(() => { inp.focus(); inp.select(); }, 60);
+    });
+
+    document.getElementById('btn-apply-quick-time').addEventListener('click', () => {
+      const val = parseInt(document.getElementById('quick-time-input').value, 10);
+      if (isNaN(val) || val < 1) return;
+      const mins = Math.max(1, Math.min(300, val));
+      const elapsed = getElapsedSec();
+      active.targetSec = elapsed > 0 ? elapsed + mins * 60 : mins * 60;
+      saveActive();
+      closeModal('modal-quick-time');
+      renderTimerView();
+    });
+
+    // --- Tag Modal (Create + Edit + Delete) ---
     let selectedNewColor = SWATCHES[0];
+    let editingTagId = null;
+
+    function resetTagForm() {
+      editingTagId = null;
+      document.getElementById('tag-form-label').textContent = 'New Tag Name (e.g. Study Neuro, Jarahi)';
+      document.getElementById('new-tag-name').value = '';
+      document.getElementById('btn-create-tag').textContent = 'Create & Select Tag';
+      document.getElementById('btn-cancel-tag-edit').style.display = 'none';
+      selectedNewColor = SWATCHES[0];
+      renderColorSwatches();
+    }
+
+    function renderColorSwatches() {
+      const swatchesEl = document.getElementById('new-tag-colors');
+      swatchesEl.innerHTML = SWATCHES.map((c) =>
+        `<div class="color-swatch ${c === selectedNewColor ? 'selected' : ''}" style="background:${c}" data-c="${c}"></div>`
+      ).join('');
+      swatchesEl.querySelectorAll('.color-swatch').forEach((s) => {
+        s.addEventListener('click', () => {
+          selectedNewColor = s.dataset.c;
+          renderColorSwatches();
+        });
+      });
+    }
+
     function openTagModal() {
       const list = document.getElementById('tag-list-modal');
       list.innerHTML = tags.map((t) => `
@@ -2333,16 +2649,35 @@
             <span class="tag-dot" style="background:${t.color}; width:12px; height:12px;"></span>
             <span>${escapeHtml(t.name)}</span>
           </div>
-          ${tags.length > 1 ? `<button class="tag-del-btn" data-del-tag="${t.id}">Delete</button>` : ''}
+          <div class="tag-actions">
+            <button class="tag-act-btn" data-edit-tag="${t.id}">Edit</button>
+            ${tags.length > 1 ? `<button class="tag-act-btn del" data-del-tag="${t.id}">Delete</button>` : ''}
+          </div>
         </div>`).join('');
 
       list.querySelectorAll('[data-pick]').forEach((row) => {
         row.addEventListener('click', (e) => {
-          if (e.target.dataset.delTag) return;
+          if (e.target.dataset.delTag || e.target.dataset.editTag) return;
           settings.selectedTagId = row.dataset.pick;
           saveSettings();
           renderTimerView();
           closeModal('modal-tags');
+        });
+      });
+
+      list.querySelectorAll('[data-edit-tag]').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const t = tags.find((x) => x.id === btn.dataset.editTag);
+          if (!t) return;
+          editingTagId = t.id;
+          document.getElementById('tag-form-label').textContent = `Edit Tag "${t.name}"`;
+          document.getElementById('new-tag-name').value = t.name;
+          selectedNewColor = t.color;
+          renderColorSwatches();
+          document.getElementById('btn-create-tag').textContent = 'Save Tag Changes';
+          document.getElementById('btn-cancel-tag-edit').style.display = 'inline-block';
+          document.getElementById('new-tag-name').focus();
         });
       });
 
@@ -2363,33 +2698,36 @@
         });
       });
 
-      const swatchesEl = document.getElementById('new-tag-colors');
-      swatchesEl.innerHTML = SWATCHES.map((c) =>
-        `<div class="color-swatch ${c === selectedNewColor ? 'selected' : ''}" style="background:${c}" data-c="${c}"></div>`
-      ).join('');
-      swatchesEl.querySelectorAll('.color-swatch').forEach((s) => {
-        s.addEventListener('click', () => {
-          selectedNewColor = s.dataset.c;
-          swatchesEl.querySelectorAll('.color-swatch').forEach((x) => x.classList.remove('selected'));
-          s.classList.add('selected');
-        });
-      });
-
-      document.getElementById('new-tag-name').value = '';
+      resetTagForm();
       openModal('modal-tags');
     }
+
+    document.getElementById('btn-cancel-tag-edit').addEventListener('click', resetTagForm);
 
     document.getElementById('btn-create-tag').addEventListener('click', () => {
       const name = document.getElementById('new-tag-name').value.trim();
       if (!name) return;
-      const newTag = { id: 'tag_' + Date.now(), name, color: selectedNewColor };
-      tags.push(newTag);
-      settings.selectedTagId = newTag.id;
-      saveTags();
-      saveSettings();
-      renderTimerView();
-      closeModal('modal-tags');
-      showToast(`Tag "${name}" created`);
+      if (editingTagId) {
+        const t = tags.find((x) => x.id === editingTagId);
+        if (t) {
+          t.name = name;
+          t.color = selectedNewColor;
+        }
+        saveTags();
+        renderTimerView();
+        if (currentView === 'stats') renderStatsView();
+        closeModal('modal-tags');
+        showToast(`Tag "${name}" updated`);
+      } else {
+        const newTag = { id: 'tag_' + Date.now(), name, color: selectedNewColor };
+        tags.push(newTag);
+        settings.selectedTagId = newTag.id;
+        saveTags();
+        saveSettings();
+        renderTimerView();
+        closeModal('modal-tags');
+        showToast(`Tag "${name}" created`);
+      }
     });
 
     // --- Settings Modal ---
@@ -2418,7 +2756,6 @@
       saveSettings();
       applyTheme();
 
-      // Update idle timer target to match new defaults
       if (!active.running && active.elapsedBeforePauseSec === 0) {
         if (active.mode === 'pomodoro') {
           active.cycle = Math.min(active.cycle, settings.pomoCycles);
@@ -2578,7 +2915,7 @@
     });
 
     document.getElementById('btn-export-json').addEventListener('click', () => {
-      const payload = { app: 'Studydoro', version: 1, exportedAt: Date.now(), settings, tags, sessions };
+      const payload = { app: 'Studydoro', version: 2, exportedAt: Date.now(), settings, tags, sessions };
       downloadFile(JSON.stringify(payload, null, 2), `studydoro-backup-${getLocalDayKey(new Date())}.json`, 'application/json');
       closeModal('modal-export');
       showToast('JSON backup exported');
@@ -2627,6 +2964,7 @@
 
     document.querySelectorAll('.preset-chip').forEach((c) => {
       c.addEventListener('click', () => {
+        haptic(6);
         active.targetSec = parseInt(c.dataset.min, 10) * 60;
         saveActive();
         renderTimerView();
@@ -2651,9 +2989,11 @@
     document.getElementById('btn-add-manual').addEventListener('click', () => openSessionModal(null));
 
     document.getElementById('btn-theme').addEventListener('click', () => {
+      haptic(8);
       settings.theme = settings.theme === 'dark' ? 'light' : 'dark';
       saveSettings();
       applyTheme();
+      applyActiveColor();
     });
 
     document.getElementById('btn-open-stats').addEventListener('click', () => {
@@ -2690,27 +3030,24 @@
       renderStatsView();
     });
 
-    // Wake up cleanly after phone lock / background
     document.addEventListener('visibilitychange', () => {
       if (!document.hidden) {
+        if (wakeLockEnabled) requestWakeLock();
         renderTimerView();
         if (currentView === 'stats') renderStatsView();
       }
     });
 
-    // Tick every 500ms (accurate because calculations use Date.now())
     setInterval(() => {
       if (active.running) renderTimerView();
     }, 500);
 
-    // Register Offline Service Worker
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('./sw.js').catch(() => {});
       });
     }
 
-    // Boot
     applyTheme();
     renderTimerView();
   })();
