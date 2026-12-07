@@ -18,18 +18,19 @@
       --text: #f4f6fb;
       --text-muted: #8990a3;
       --ring-color: #ff6b1a;
+      --done-color: #22c55e;
       --break: #22c55e;
       --overtime: #f59e0b;
       --danger: #ef4444;
-      --ring-track: #202431;
+      --ring-track: #222634;
       --tick-color: rgba(255, 255, 255, 0.13);
       --tick-major: rgba(255, 255, 255, 0.34);
       --play-bg: #f4f6fb;
       --play-fg: #0a0b0f;
-      --heat-0: #181b24;
-      --heat-1: color-mix(in srgb, var(--ring-color) 28%, #181b24);
-      --heat-2: color-mix(in srgb, var(--ring-color) 52%, #181b24);
-      --heat-3: color-mix(in srgb, var(--ring-color) 76%, #181b24);
+      --heat-0: #222634;
+      --heat-1: color-mix(in srgb, var(--ring-color) 32%, #222634);
+      --heat-2: color-mix(in srgb, var(--ring-color) 56%, #222634);
+      --heat-3: color-mix(in srgb, var(--ring-color) 78%, #222634);
       --heat-4: var(--ring-color);
       --shadow: 0 14px 36px rgba(0, 0, 0, 0.5);
     }
@@ -41,18 +42,19 @@
       --border: #dce1ec;
       --text: #12151f;
       --text-muted: #646c80;
+      --done-color: #16a34a;
       --break: #16a34a;
       --overtime: #d97706;
       --danger: #dc2626;
-      --ring-track: #e1e6f0;
+      --ring-track: #dfe4ef;
       --tick-color: rgba(18, 21, 31, 0.14);
       --tick-major: rgba(18, 21, 31, 0.32);
       --play-bg: #12151f;
       --play-fg: #ffffff;
-      --heat-0: #e5e9f2;
-      --heat-1: color-mix(in srgb, var(--ring-color) 26%, #ffffff);
-      --heat-2: color-mix(in srgb, var(--ring-color) 50%, #ffffff);
-      --heat-3: color-mix(in srgb, var(--ring-color) 75%, #ffffff);
+      --heat-0: #e2e7f0;
+      --heat-1: color-mix(in srgb, var(--ring-color) 28%, #ffffff);
+      --heat-2: color-mix(in srgb, var(--ring-color) 52%, #ffffff);
+      --heat-3: color-mix(in srgb, var(--ring-color) 76%, #ffffff);
       --heat-4: var(--ring-color);
       --shadow: 0 10px 26px rgba(15, 23, 42, 0.08);
     }
@@ -95,7 +97,7 @@
       min-height: 100dvh;
       display: flex;
       flex-direction: column;
-      padding: env(safe-area-inset-top, 10px) 16px calc(env(safe-area-inset-bottom, 16px) + 14px);
+      padding: env(safe-area-inset-top, 10px) 16px calc(env(safe-area-inset-bottom, 20px) + 32px);
       position: relative;
     }
 
@@ -130,6 +132,7 @@
     }
     body.zen-active .zen-exit-btn { display: inline-flex; align-items: center; gap: 6px; }
     body.zen-active #view-timer .topbar,
+    body.zen-active #view-timer .mode-row,
     body.zen-active #view-timer .goal-header,
     body.zen-active #view-timer .preset-row,
     body.zen-active #view-timer .adjust-row,
@@ -137,27 +140,34 @@
       display: none !important;
     }
     body.zen-active .ring-wrap {
-      width: min(334px, 86vw);
-      height: min(334px, 86vw);
+      width: min(330px, 86vw);
+      height: min(330px, 86vw);
     }
     body.zen-active .controls {
       margin-bottom: 24px;
       opacity: 0.85;
     }
 
-    /* Top Bar */
+    /* Top Bar (Never Overflows) */
     .topbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 6px;
-      padding: 8px 0 12px;
+      gap: 8px;
+      padding: 6px 0 8px;
       z-index: 2;
+      width: 100%;
+    }
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
     }
 
     .icon-btn {
-      width: 36px;
-      height: 36px;
+      width: 38px;
+      height: 38px;
       border-radius: 50%;
       background: var(--surface);
       border: 1px solid var(--border);
@@ -165,6 +175,7 @@
       align-items: center;
       justify-content: center;
       color: var(--text);
+      flex-shrink: 0;
       transition: transform 0.12s, background 0.15s, border-color 0.2s, color 0.2s;
     }
     .icon-btn:active { transform: scale(0.92); }
@@ -173,27 +184,37 @@
       color: var(--ring-color);
       background: color-mix(in srgb, var(--ring-color) 14%, var(--surface));
     }
-    .icon-btn svg { width: 17px; height: 17px; stroke-width: 2; }
+    .icon-btn svg { width: 18px; height: 18px; stroke-width: 2; }
 
     .pill-btn {
-      height: 36px;
-      padding: 0 11px;
+      height: 38px;
+      padding: 0 13px;
       border-radius: 999px;
       background: var(--surface);
       border: 1px solid var(--border);
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 700;
       display: inline-flex;
       align-items: center;
       gap: 6px;
       color: var(--text);
+      flex-shrink: 0;
       transition: transform 0.12s;
     }
     .pill-btn:active { transform: scale(0.95); }
 
-    /* Mode Switcher */
-    .mode-switch {
+    /* Mode Switcher Row */
+    .mode-row {
       display: flex;
+      justify-content: center;
+      margin: 2px 0 6px;
+      z-index: 2;
+    }
+    .mode-switch {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      width: 100%;
+      max-width: 290px;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 999px;
@@ -201,54 +222,55 @@
       gap: 2px;
     }
     .mode-btn {
-      padding: 6px 10px;
+      padding: 7px 8px;
       border-radius: 999px;
-      font-size: 12px;
+      font-size: 12.5px;
       font-weight: 600;
       color: var(--text-muted);
       transition: all 0.18s;
+      text-align: center;
     }
     .mode-btn.active {
       background: var(--surface-2);
       color: var(--text);
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
     }
 
     /* Daily Goal Header */
     .goal-header {
       text-align: center;
-      margin: 2px auto 6px;
+      margin: 0 auto 4px;
       width: 100%;
-      max-width: 270px;
-      padding: 8px 14px;
-      border-radius: 16px;
+      max-width: 260px;
+      padding: 6px 12px;
+      border-radius: 14px;
       transition: background 0.15s;
       z-index: 2;
     }
     .goal-header:active { background: var(--surface); }
     .goal-tag-title {
-      font-size: 20px;
+      font-size: 19px;
       font-weight: 700;
       letter-spacing: -0.3px;
-      margin-bottom: 3px;
+      margin-bottom: 2px;
       display: inline-flex;
       align-items: center;
       gap: 6px;
     }
     .goal-nums {
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 600;
       color: var(--text);
       font-variant-numeric: tabular-nums;
-      margin-bottom: 7px;
+      margin-bottom: 6px;
     }
     .goal-nums span { color: var(--text-muted); font-weight: 500; }
     .goal-bar-wrap {
-      height: 6px;
+      height: 5px;
       border-radius: 999px;
       background: var(--surface-2);
       overflow: hidden;
-      margin-bottom: 5px;
+      margin-bottom: 4px;
     }
     .goal-bar-fill {
       height: 100%;
@@ -271,14 +293,14 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      margin: 2px 0 8px;
+      margin: 2px 0 6px;
       position: relative;
     }
 
     .ring-ambient {
       position: absolute;
-      width: min(290px, 76vw);
-      height: min(290px, 76vw);
+      width: min(275px, 74vw);
+      height: min(275px, 74vw);
       border-radius: 50%;
       background: radial-gradient(circle, var(--ring-color) 0%, transparent 70%);
       opacity: 0.11;
@@ -298,8 +320,8 @@
 
     .ring-wrap {
       position: relative;
-      width: min(306px, 80vw);
-      height: min(306px, 80vw);
+      width: min(296px, 78vw);
+      height: min(296px, 78vw);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -318,14 +340,14 @@
 
     .ring-center {
       position: absolute;
-      inset: 52px;
+      inset: 50px;
       border-radius: 50%;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       pointer-events: none;
-      gap: 6px;
+      gap: 5px;
     }
     .ring-center > button { pointer-events: auto; }
 
@@ -333,14 +355,14 @@
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      padding: 6px 14px;
+      padding: 5px 13px;
       border-radius: 999px;
       background: var(--surface);
       border: 1px solid var(--border);
       font-size: 13px;
       font-weight: 700;
       color: var(--text);
-      max-width: 175px;
+      max-width: 170px;
       transition: transform 0.12s, border-color 0.2s;
     }
     .tag-pill:active { transform: scale(0.95); }
@@ -367,7 +389,7 @@
     .phase-label.overtime { color: var(--overtime); }
 
     .time-btn {
-      font-size: clamp(42px, 11.5vw, 54px);
+      font-size: clamp(42px, 11.5vw, 52px);
       font-weight: 500;
       letter-spacing: -1.2px;
       line-height: 1.05;
@@ -385,14 +407,14 @@
       font-weight: 600;
       color: var(--text-muted);
       opacity: 0.72;
-      min-height: 16px;
+      min-height: 15px;
       transition: color 0.15s;
     }
     .drag-hint.active { color: var(--ring-color); opacity: 1; }
 
     .cycle-badge {
       min-width: 36px;
-      height: 24px;
+      height: 23px;
       padding: 0 10px;
       border-radius: 999px;
       background: var(--surface);
@@ -405,13 +427,13 @@
       justify-content: center;
     }
 
-    /* Presets Row (Timer & Pomodoro) */
+    /* Presets Row */
     .preset-row {
       display: none;
       align-items: center;
       justify-content: center;
       gap: 6px;
-      margin: 4px 0 8px;
+      margin: 2px 0 8px;
       flex-wrap: wrap;
     }
     .preset-row.show { display: flex; }
@@ -438,13 +460,13 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      margin: 6px 0 16px;
+      margin: 4px 0 14px;
     }
     .adj-btn {
-      height: 38px;
+      height: 36px;
       min-width: 56px;
       padding: 0 12px;
-      border-radius: 13px;
+      border-radius: 12px;
       background: var(--surface);
       border: 1px solid var(--border);
       font-size: 13px;
@@ -466,11 +488,11 @@
       align-items: center;
       justify-content: center;
       gap: 24px;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
     .ctrl-side {
-      width: 52px;
-      height: 52px;
+      width: 50px;
+      height: 50px;
       border-radius: 50%;
       background: var(--surface);
       border: 1px solid var(--border);
@@ -481,11 +503,11 @@
       transition: transform 0.12s, background 0.15s;
     }
     .ctrl-side:active { transform: scale(0.91); background: var(--surface-2); }
-    .ctrl-side svg { width: 21px; height: 21px; }
+    .ctrl-side svg { width: 20px; height: 20px; }
 
     .ctrl-play {
-      width: 74px;
-      height: 74px;
+      width: 72px;
+      height: 72px;
       border-radius: 50%;
       background: var(--play-bg);
       color: var(--play-fg);
@@ -496,14 +518,13 @@
       transition: transform 0.12s;
     }
     .ctrl-play:active { transform: scale(0.92); }
-    .ctrl-play svg { width: 30px; height: 30px; }
+    .ctrl-play svg { width: 28px; height: 28px; }
 
     .sub-controls {
       display: flex;
       justify-content: center;
       gap: 14px;
-      min-height: 28px;
-      margin-bottom: 2px;
+      min-height: 26px;
     }
     .text-link-btn {
       font-size: 12px;
@@ -514,7 +535,11 @@
     }
     .text-link-btn:active { background: var(--surface-2); }
 
-    /* ==================== STATS VIEW (REDESIGNED) ==================== */
+    /* ==================== STATS VIEW ==================== */
+    #view-stats {
+      padding-bottom: 36px;
+    }
+
     .backup-banner {
       display: none;
       align-items: center;
@@ -524,7 +549,7 @@
       border-radius: 14px;
       background: color-mix(in srgb, var(--ring-color) 12%, var(--surface));
       border: 1px solid color-mix(in srgb, var(--ring-color) 35%, var(--border));
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       font-size: 12px;
     }
     .backup-banner.show { display: flex; }
@@ -536,7 +561,7 @@
       letter-spacing: 1.4px;
       text-transform: uppercase;
       color: var(--text-muted);
-      margin: 18px 0 8px;
+      margin: 16px 0 8px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -545,9 +570,82 @@
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 15px;
+      border-radius: 18px;
+      padding: 14px;
     }
+
+    /* Heatmap (Top of Stats, High Contrast, Unclipped) */
+    .heatmap-card {
+      padding: 13px 14px;
+    }
+    .heatmap-scroll {
+      overflow-x: auto;
+      padding: 2px 2px 6px;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+    .heatmap-scroll::-webkit-scrollbar { display: none; }
+
+    .heatmap-months {
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: 13px;
+      gap: 3px;
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      height: 14px;
+      width: max-content;
+    }
+    .heatmap-months span { white-space: nowrap; }
+
+    .heatmap-grid {
+      display: grid;
+      grid-template-rows: repeat(7, 13px);
+      grid-auto-flow: column;
+      grid-auto-columns: 13px;
+      gap: 3px;
+      width: max-content;
+    }
+    .heat-cell {
+      width: 13px;
+      height: 13px;
+      border-radius: 3px;
+      background: var(--heat-0);
+      cursor: pointer;
+      transition: transform 0.1s;
+    }
+    .heat-cell[data-level="1"] { background: var(--heat-1); }
+    .heat-cell[data-level="2"] { background: var(--heat-2); }
+    .heat-cell[data-level="3"] { background: var(--heat-3); }
+    .heat-cell[data-level="4"] { background: var(--heat-4); }
+    .heat-cell.selected { outline: 2px solid var(--text); outline-offset: 1px; }
+    .heat-cell.future { opacity: 0.28; pointer-events: none; }
+
+    .heatmap-legend {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      margin-top: 8px;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+    .legend-sq { width: 11px; height: 11px; border-radius: 2.5px; }
+
+    .heatmap-detail {
+      margin-top: 10px;
+      padding: 8px 12px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      font-size: 12px;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .heatmap-detail.show { display: flex; }
 
     /* Period Tabs & Nav */
     .period-tabs {
@@ -558,6 +656,7 @@
       overflow: hidden;
       padding: 3px;
       gap: 3px;
+      margin-top: 14px;
       background: var(--surface);
     }
     .period-tab {
@@ -613,8 +712,8 @@
     .hero-stats {
       background: linear-gradient(145deg, color-mix(in srgb, var(--ring-color) 15%, var(--surface)), var(--surface) 62%);
       border: 1px solid color-mix(in srgb, var(--ring-color) 28%, var(--border));
-      border-radius: 22px;
-      padding: 16px;
+      border-radius: 20px;
+      padding: 15px;
       margin-bottom: 12px;
     }
     .hero-top {
@@ -622,7 +721,7 @@
       align-items: flex-end;
       justify-content: space-between;
       gap: 12px;
-      padding-bottom: 14px;
+      padding-bottom: 12px;
       border-bottom: 1px solid var(--border);
     }
     .hero-big-label {
@@ -634,7 +733,7 @@
       margin-bottom: 4px;
     }
     .hero-big-val {
-      font-size: 34px;
+      font-size: 32px;
       font-weight: 700;
       letter-spacing: -1px;
       line-height: 1;
@@ -644,7 +743,7 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 7px 12px;
+      padding: 6px 12px;
       border-radius: 999px;
       background: var(--surface);
       border: 1px solid var(--border);
@@ -657,12 +756,12 @@
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 8px;
-      padding-top: 12px;
+      padding-top: 11px;
     }
     .kpi-mini-box {
       background: color-mix(in srgb, var(--surface-2) 65%, transparent);
       border-radius: 12px;
-      padding: 9px 8px;
+      padding: 8px 6px;
       text-align: center;
     }
     .kpi-mini-val {
@@ -701,16 +800,14 @@
     .insight-pill strong { font-variant-numeric: tabular-nums; color: var(--text); }
 
     /* Bar Chart with Gridlines */
-    .chart-card {
-      position: relative;
-    }
+    .chart-card { position: relative; }
     .chart-area {
       position: relative;
-      height: 158px;
+      height: 136px;
       display: flex;
       align-items: flex-end;
       gap: 4px;
-      padding: 20px 2px 4px;
+      padding: 18px 2px 4px;
       border-bottom: 1px solid var(--border);
     }
     .chart-gridline {
@@ -784,12 +881,11 @@
       display: flex;
       align-items: center;
       gap: 16px;
-      margin-bottom: 12px;
     }
     .donut-wrap {
       position: relative;
-      width: 112px;
-      height: 112px;
+      width: 108px;
+      height: 108px;
       flex-shrink: 0;
     }
     .donut-center {
@@ -847,73 +943,6 @@
     }
     .tag-stat-fill { height: 100%; border-radius: 999px; }
 
-    /* Heatmap */
-    .heatmap-scroll {
-      overflow-x: auto;
-      padding-bottom: 6px;
-      scrollbar-width: none;
-    }
-    .heatmap-scroll::-webkit-scrollbar { display: none; }
-
-    .heatmap-months {
-      display: grid;
-      grid-auto-flow: column;
-      grid-auto-columns: 14px;
-      gap: 3px;
-      font-size: 10px;
-      color: var(--text-muted);
-      margin-bottom: 5px;
-      height: 14px;
-    }
-    .heatmap-months span { white-space: nowrap; }
-
-    .heatmap-grid {
-      display: grid;
-      grid-template-rows: repeat(7, 14px);
-      grid-auto-flow: column;
-      grid-auto-columns: 14px;
-      gap: 3px;
-      width: max-content;
-    }
-    .heat-cell {
-      width: 14px;
-      height: 14px;
-      border-radius: 3.5px;
-      background: var(--heat-0);
-      cursor: pointer;
-      transition: transform 0.1s;
-    }
-    .heat-cell[data-level="1"] { background: var(--heat-1); }
-    .heat-cell[data-level="2"] { background: var(--heat-2); }
-    .heat-cell[data-level="3"] { background: var(--heat-3); }
-    .heat-cell[data-level="4"] { background: var(--heat-4); }
-    .heat-cell.selected { outline: 2px solid var(--text); outline-offset: 1px; }
-    .heat-cell.future { opacity: 0.25; pointer-events: none; }
-
-    .heatmap-legend {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 5px;
-      margin-top: 10px;
-      font-size: 11px;
-      color: var(--text-muted);
-    }
-    .legend-sq { width: 11px; height: 11px; border-radius: 2.5px; }
-
-    .heatmap-detail {
-      margin-top: 10px;
-      padding: 8px 12px;
-      border-radius: 12px;
-      background: var(--surface-2);
-      font-size: 12px;
-      display: none;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-    .heatmap-detail.show { display: flex; }
-
     /* History List */
     .filter-bar {
       display: flex;
@@ -946,7 +975,6 @@
       display: flex;
       flex-direction: column;
       gap: 8px;
-      padding-bottom: 28px;
     }
     .session-card {
       background: var(--surface);
@@ -1023,7 +1051,7 @@
     }
     .empty-state {
       text-align: center;
-      padding: 26px 16px;
+      padding: 20px 14px;
       color: var(--text-muted);
       font-size: 13px;
     }
@@ -1260,12 +1288,12 @@
       color: var(--text);
     }
 
-    /* Toast with Quick Quality Rating */
+    /* Toast with Quick Focus Rating */
     .toast {
       position: fixed;
       left: 50%;
-      bottom: calc(env(safe-area-inset-bottom, 12px) + 16px);
-      transform: translateX(-50%) translateY(130px);
+      bottom: calc(env(safe-area-inset-bottom, 16px) + 18px);
+      transform: translateX(-50%) translateY(140px);
       background: var(--surface-2);
       border: 1px solid var(--border);
       color: var(--text);
@@ -1383,19 +1411,14 @@
   <div class="app">
     <!-- ==================== TIMER VIEW ==================== -->
     <div id="view-timer" class="view active">
+      <!-- Top Bar Row 1: Stats + Action Icons (Zero Overflow) -->
       <div class="topbar">
         <button class="pill-btn" id="btn-open-stats" title="Statistics">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>
           Stats
         </button>
 
-        <div class="mode-switch">
-          <button class="mode-btn active" data-mode="pomodoro">Pomo</button>
-          <button class="mode-btn" data-mode="timer">Timer</button>
-          <button class="mode-btn" data-mode="stopwatch">Watch</button>
-        </div>
-
-        <div style="display:flex; gap:4px;">
+        <div class="topbar-actions">
           <button class="icon-btn" id="btn-zen" title="Zen Fullscreen Mode">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
           </button>
@@ -1406,6 +1429,15 @@
           <button class="icon-btn" id="btn-open-settings" title="Settings">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
           </button>
+        </div>
+      </div>
+
+      <!-- Row 2: Mode Switcher -->
+      <div class="mode-row">
+        <div class="mode-switch">
+          <button class="mode-btn active" data-mode="pomodoro">Pomodoro</button>
+          <button class="mode-btn" data-mode="timer">Timer</button>
+          <button class="mode-btn" data-mode="stopwatch">Stopwatch</button>
         </div>
       </div>
 
@@ -1427,7 +1459,7 @@
               <span class="tag-dot" id="active-tag-dot"></span>
               <span class="tag-pill-name" id="active-tag-name">Study</span>
             </button>
-            <div class="phase-label" id="phase-label">READY</div>
+            <div class="phase-label" id="phase-label">FOCUS</div>
             <button class="time-btn" id="time-display" title="Tap to type exact minutes">25:00</button>
             <div class="drag-hint" id="drag-hint">Drag ring or tap time</div>
             <div class="cycle-badge" id="cycle-badge">1 / 4</div>
@@ -1489,7 +1521,7 @@
           <span style="font-size:19px; font-weight:700;">Stats</span>
         </div>
 
-        <div style="display:flex; gap:6px;">
+        <div class="topbar-actions">
           <button class="pill-btn" id="btn-toggle-cal">Shamsi</button>
           <button class="pill-btn" id="btn-open-export">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
@@ -1507,6 +1539,31 @@
         <div class="backup-banner-actions">
           <button class="today-chip" id="btn-banner-backup">Backup Now</button>
           <button class="text-link-btn" id="btn-banner-dismiss" style="padding:4px 6px;">✕</button>
+        </div>
+      </div>
+
+      <!-- Heatmap at TOP (Fully Visible, No Clipping) -->
+      <div class="section-title" style="margin-top:4px;">
+        <span>ACTIVITY HEATMAP</span>
+        <span id="heatmap-range-label">Last 12 Months</span>
+      </div>
+      <div class="card heatmap-card">
+        <div class="heatmap-scroll" id="heatmap-scroll">
+          <div class="heatmap-months" id="heatmap-months"></div>
+          <div class="heatmap-grid" id="heatmap-grid"></div>
+        </div>
+        <div class="heatmap-legend">
+          <span>Less</span>
+          <span class="legend-sq" style="background:var(--heat-0)"></span>
+          <span class="legend-sq" style="background:var(--heat-1)"></span>
+          <span class="legend-sq" style="background:var(--heat-2)"></span>
+          <span class="legend-sq" style="background:var(--heat-3)"></span>
+          <span class="legend-sq" style="background:var(--heat-4)"></span>
+          <span>More</span>
+        </div>
+        <div class="heatmap-detail" id="heatmap-detail">
+          <span id="heatmap-detail-text"></span>
+          <button class="today-chip" id="btn-heatmap-jump">View Day</button>
         </div>
       </div>
 
@@ -1584,38 +1641,13 @@
       <div class="card">
         <div class="tag-visual-wrap" id="tag-visual-wrap">
           <div class="donut-wrap" id="donut-wrap">
-            <svg viewBox="0 0 120 120" id="donut-svg" width="112" height="112"></svg>
+            <svg viewBox="0 0 120 120" id="donut-svg" width="108" height="108"></svg>
             <div class="donut-center">
               <strong id="donut-total">0m</strong>
               <span>Focus</span>
             </div>
           </div>
           <div class="tag-stats-list" id="tag-stats-list"></div>
-        </div>
-      </div>
-
-      <!-- Heatmap -->
-      <div class="section-title">
-        <span>ACTIVITY HEATMAP</span>
-        <span id="heatmap-range-label">Last 12 Months</span>
-      </div>
-      <div class="card">
-        <div class="heatmap-scroll" id="heatmap-scroll">
-          <div class="heatmap-months" id="heatmap-months"></div>
-          <div class="heatmap-grid" id="heatmap-grid"></div>
-        </div>
-        <div class="heatmap-legend">
-          <span>Less</span>
-          <span class="legend-sq" style="background:var(--heat-0)"></span>
-          <span class="legend-sq" style="background:var(--heat-1)"></span>
-          <span class="legend-sq" style="background:var(--heat-2)"></span>
-          <span class="legend-sq" style="background:var(--heat-3)"></span>
-          <span class="legend-sq" style="background:var(--heat-4)"></span>
-          <span>More</span>
-        </div>
-        <div class="heatmap-detail" id="heatmap-detail">
-          <span id="heatmap-detail-text"></span>
-          <button class="today-chip" id="btn-heatmap-jump">View Day</button>
         </div>
       </div>
 
@@ -2056,7 +2088,6 @@
       try { localStorage.setItem(key, JSON.stringify(val)); } catch {}
     };
 
-    // IndexedDB Mirror for extra protection
     function openMirrorDB() {
       return new Promise((resolve, reject) => {
         if (!('indexedDB' in window)) return reject();
@@ -2100,7 +2131,6 @@
       }).catch(() => {});
     }
 
-    // Request Persistent Storage from Android/Chrome
     if (navigator.storage && navigator.storage.persist) {
       navigator.storage.persist().catch(() => {});
     }
@@ -2141,7 +2171,6 @@
     const saveActive = () => saveJSON(KEYS.ACTIVE, active);
     const getTag = (id) => tags.find((t) => t.id === id) || tags[0];
 
-    // Study-Day helpers honoring Custom Day Start Hour
     function getStudyNowDate() {
       return new Date(Date.now() - (settings.dayStartHour || 0) * 3600000);
     }
@@ -2163,8 +2192,9 @@
     function applyRingColor() {
       const isBreak = active.mode === 'pomodoro' && active.phase !== 'focus';
       let color = settings.ringColor || '#ff6b1a';
-      // Ensure monochrome light swatch stays visible in light mode
       if (settings.theme === 'light' && color.toLowerCase() === '#e5e7eb') color = '#1f2937';
+      const doneColor = color.toLowerCase() === '#22c55e' ? '#38bdf8' : (settings.theme === 'dark' ? '#22c55e' : '#16a34a');
+      document.documentElement.style.setProperty('--done-color', doneColor);
       if (isBreak) color = settings.theme === 'dark' ? '#22c55e' : '#16a34a';
       document.documentElement.style.setProperty('--ring-color', color);
     }
@@ -2353,7 +2383,6 @@
       const now = Date.now();
       const elapsed = getElapsedSec(now);
       if (elapsed >= active.targetSec) {
-        // Keep counting in Overtime if enabled for focus/timer
         if (settings.overtimeEnabled && (active.mode === 'timer' || active.phase === 'focus')) {
           return;
         }
@@ -2478,7 +2507,7 @@
       renderTimerView();
     }
 
-    /* ==================== 6. INTERACTIVE RING & DRAG-TO-SET DIAL ==================== */
+    /* ==================== 6. INTERACTIVE RING & SEGMENTED CONSUMPTION ==================== */
     let isDraggingRing = false;
     let lastDragDeg = 0;
     let dragFloatMin = 30;
@@ -2491,7 +2520,7 @@
 
     function describeArc(cx, cy, r, startDeg, endDeg) {
       let span = endDeg - startDeg;
-      if (span <= 0.1) return '';
+      if (span <= 0.15) return '';
       if (span >= 359.8) span = 359.8;
       const p1 = polar(cx, cy, r, startDeg);
       const p2 = polar(cx, cy, r, startDeg + span);
@@ -2609,16 +2638,8 @@
 
       const knobR = isDraggingRing ? 13 : 10;
 
-      if (overtime) {
-        const extraLap = ((elapsed - active.targetSec) % 60) / 60;
-        const deg = extraLap === 0 ? 359.8 : extraLap * 360;
-        html += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${strokeColor}" stroke-width="11" opacity="0.28"/>`;
-        if (deg > 0.3) {
-          html += `<path d="${describeArc(cx, cy, r, 0, deg)}" fill="none" stroke="${strokeColor}" stroke-width="11" stroke-linecap="round"/>`;
-        }
-        const dot = polar(cx, cy, r, deg >= 359.7 ? 0 : deg);
-        html += `<circle cx="${dot.x.toFixed(2)}" cy="${dot.y.toFixed(2)}" r="10" fill="${strokeColor}" stroke="#ffffff" stroke-width="3.5"/>`;
-      } else if (isDraggingRing || active.mode === 'timer' || (active.mode === 'pomodoro' && isBreak)) {
+      if (isDraggingRing) {
+        // While actively dragging: smooth 60-minute analog dial (up to 180m)
         html += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="var(--ring-track)" stroke-width="11"/>`;
         if (remaining > 0) {
           const laps = Math.floor((remaining - 1) / 3600);
@@ -2628,39 +2649,108 @@
             html += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${strokeColor}" stroke-width="11" opacity="0.34"/>`;
           }
           if (deg > 0.3) {
-            html += `<path d="${describeArc(cx, cy, r, 0, deg)}" fill="none" stroke="${strokeColor}" stroke-width="${laps >= 1 ? 12 : 11}" stroke-linecap="round"/>`;
+            html += `<path d="${describeArc(cx, cy, r, 0, deg)}" fill="none" stroke="${strokeColor}" stroke-width="12" stroke-linecap="round"/>`;
           }
           const dot = polar(cx, cy, r, deg >= 359.7 ? 0 : deg);
-          if (isDraggingRing) {
-            html += `<circle cx="${dot.x.toFixed(2)}" cy="${dot.y.toFixed(2)}" r="20" fill="${strokeColor}" opacity="0.24"/>`;
-          }
-          html += `<circle cx="${dot.x.toFixed(2)}" cy="${dot.y.toFixed(2)}" r="${knobR}" fill="${strokeColor}" stroke="#ffffff" stroke-width="3.5"/>`;
-        } else {
-          const dot = polar(cx, cy, r, 0);
+          html += `<circle cx="${dot.x.toFixed(2)}" cy="${dot.y.toFixed(2)}" r="20" fill="${strokeColor}" opacity="0.24"/>`;
           html += `<circle cx="${dot.x.toFixed(2)}" cy="${dot.y.toFixed(2)}" r="${knobR}" fill="${strokeColor}" stroke="#ffffff" stroke-width="3.5"/>`;
         }
-      } else if (active.mode === 'pomodoro') {
+      } else if (overtime) {
+        const extraLap = ((elapsed - active.targetSec) % 60) / 60;
+        const deg = extraLap === 0 ? 359.8 : extraLap * 360;
+        html += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${strokeColor}" stroke-width="11" opacity="0.28"/>`;
+        if (deg > 0.3) {
+          html += `<path d="${describeArc(cx, cy, r, 0, deg)}" fill="none" stroke="${strokeColor}" stroke-width="11" stroke-linecap="round"/>`;
+        }
+        const dot = polar(cx, cy, r, deg >= 359.7 ? 0 : deg);
+        html += `<circle cx="${dot.x.toFixed(2)}" cy="${dot.y.toFixed(2)}" r="10" fill="${strokeColor}" stroke="#ffffff" stroke-width="3.5"/>`;
+      } else if (active.mode === 'pomodoro' && !isBreak) {
+        // POMODORO FOCUS: All N cycles start FULL colored; active cycle consumes clockwise; completed cycles change to --done-color!
         const N = Math.max(1, settings.pomoCycles);
         const gap = N === 1 ? 14 : Math.min(16, 48 / N);
         const segSpan = (360 / N) - gap;
-        const remFrac = Math.max(0, Math.min(1, remaining / Math.max(1, active.targetSec)));
+        const consumedFrac = Math.max(0, Math.min(1, elapsed / Math.max(1, active.targetSec)));
+        let knobPos = null;
 
         for (let i = 0; i < N; i++) {
           const start = i * (360 / N) + gap / 2;
           const end = start + segSpan;
+
+          // Base dark track
           html += `<path d="${describeArc(cx, cy, r, start, end)}" fill="none" stroke="var(--ring-track)" stroke-width="11" stroke-linecap="round"/>`;
+
           if (i < active.cycle - 1) {
-            html += `<path d="${describeArc(cx, cy, r, start, end)}" fill="none" stroke="${strokeColor}" stroke-width="11" stroke-linecap="round" opacity="0.4"/>`;
+            // Completed cycle -> changes color to distinct done color
+            html += `<path d="${describeArc(cx, cy, r, start, end)}" fill="none" stroke="var(--done-color)" stroke-width="11" stroke-linecap="round" opacity="0.55"/>`;
           } else if (i === active.cycle - 1) {
-            const activeEnd = start + segSpan * remFrac;
-            if (remFrac > 0.005) {
-              html += `<path d="${describeArc(cx, cy, r, start, activeEnd)}" fill="none" stroke="${strokeColor}" stroke-width="11" stroke-linecap="round"/>`;
+            // Active cycle -> consumes clockwise from start to end
+            const splitDeg = start + segSpan * consumedFrac;
+            if (consumedFrac > 0.005) {
+              html += `<path d="${describeArc(cx, cy, r, start, splitDeg)}" fill="none" stroke="var(--done-color)" stroke-width="11" stroke-linecap="round" opacity="0.35"/>`;
             }
-            const dot = polar(cx, cy, r, activeEnd);
-            html += `<circle cx="${dot.x.toFixed(2)}" cy="${dot.y.toFixed(2)}" r="${knobR}" fill="${strokeColor}" stroke="#ffffff" stroke-width="3.5"/>`;
+            if (consumedFrac < 0.995) {
+              html += `<path d="${describeArc(cx, cy, r, splitDeg, end)}" fill="none" stroke="${strokeColor}" stroke-width="11" stroke-linecap="round"/>`;
+            }
+            knobPos = polar(cx, cy, r, splitDeg);
+          } else {
+            // Upcoming cycles -> FULL ring color waiting to be consumed
+            html += `<path d="${describeArc(cx, cy, r, start, end)}" fill="none" stroke="${strokeColor}" stroke-width="11" stroke-linecap="round"/>`;
           }
         }
+        if (knobPos) {
+          html += `<circle cx="${knobPos.x.toFixed(2)}" cy="${knobPos.y.toFixed(2)}" r="${knobR}" fill="${strokeColor}" stroke="#ffffff" stroke-width="3.5"/>`;
+        }
+      } else if (active.mode === 'timer') {
+        // TIMER MODE: 4 full segments that get consumed clockwise piece-by-piece from 100% down to 0%
+        const N = 4;
+        const gap = 12;
+        const segSpan = (360 / N) - gap;
+        const totalConsumed = Math.max(0, Math.min(1, elapsed / Math.max(1, active.targetSec)));
+        let knobPos = polar(cx, cy, r, gap / 2);
+
+        for (let i = 0; i < N; i++) {
+          const start = i * (360 / N) + gap / 2;
+          const end = start + segSpan;
+          const segLo = i / N;
+          const segHi = (i + 1) / N;
+
+          html += `<path d="${describeArc(cx, cy, r, start, end)}" fill="none" stroke="var(--ring-track)" stroke-width="11" stroke-linecap="round"/>`;
+
+          if (totalConsumed >= segHi) {
+            // Segment fully consumed -> changed to subtle completed color
+            html += `<path d="${describeArc(cx, cy, r, start, end)}" fill="none" stroke="var(--done-color)" stroke-width="11" stroke-linecap="round" opacity="0.45"/>`;
+            if (i === N - 1) knobPos = polar(cx, cy, r, end);
+          } else if (totalConsumed <= segLo) {
+            // Segment still full
+            html += `<path d="${describeArc(cx, cy, r, start, end)}" fill="none" stroke="${strokeColor}" stroke-width="11" stroke-linecap="round"/>`;
+            if (totalConsumed === 0 && i === 0) knobPos = polar(cx, cy, r, start);
+          } else {
+            // Active segment draining clockwise
+            const localFrac = (totalConsumed - segLo) / (1 / N);
+            const splitDeg = start + segSpan * localFrac;
+            if (localFrac > 0.005) {
+              html += `<path d="${describeArc(cx, cy, r, start, splitDeg)}" fill="none" stroke="var(--done-color)" stroke-width="11" stroke-linecap="round" opacity="0.32"/>`;
+            }
+            if (localFrac < 0.995) {
+              html += `<path d="${describeArc(cx, cy, r, splitDeg, end)}" fill="none" stroke="${strokeColor}" stroke-width="11" stroke-linecap="round"/>`;
+            }
+            knobPos = polar(cx, cy, r, splitDeg);
+          }
+        }
+        html += `<circle cx="${knobPos.x.toFixed(2)}" cy="${knobPos.y.toFixed(2)}" r="${knobR}" fill="${strokeColor}" stroke="#ffffff" stroke-width="3.5"/>`;
+      } else if (active.mode === 'pomodoro' && isBreak) {
+        // POMODORO BREAK: Full green break ring draining clockwise
+        const start = 7, end = 353, span = end - start;
+        const consumedFrac = Math.max(0, Math.min(1, elapsed / Math.max(1, active.targetSec)));
+        const splitDeg = start + span * consumedFrac;
+        html += `<path d="${describeArc(cx, cy, r, start, end)}" fill="none" stroke="var(--ring-track)" stroke-width="11" stroke-linecap="round"/>`;
+        if (consumedFrac < 0.995) {
+          html += `<path d="${describeArc(cx, cy, r, splitDeg, end)}" fill="none" stroke="${strokeColor}" stroke-width="11" stroke-linecap="round"/>`;
+        }
+        const dot = polar(cx, cy, r, splitDeg);
+        html += `<circle cx="${dot.x.toFixed(2)}" cy="${dot.y.toFixed(2)}" r="${knobR}" fill="${strokeColor}" stroke="#ffffff" stroke-width="3.5"/>`;
       } else {
+        // STOPWATCH MODE
         const lapFrac = (elapsed % 60) / 60;
         const deg = elapsed > 0 ? (lapFrac === 0 ? 359.8 : lapFrac * 360) : 0;
         html += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="var(--ring-track)" stroke-width="11"/>`;
@@ -2694,7 +2784,6 @@
         b.classList.toggle('active', b.dataset.mode === active.mode);
       });
 
-      // Study Day Progress
       const todayKey = getStudyDayKey(Date.now());
       const todaySec = sessions
         .filter((s) => getStudyDayKey(s.startTime) === todayKey)
@@ -2764,7 +2853,6 @@
         }
       }
 
-      // Presets Visibility
       const showPomoPresets = active.mode === 'pomodoro' && active.phase === 'focus' && !active.running && elapsed === 0;
       document.getElementById('pomo-presets').classList.toggle('show', showPomoPresets);
       if (showPomoPresets) {
@@ -2783,12 +2871,10 @@
         });
       }
 
-      // Play/Pause Icon
       document.getElementById('btn-play-pause').innerHTML = active.running
         ? '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>'
         : '<svg viewBox="0 0 24 24" fill="currentColor" style="margin-left:3px;"><polygon points="6 4 20 12 6 20 6 4"/></svg>';
 
-      // Finish button icon
       document.getElementById('btn-finish').innerHTML = (active.mode === 'pomodoro' && !overtime)
         ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19"/></svg>'
         : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
@@ -3081,11 +3167,10 @@
       labelsEl.innerHTML = '';
       tooltipEl.textContent = 'Tap any bar for details';
 
-      // Reference gridlines
       if (rawMax > 0) {
         const topLine = document.createElement('div');
         topLine.className = 'chart-gridline';
-        topLine.style.top = '20px';
+        topLine.style.top = '18px';
         topLine.innerHTML = `<span>${formatDuration(maxSec)}</span>`;
         chartEl.appendChild(topLine);
 
@@ -3175,7 +3260,6 @@
         document.getElementById('kpi-goal-lbl').textContent = 'Goal Met';
       }
 
-      // Insights: Peak Hour & Deep Focus %
       if (periodSessions.length > 0) {
         const hourMap = new Array(24).fill(0);
         periodSessions.forEach((s) => { hourMap[new Date(s.startTime).getHours()] += s.durationSec; });
@@ -3195,10 +3279,9 @@
         document.getElementById('insight-quality').textContent = '—';
       }
 
-      renderBarChart(periodSessions, bounds);
       renderHeatmap();
+      renderBarChart(periodSessions, bounds);
 
-      // Tag breakdown + Donut
       const tagMap = new Map();
       periodSessions.forEach((s) => {
         tagMap.set(s.tagId, (tagMap.get(s.tagId) || 0) + s.durationSec);
@@ -3208,7 +3291,7 @@
 
       const tagStatsEl = document.getElementById('tag-stats-list');
       if (sortedTags.length === 0) {
-        tagStatsEl.innerHTML = '<div class="empty-state" style="padding:14px;">No focus time recorded in this period</div>';
+        tagStatsEl.innerHTML = '<div class="empty-state" style="padding:10px;">No focus time recorded in this period</div>';
       } else {
         tagStatsEl.innerHTML = sortedTags.map(([tid, sec]) => {
           const t = getTag(tid);
@@ -3236,7 +3319,6 @@
         });
       }
 
-      // History Filter Chips
       const filterBar = document.getElementById('history-filter-bar');
       let chipsHtml = `<button class="filter-chip ${historyTagFilter === 'all' ? 'active' : ''}" data-tag="all">All Tags</button>`;
       tags.forEach((t) => {
@@ -3252,7 +3334,6 @@
         });
       });
 
-      // History List
       const filtered = historyTagFilter === 'all'
         ? periodSessions
         : periodSessions.filter((s) => s.tagId === historyTagFilter);
@@ -3291,7 +3372,7 @@
       }
     }
 
-    /* ==================== 8. MODALS (QUICK TIME, TAGS, SETTINGS, SESSION+SPLIT, EXPORT+PDF) ==================== */
+    /* ==================== 8. MODALS ==================== */
     function openModal(id) { document.getElementById(id).classList.add('open'); }
     function closeModal(id) { document.getElementById(id).classList.remove('open'); }
 
@@ -3302,7 +3383,6 @@
       bd.addEventListener('click', (e) => { if (e.target === bd) bd.classList.remove('open'); });
     });
 
-    // --- Quick Time Modal ---
     document.getElementById('time-display').addEventListener('click', () => {
       if (active.mode === 'stopwatch' || active.running) return;
       const elapsed = getElapsedSec();
@@ -3943,6 +4023,7 @@
       periodAnchor = getStudyNowDate();
       document.getElementById('view-timer').classList.remove('active');
       document.getElementById('view-stats').classList.add('active');
+      window.scrollTo(0, 0);
       renderStatsView();
     });
 
@@ -3950,6 +4031,7 @@
       currentView = 'timer';
       document.getElementById('view-stats').classList.remove('active');
       document.getElementById('view-timer').classList.add('active');
+      window.scrollTo(0, 0);
       renderTimerView();
     });
 
