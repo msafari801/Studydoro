@@ -1,0 +1,19 @@
+{
+  "name": "Studydoro",
+  "short_name": "Studydoro",
+  "description": "Minimalist Pomodoro, Timer, Stopwatch & Study Analytics",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0f1014",
+  "theme_color": "#0f1014",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "192x192 512x512 any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
