@@ -1,0 +1,2719 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f1014" id="meta-theme" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Studydoro</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <style>
+    :root {
+      --bg: #0f1014;
+      --surface: #171920;
+      --surface-2: #21242e;
+      --border: #2a2e3b;
+      --text: #f4f5f8;
+      --text-muted: #8b90a0;
+      --accent: #ff6b1a;
+      --accent-soft: rgba(255, 107, 26, 0.16);
+      --break: #22c55e;
+      --danger: #ef4444;
+      --ring-track: #262934;
+      --play-bg: #f4f5f8;
+      --play-fg: #0f1014;
+      --heat-0: #1d2028;
+      --heat-1: #4a2a19;
+      --heat-2: #8a3f17;
+      --heat-3: #cc5716;
+      --heat-4: #ff6b1a;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    [data-theme="light"] {
+      --bg: #f5f6fa;
+      --surface: #ffffff;
+      --surface-2: #eceff5;
+      --border: #dde1ea;
+      --text: #14161e;
+      --text-muted: #656c7d;
+      --accent: #ea580c;
+      --accent-soft: rgba(234, 88, 12, 0.12);
+      --break: #16a34a;
+      --danger: #dc2626;
+      --ring-track: #e1e5ee;
+      --play-bg: #14161e;
+      --play-fg: #ffffff;
+      --heat-0: #e7eaf0;
+      --heat-1: #fed7aa;
+      --heat-2: #fdba74;
+      --heat-3: #f97316;
+      --heat-4: #c2410c;
+      --shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    input, select, textarea {
+      user-select: text;
+      font-family: inherit;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      min-height: 100dvh;
+      overflow-x: hidden;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+      touch-action: manipulation;
+    }
+
+    .app {
+      max-width: 480px;
+      margin: 0 auto;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      padding: env(safe-area-inset-top, 12px) 16px calc(env(safe-area-inset-bottom, 16px) + 16px);
+    }
+
+    .view { display: none; flex-direction: column; flex: 1; }
+    .view.active { display: flex; }
+
+    /* Top Bar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 0 14px;
+    }
+
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text);
+      transition: transform 0.12s, background 0.15s;
+    }
+    .icon-btn:active { transform: scale(0.93); }
+    .icon-btn svg { width: 19px; height: 19px; stroke-width: 2; }
+
+    .pill-btn {
+      height: 36px;
+      padding: 0 12px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text);
+    }
+    .pill-btn:active { transform: scale(0.96); }
+
+    /* Mode Switcher */
+    .mode-switch {
+      display: flex;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+    .mode-btn {
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      transition: all 0.18s;
+    }
+    .mode-btn.active {
+      background: var(--surface-2);
+      color: var(--text);
+    }
+
+    /* Daily Goal Header */
+    .goal-header {
+      text-align: center;
+      margin: 4px auto 12px;
+      width: 100%;
+      max-width: 260px;
+    }
+    .goal-tag-title {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.2px;
+      margin-bottom: 4px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .goal-nums {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+      margin-bottom: 8px;
+    }
+    .goal-nums span { color: var(--text-muted); font-weight: 500; }
+    .goal-bar-wrap {
+      height: 6px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      overflow: hidden;
+      margin-bottom: 5px;
+    }
+    .goal-bar-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: var(--accent);
+      transition: width 0.35s ease;
+    }
+    .goal-pct {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Ring Area */
+    .ring-section {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin: 4px 0 12px;
+    }
+
+    .ring-wrap {
+      position: relative;
+      width: min(300px, 78vw);
+      height: min(300px, 78vw);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .ring-svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    .ring-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      gap: 8px;
+    }
+    .ring-center > * { pointer-events: auto; }
+
+    .tag-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      max-width: 185px;
+    }
+    .tag-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .tag-pill-name {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .phase-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .time-display {
+      font-size: clamp(44px, 12vw, 56px);
+      font-weight: 500;
+      letter-spacing: -1px;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+      color: var(--text);
+    }
+
+    .cycle-badge {
+      min-width: 30px;
+      height: 26px;
+      padding: 0 10px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 4px;
+    }
+
+    /* Quick Adjust Row */
+    .adjust-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin: 10px 0 18px;
+      flex-wrap: wrap;
+    }
+    .adj-btn {
+      height: 36px;
+      min-width: 52px;
+      padding: 0 12px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+      transition: transform 0.1s, border-color 0.15s, color 0.15s;
+    }
+    .adj-btn.primary {
+      color: var(--text);
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .adj-btn:active { transform: scale(0.93); }
+
+    /* Presets for Timer Mode */
+    .preset-row {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .preset-row.show { display: flex; }
+    .preset-chip {
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+    .preset-chip:active { transform: scale(0.95); }
+
+    /* Main Controls */
+    .controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      margin-bottom: 10px;
+    }
+    .ctrl-side {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text);
+      transition: transform 0.12s;
+    }
+    .ctrl-side:active { transform: scale(0.92); }
+    .ctrl-side svg { width: 22px; height: 22px; }
+
+    .ctrl-play {
+      width: 74px;
+      height: 74px;
+      border-radius: 50%;
+      background: var(--play-bg);
+      color: var(--play-fg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow);
+      transition: transform 0.12s;
+    }
+    .ctrl-play:active { transform: scale(0.93); }
+    .ctrl-play svg { width: 30px; height: 30px; }
+
+    .sub-controls {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      min-height: 28px;
+      margin-bottom: 4px;
+    }
+    .text-link-btn {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      padding: 4px 8px;
+      border-radius: 8px;
+    }
+    .text-link-btn:active { background: var(--surface-2); }
+
+    /* ==================== STATS VIEW ==================== */
+    .section-title {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin: 14px 0 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+    }
+
+    /* Heatmap */
+    .heatmap-scroll {
+      overflow-x: auto;
+      padding-bottom: 6px;
+      scrollbar-width: none;
+    }
+    .heatmap-scroll::-webkit-scrollbar { display: none; }
+
+    .heatmap-months {
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: 14px;
+      gap: 3px;
+      font-size: 10px;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+      height: 14px;
+    }
+    .heatmap-months span { white-space: nowrap; }
+
+    .heatmap-grid {
+      display: grid;
+      grid-template-rows: repeat(7, 14px);
+      grid-auto-flow: column;
+      grid-auto-columns: 14px;
+      gap: 3px;
+      width: max-content;
+    }
+    .heat-cell {
+      width: 14px;
+      height: 14px;
+      border-radius: 3px;
+      background: var(--heat-0);
+      cursor: pointer;
+      transition: transform 0.1s;
+    }
+    .heat-cell[data-level="1"] { background: var(--heat-1); }
+    .heat-cell[data-level="2"] { background: var(--heat-2); }
+    .heat-cell[data-level="3"] { background: var(--heat-3); }
+    .heat-cell[data-level="4"] { background: var(--heat-4); }
+    .heat-cell.selected { outline: 2px solid var(--text); outline-offset: 1px; }
+    .heat-cell.future { opacity: 0.25; pointer-events: none; }
+
+    .heatmap-legend {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      margin-top: 10px;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+    .legend-sq {
+      width: 11px;
+      height: 11px;
+      border-radius: 2px;
+    }
+
+    .heatmap-detail {
+      margin-top: 10px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      font-size: 12px;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .heatmap-detail.show { display: flex; }
+
+    /* Period Tabs */
+    .period-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      margin-top: 16px;
+      background: var(--surface);
+    }
+    .period-tab {
+      padding: 10px 4px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      color: var(--text-muted);
+      border-right: 1px solid var(--border);
+      transition: background 0.15s, color 0.15s;
+    }
+    .period-tab:last-child { border-right: none; }
+    .period-tab.active {
+      background: var(--play-bg);
+      color: var(--play-fg);
+    }
+
+    .period-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 12px 0 8px;
+      gap: 8px;
+    }
+    .period-nav-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      font-weight: 700;
+    }
+    .period-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .today-chip {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    /* Summary KPIs */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      text-align: center;
+      padding: 16px 8px;
+      gap: 8px;
+    }
+    .kpi-val {
+      font-size: 26px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.15;
+    }
+    .kpi-lbl {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* Bar Chart */
+    .chart-wrap {
+      margin-top: 6px;
+    }
+    .bar-chart {
+      height: 150px;
+      display: flex;
+      align-items: flex-end;
+      gap: 4px;
+      padding: 18px 2px 4px;
+      border-bottom: 1px solid var(--border);
+    }
+    .bar-col {
+      flex: 1;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      min-width: 0;
+      cursor: pointer;
+    }
+    .bar-fill {
+      width: 100%;
+      max-width: 24px;
+      min-height: 2px;
+      border-radius: 4px 4px 1px 1px;
+      background: var(--accent);
+      opacity: 0.85;
+      transition: height 0.25s ease, opacity 0.15s;
+    }
+    .bar-fill.empty {
+      background: var(--surface-2);
+      opacity: 0.6;
+    }
+    .bar-col.active .bar-fill { opacity: 1; filter: brightness(1.15); }
+    .bar-labels {
+      display: flex;
+      gap: 4px;
+      padding-top: 6px;
+    }
+    .bar-lbl {
+      flex: 1;
+      text-align: center;
+      font-size: 10px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+    }
+    .chart-tooltip {
+      font-size: 12px;
+      color: var(--text-muted);
+      text-align: center;
+      margin-top: 8px;
+      min-height: 18px;
+      font-weight: 600;
+    }
+
+    /* Tag Breakdown */
+    .tag-stats-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .tag-stat-item {
+      cursor: pointer;
+      padding: 6px 8px;
+      border-radius: 10px;
+      transition: background 0.15s;
+    }
+    .tag-stat-item:hover, .tag-stat-item.filtered {
+      background: var(--surface-2);
+    }
+    .tag-stat-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+    .tag-stat-bar {
+      height: 5px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      overflow: hidden;
+    }
+    .tag-stat-fill {
+      height: 100%;
+      border-radius: 999px;
+    }
+
+    /* History List */
+    .filter-bar {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      scrollbar-width: none;
+    }
+    .filter-bar::-webkit-scrollbar { display: none; }
+    .filter-chip {
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .filter-chip.active {
+      border-color: var(--accent);
+      color: var(--text);
+      background: var(--accent-soft);
+    }
+
+    .history-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-bottom: 24px;
+    }
+    .session-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      transition: transform 0.1s, border-color 0.15s;
+    }
+    .session-card:active { transform: scale(0.985); }
+    .session-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .session-stripe {
+      width: 4px;
+      height: 36px;
+      border-radius: 4px;
+      flex-shrink: 0;
+    }
+    .session-info { min-width: 0; }
+    .session-tag {
+      font-size: 14px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .session-meta {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .mode-badge {
+      font-size: 10px;
+      padding: 1px 6px;
+      border-radius: 5px;
+      background: var(--surface-2);
+      color: var(--text-muted);
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+    .session-dur {
+      font-size: 15px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .empty-state {
+      text-align: center;
+      padding: 28px 16px;
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    /* ==================== MODALS ==================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 100;
+      padding: 12px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: 100%;
+      max-width: 460px;
+      max-height: 88dvh;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+      animation: slideUp 0.18s ease;
+    }
+    @keyframes slideUp {
+      from { transform: translateY(20px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+    .modal-title {
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+    .form-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+    .form-input, .form-select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 14px;
+      outline: none;
+    }
+    .form-input:focus, .form-select:focus {
+      border-color: var(--accent);
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 12px;
+      border-radius: 12px;
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .btn-secondary {
+      width: 100%;
+      padding: 11px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .btn-danger {
+      width: 100%;
+      padding: 11px;
+      border-radius: 12px;
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      color: var(--danger);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .color-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .color-swatch {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      cursor: pointer;
+      border: 2px solid transparent;
+    }
+    .color-swatch.selected {
+      border-color: var(--text);
+      transform: scale(1.12);
+    }
+
+    .tag-list-modal {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .tag-row-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1px solid transparent;
+      cursor: pointer;
+    }
+    .tag-row-item.active { border-color: var(--accent); }
+    .tag-row-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      font-size: 14px;
+    }
+    .tag-del-btn {
+      font-size: 12px;
+      color: var(--text-muted);
+      padding: 4px 8px;
+      border-radius: 8px;
+    }
+    .tag-del-btn:hover { color: var(--danger); }
+
+    .quick-min-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+    .quick-min-btn {
+      flex: 1;
+      min-width: 48px;
+      padding: 7px 6px;
+      border-radius: 9px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(env(safe-area-inset-bottom, 12px) + 18px);
+      transform: translateX(-50%) translateY(90px);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 14px;
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      z-index: 200;
+      max-width: 92vw;
+      transition: transform 0.22s ease;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+    .toast-act {
+      color: var(--accent);
+      font-weight: 700;
+      padding: 3px 6px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <!-- ==================== TIMER VIEW ==================== -->
+    <div id="view-timer" class="view active">
+      <div class="topbar">
+        <button class="pill-btn" id="btn-open-stats" title="Statistics">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>
+          Stats
+        </button>
+
+        <div class="mode-switch">
+          <button class="mode-btn active" data-mode="pomodoro">Pomo</button>
+          <button class="mode-btn" data-mode="timer">Timer</button>
+          <button class="mode-btn" data-mode="stopwatch">Watch</button>
+        </div>
+
+        <div style="display:flex; gap:6px;">
+          <button class="icon-btn" id="btn-theme" title="Toggle Theme"></button>
+          <button class="icon-btn" id="btn-open-settings" title="Settings">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Daily Goal Header -->
+      <div class="goal-header" id="goal-header-click" style="cursor:pointer;">
+        <div class="goal-tag-title" id="header-tag-name">Study</div>
+        <div class="goal-nums" id="header-goal-nums">0h 00m <span>/ 7h 00m</span></div>
+        <div class="goal-bar-wrap"><div class="goal-bar-fill" id="header-goal-bar"></div></div>
+        <div class="goal-pct" id="header-goal-pct">0 %</div>
+      </div>
+
+      <!-- Ring & Time -->
+      <div class="ring-section">
+        <div class="ring-wrap">
+          <svg class="ring-svg" viewBox="0 0 280 280" id="ring-svg"></svg>
+          <div class="ring-center">
+            <button class="tag-pill" id="btn-select-tag">
+              <span class="tag-dot" id="active-tag-dot"></span>
+              <span class="tag-pill-name" id="active-tag-name">Study</span>
+            </button>
+            <div class="phase-label" id="phase-label">READY</div>
+            <div class="time-display" id="time-display">25:00</div>
+            <div class="cycle-badge" id="cycle-badge">1 / 4</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Timer Presets (Only in Timer mode) -->
+      <div class="preset-row" id="timer-presets">
+        <button class="preset-chip" data-min="15">15m</button>
+        <button class="preset-chip" data-min="30">30m</button>
+        <button class="preset-chip" data-min="45">45m</button>
+        <button class="preset-chip" data-min="60">60m</button>
+        <button class="preset-chip" data-min="90">90m</button>
+      </div>
+
+      <!-- Quick +1 / -1 Time Adjusters -->
+      <div class="adjust-row">
+        <button class="adj-btn" data-delta="-5">-5m</button>
+        <button class="adj-btn primary" data-delta="-1">-1m</button>
+        <button class="adj-btn primary" data-delta="1">+1m</button>
+        <button class="adj-btn" data-delta="5">+5m</button>
+      </div>
+
+      <!-- Main Controls -->
+      <div class="controls">
+        <button class="ctrl-side" id="btn-discard" title="Discard / Reset without saving">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+        </button>
+
+        <button class="ctrl-play" id="btn-play-pause" title="Start / Pause"></button>
+
+        <button class="ctrl-side" id="btn-finish" title="Finish & Save / Next">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19"/></svg>
+        </button>
+      </div>
+
+      <div class="sub-controls" id="sub-controls">
+        <button class="text-link-btn" id="btn-prev-phase">← Prev Phase</button>
+        <button class="text-link-btn" id="btn-skip-nosave">Skip without saving →</button>
+      </div>
+    </div>
+
+    <!-- ==================== STATS VIEW ==================== -->
+    <div id="view-stats" class="view">
+      <div class="topbar">
+        <div style="display:flex; align-items:center; gap:10px;">
+          <button class="icon-btn" id="btn-back-timer" title="Back">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+          </button>
+          <span style="font-size:19px; font-weight:700;">Stats</span>
+        </div>
+
+        <div style="display:flex; gap:6px;">
+          <button class="pill-btn" id="btn-toggle-cal">Shamsi</button>
+          <button class="pill-btn" id="btn-open-export">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Export
+          </button>
+        </div>
+      </div>
+
+      <!-- Heatmap -->
+      <div class="section-title">
+        <span>ACTIVITY</span>
+        <span id="heatmap-range-label">Last 12 Months</span>
+      </div>
+      <div class="card">
+        <div class="heatmap-scroll" id="heatmap-scroll">
+          <div class="heatmap-months" id="heatmap-months"></div>
+          <div class="heatmap-grid" id="heatmap-grid"></div>
+        </div>
+        <div class="heatmap-legend">
+          <span>Less</span>
+          <span class="legend-sq" style="background:var(--heat-0)"></span>
+          <span class="legend-sq" style="background:var(--heat-1)"></span>
+          <span class="legend-sq" style="background:var(--heat-2)"></span>
+          <span class="legend-sq" style="background:var(--heat-3)"></span>
+          <span class="legend-sq" style="background:var(--heat-4)"></span>
+          <span>More</span>
+        </div>
+        <div class="heatmap-detail" id="heatmap-detail">
+          <span id="heatmap-detail-text"></span>
+          <button class="today-chip" id="btn-heatmap-jump">View Day</button>
+        </div>
+      </div>
+
+      <!-- Period Tabs -->
+      <div class="period-tabs">
+        <button class="period-tab active" data-period="day">DAY</button>
+        <button class="period-tab" data-period="week">WEEK</button>
+        <button class="period-tab" data-period="month">MONTH</button>
+        <button class="period-tab" data-period="year">YEAR</button>
+      </div>
+
+      <!-- Period Navigator -->
+      <div class="period-nav">
+        <button class="period-nav-btn" id="btn-period-prev">‹</button>
+        <div class="period-title-wrap">
+          <span id="period-label">Today</span>
+          <button class="today-chip" id="btn-period-today" style="display:none;">Today</button>
+        </div>
+        <button class="period-nav-btn" id="btn-period-next">›</button>
+      </div>
+
+      <!-- Summary KPIs -->
+      <div class="kpi-grid">
+        <div>
+          <div class="kpi-val" id="kpi-sessions">0</div>
+          <div class="kpi-lbl">sessions</div>
+        </div>
+        <div>
+          <div class="kpi-val" id="kpi-focus">0m</div>
+          <div class="kpi-lbl">focus</div>
+        </div>
+        <div>
+          <div class="kpi-val" id="kpi-streak">0</div>
+          <div class="kpi-lbl">streak</div>
+        </div>
+      </div>
+
+      <!-- Trend Bar Chart -->
+      <div class="card chart-wrap">
+        <div class="bar-chart" id="bar-chart"></div>
+        <div class="bar-labels" id="bar-labels"></div>
+        <div class="chart-tooltip" id="chart-tooltip">Tap any bar for details</div>
+      </div>
+
+      <!-- Tag Breakdown -->
+      <div class="section-title">
+        <span>BY TAG</span>
+        <span style="font-weight:500; text-transform:none; letter-spacing:0;">Tap tag to filter logs</span>
+      </div>
+      <div class="card">
+        <div class="tag-stats-list" id="tag-stats-list"></div>
+      </div>
+
+      <!-- History -->
+      <div class="section-title">
+        <span>HISTORY</span>
+        <button class="today-chip" id="btn-add-manual">+ Add Log</button>
+      </div>
+      <div class="filter-bar" id="history-filter-bar"></div>
+      <div class="history-list" id="history-list"></div>
+    </div>
+  </div>
+
+  <!-- ==================== MODALS ==================== -->
+
+  <!-- Tag Picker & Manager Modal -->
+  <div class="modal-backdrop" id="modal-tags">
+    <div class="modal">
+      <div class="modal-head">
+        <div class="modal-title">Tags & Labels</div>
+        <button class="icon-btn" data-close="modal-tags">✕</button>
+      </div>
+      <div class="tag-list-modal" id="tag-list-modal"></div>
+      <div style="border-top:1px solid var(--border); padding-top:14px;">
+        <div class="form-group">
+          <label class="form-label">New Tag Name (e.g. Study Neuro)</label>
+          <input class="form-input" id="new-tag-name" placeholder="Enter tag name..." maxlength="32" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Color</label>
+          <div class="color-row" id="new-tag-colors"></div>
+        </div>
+        <button class="btn-primary" id="btn-create-tag">Create & Select Tag</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings Modal -->
+  <div class="modal-backdrop" id="modal-settings">
+    <div class="modal">
+      <div class="modal-head">
+        <div class="modal-title">Settings</div>
+        <button class="icon-btn" data-close="modal-settings">✕</button>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Pomodoro Focus (min)</label>
+          <input type="number" class="form-input" id="set-pomo-focus" min="1" max="240" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Cycles to Long Break</label>
+          <input type="number" class="form-input" id="set-pomo-cycles" min="1" max="12" />
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Short Break (min)</label>
+          <input type="number" class="form-input" id="set-pomo-short" min="1" max="60" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Long Break (min)</label>
+          <input type="number" class="form-input" id="set-pomo-long" min="1" max="120" />
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Default Timer (min)</label>
+          <input type="number" class="form-input" id="set-timer-default" min="1" max="600" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Daily Goal (minutes)</label>
+          <input type="number" class="form-input" id="set-daily-goal" min="10" max="1440" />
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Calendar System</label>
+          <select class="form-select" id="set-calendar">
+            <option value="shamsi">Shamsi (Jalali)</option>
+            <option value="gregorian">Gregorian</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Theme</label>
+          <select class="form-select" id="set-theme">
+            <option value="dark">Dark</option>
+            <option value="light">Light</option>
+          </select>
+        </div>
+      </div>
+
+      <button class="btn-primary" id="btn-save-settings">Save Settings</button>
+    </div>
+  </div>
+
+  <!-- Edit / Add Session Modal -->
+  <div class="modal-backdrop" id="modal-session">
+    <div class="modal">
+      <div class="modal-head">
+        <div class="modal-title" id="session-modal-title">Edit Session</div>
+        <button class="icon-btn" data-close="modal-session">✕</button>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Tag</label>
+        <select class="form-select" id="edit-session-tag"></select>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Duration (minutes)</label>
+        <input type="number" class="form-input" id="edit-session-mins" min="1" max="1440" />
+        <div class="quick-min-row">
+          <button class="quick-min-btn" data-edit-delta="-30">-30m</button>
+          <button class="quick-min-btn" data-edit-delta="-10">-10m</button>
+          <button class="quick-min-btn" data-edit-delta="-5">-5m</button>
+          <button class="quick-min-btn" data-edit-delta="-1">-1m</button>
+          <button class="quick-min-btn" data-edit-delta="1">+1m</button>
+          <button class="quick-min-btn" data-edit-delta="5">+5m</button>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Date (Gregorian)</label>
+          <input type="date" class="form-input" id="edit-session-date" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Start Time</label>
+          <input type="time" class="form-input" id="edit-session-time" />
+        </div>
+      </div>
+      <div id="edit-shamsi-preview" style="font-size:12px; color:var(--text-muted); margin:-6px 0 12px;"></div>
+
+      <div class="form-group">
+        <label class="form-label">Note (optional)</label>
+        <input class="form-input" id="edit-session-note" placeholder="Topic, chapter, etc." maxlength="80" />
+      </div>
+
+      <div style="display:flex; flex-direction:column; gap:8px;">
+        <button class="btn-primary" id="btn-save-session">Save Changes</button>
+        <button class="btn-danger" id="btn-delete-session">Delete This Session</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Export / Import Modal -->
+  <div class="modal-backdrop" id="modal-export">
+    <div class="modal">
+      <div class="modal-head">
+        <div class="modal-title">Export & Backup</div>
+        <button class="icon-btn" data-close="modal-export">✕</button>
+      </div>
+      <p style="font-size:13px; color:var(--text-muted); margin-top:0; line-height:1.5;">
+        All data is stored locally on your device. Export regular JSON backups to keep your study history safe across devices.
+      </p>
+      <div style="display:flex; flex-direction:column; gap:10px;">
+        <button class="btn-primary" id="btn-export-csv">Export CSV (Excel / Sheets)</button>
+        <button class="btn-secondary" id="btn-export-json">Export Full Backup (JSON)</button>
+        <button class="btn-secondary" id="btn-import-json-trigger">Import Backup (JSON)</button>
+        <input type="file" id="import-file-input" accept=".json,application/json" style="display:none;" />
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast">
+    <span id="toast-msg"></span>
+    <button class="toast-act" id="toast-edit" style="display:none;">Edit</button>
+    <button class="toast-act" id="toast-undo" style="display:none;">Undo</button>
+  </div>
+
+  <script>
+  (() => {
+    'use strict';
+
+    /* ==================== 1. JALAALI (SHAMSI) CALENDAR ENGINE ==================== */
+    const J_BREAKS = [-61, 9, 38, 199, 426, 686, 756, 818, 1111, 1181, 1210, 1635, 2060, 2097, 2192, 2262, 2324, 2394, 2456, 3178];
+    const J_MONTHS_SHORT = ['Far', 'Ord', 'Kho', 'Tir', 'Mor', 'Sha', 'Meh', 'Aba', 'Aza', 'Dey', 'Bah', 'Esf'];
+    const J_MONTHS_FULL = ['Farvardin', 'Ordibehesht', 'Khordad', 'Tir', 'Mordad', 'Shahrivar', 'Mehr', 'Aban', 'Azar', 'Dey', 'Bahman', 'Esfand'];
+    const G_MONTHS_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    const G_MONTHS_FULL = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+    const SHAMSI_DAYS = ['Sat', 'Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri'];
+    const GREG_DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+
+    const div = (a, b) => ~~(a / b);
+    const mod = (a, b) => a - ~~(a / b) * b;
+
+    function jalCal(jy) {
+      let bl = J_BREAKS.length, gy = jy + 621, leapJ = -14, jp = J_BREAKS[0], jm, jump, leap, leapG, march, n, i;
+      for (i = 1; i < bl; i++) {
+        jm = J_BREAKS[i];
+        jump = jm - jp;
+        if (jy < jm) break;
+        leapJ = leapJ + div(jump, 33) * 8 + div(mod(jump, 33), 4);
+        jp = jm;
+      }
+      n = jy - jp;
+      leapJ = leapJ + div(n, 33) * 8 + div(mod(n, 33) + 3, 4);
+      if (mod(jump, 33) === 4 && jump - n === 4) leapJ += 1;
+      leapG = div(gy, 4) - div((div(gy, 100) + 1) * 3, 4) - 150;
+      march = 20 + leapJ - leapG;
+      if (jump - n < 6) n = n - jump + div(jump + 4, 33) * 33;
+      leap = mod(mod(n + 1, 33) - 1, 4);
+      if (leap === -1) leap = 4;
+      return { leap, gy, march };
+    }
+
+    function g2d(gy, gm, gd) {
+      let d = div((gy + div(gm - 8, 6) + 100100) * 1461, 4)
+        + div(153 * mod(gm + 9, 12) + 2, 5) + gd - 34840408;
+      return d - div(div(gy + 100100 + div(gm - 8, 6), 100) * 3, 4) + 752;
+    }
+
+    function d2g(jdn) {
+      let j = 4 * jdn + 139361631;
+      j = j + div(div(4 * jdn + 183187720, 146097) * 3, 4) * 4 - 3908;
+      let i = div(mod(j, 1461), 4) * 5 + 308;
+      let gd = div(mod(i, 153), 5) + 1;
+      let gm = mod(div(i, 153), 12) + 1;
+      let gy = div(j, 1461) - 100100 + div(8 - gm, 6);
+      return { gy, gm, gd };
+    }
+
+    function j2d(jy, jm, jd) {
+      const r = jalCal(jy);
+      return g2d(r.gy, 3, r.march) + (jm - 1) * 31 - div(jm, 7) * (jm - 7) + jd - 1;
+    }
+
+    function d2j(jdn) {
+      const gy = d2g(jdn).gy;
+      let jy = gy - 621;
+      const r = jalCal(jy);
+      const jdn1f = g2d(gy, 3, r.march);
+      let k = jdn - jdn1f, jm, jd;
+      if (k >= 0) {
+        if (k <= 185) {
+          jm = 1 + div(k, 31);
+          jd = mod(k, 31) + 1;
+          return { jy, jm, jd };
+        }
+        k -= 186;
+      } else {
+        jy -= 1;
+        k += 179;
+        if (r.leap === 1) k += 1;
+      }
+      jm = 7 + div(k, 30);
+      jd = mod(k, 30) + 1;
+      return { jy, jm, jd };
+    }
+
+    const toJalaali = (gy, gm, gd) => d2j(g2d(gy, gm, gd));
+    const toGregorian = (jy, jm, jd) => d2g(j2d(jy, jm, jd));
+    const isLeapJalaali = (jy) => jalCal(jy).leap === 0;
+    const jalaaliMonthLength = (jy, jm) => (jm <= 6 ? 31 : jm <= 11 ? 30 : isLeapJalaali(jy) ? 30 : 29);
+
+    function dateToJ(d) {
+      return toJalaali(d.getFullYear(), d.getMonth() + 1, d.getDate());
+    }
+    function jToDate(jy, jm, jd) {
+      const g = toGregorian(jy, jm, jd);
+      return new Date(g.gy, g.gm - 1, g.gd, 0, 0, 0, 0);
+    }
+
+    function pad2(n) { return String(n).padStart(2, '0'); }
+    function getLocalDayKey(d) {
+      return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
+    }
+    function formatDate(d, calMode) {
+      if (calMode === 'shamsi') {
+        const j = dateToJ(d);
+        return `${j.jd} ${J_MONTHS_FULL[j.jm - 1]} ${j.jy}`;
+      }
+      return `${G_MONTHS_SHORT[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()}`;
+    }
+    function formatDateShort(d, calMode) {
+      if (calMode === 'shamsi') {
+        const j = dateToJ(d);
+        return `${j.jd} ${J_MONTHS_SHORT[j.jm - 1]}`;
+      }
+      return `${G_MONTHS_SHORT[d.getMonth()]} ${d.getDate()}`;
+    }
+    function formatClock(ts) {
+      const d = new Date(ts);
+      return `${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
+    }
+    function formatDuration(sec) {
+      const totalMin = Math.round(sec / 60);
+      if (totalMin < 60) return `${totalMin}m`;
+      const h = Math.floor(totalMin / 60);
+      const m = totalMin % 60;
+      return `${h}h ${pad2(m)}m`;
+    }
+    function formatDurationHM(sec) {
+      const totalMin = Math.floor(sec / 60);
+      const h = Math.floor(totalMin / 60);
+      const m = totalMin % 60;
+      return `${h}h ${pad2(m)}m`;
+    }
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, (c) => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+    }
+
+    /* ==================== 2. STORAGE & STATE ==================== */
+    const KEYS = {
+      SESSIONS: 'studydoro_sessions_v1',
+      TAGS: 'studydoro_tags_v1',
+      SETTINGS: 'studydoro_settings_v1',
+      ACTIVE: 'studydoro_active_v1'
+    };
+
+    const SWATCHES = ['#ff6b1a', '#3b82f6', '#22c55e', '#a855f7', '#ec4899', '#eab308', '#06b6d4', '#ef4444'];
+
+    const DEFAULT_TAGS = [
+      { id: 'tag_study', name: 'Study', color: '#ff6b1a' },
+      { id: 'tag_read', name: 'Reading', color: '#3b82f6' },
+      { id: 'tag_sport', name: 'Exercise', color: '#22c55e' },
+      { id: 'tag_work', name: 'Work', color: '#a855f7' }
+    ];
+
+    const DEFAULT_SETTINGS = {
+      pomoFocusMin: 25,
+      pomoShortMin: 5,
+      pomoLongMin: 15,
+      pomoCycles: 4,
+      timerDefaultMin: 30,
+      dailyGoalMin: 420, // 7h
+      calendar: 'shamsi',
+      theme: 'dark',
+      selectedTagId: 'tag_study'
+    };
+
+    function loadJSON(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch {
+        return fallback;
+      }
+    }
+    function saveJSON(key, val) {
+      localStorage.setItem(key, JSON.stringify(val));
+    }
+
+    let tags = loadJSON(KEYS.TAGS, DEFAULT_TAGS);
+    if (!Array.isArray(tags) || tags.length === 0) tags = [...DEFAULT_TAGS];
+
+    let settings = { ...DEFAULT_SETTINGS, ...loadJSON(KEYS.SETTINGS, {}) };
+    if (!tags.some((t) => t.id === settings.selectedTagId)) settings.selectedTagId = tags[0].id;
+
+    let sessions = loadJSON(KEYS.SESSIONS, []);
+    if (!Array.isArray(sessions)) sessions = [];
+
+    function createIdleActive(mode) {
+      const targetSec = mode === 'pomodoro'
+        ? settings.pomoFocusMin * 60
+        : mode === 'timer'
+          ? settings.timerDefaultMin * 60
+          : 0;
+      return {
+        mode,
+        phase: 'focus', // 'focus' | 'short' | 'long'
+        cycle: 1,
+        running: false,
+        startedAt: null,
+        sessionStartTs: null,
+        elapsedBeforePauseSec: 0,
+        targetSec
+      };
+    }
+
+    let active = loadJSON(KEYS.ACTIVE, null);
+    if (!active || !active.mode) active = createIdleActive('pomodoro');
+
+    const saveTags = () => saveJSON(KEYS.TAGS, tags);
+    const saveSettings = () => saveJSON(KEYS.SETTINGS, settings);
+    const saveSessions = () => saveJSON(KEYS.SESSIONS, sessions);
+    const saveActive = () => saveJSON(KEYS.ACTIVE, active);
+
+    const getTag = (id) => tags.find((t) => t.id === id) || tags[0];
+
+    /* ==================== 3. THEME ==================== */
+    function applyTheme() {
+      document.documentElement.setAttribute('data-theme', settings.theme);
+      document.getElementById('meta-theme').setAttribute('content', settings.theme === 'dark' ? '#0f1014' : '#f5f6fa');
+      const btn = document.getElementById('btn-theme');
+      btn.innerHTML = settings.theme === 'dark'
+        ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>'
+        : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+    }
+
+    /* ==================== 4. TOAST WITH UNDO/EDIT ==================== */
+    let toastTimer = null;
+    let lastLoggedSessionId = null;
+
+    function showToast(msg, sessionId = null) {
+      const el = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      lastLoggedSessionId = sessionId;
+      document.getElementById('toast-edit').style.display = sessionId ? 'inline-block' : 'none';
+      document.getElementById('toast-undo').style.display = sessionId ? 'inline-block' : 'none';
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 6000);
+    }
+
+    document.getElementById('toast-undo').addEventListener('click', () => {
+      if (!lastLoggedSessionId) return;
+      sessions = sessions.filter((s) => s.id !== lastLoggedSessionId);
+      saveSessions();
+      lastLoggedSessionId = null;
+      document.getElementById('toast').classList.remove('show');
+      renderTimerView();
+      if (currentView === 'stats') renderStatsView();
+      showToast('Session undone');
+    });
+
+    document.getElementById('toast-edit').addEventListener('click', () => {
+      if (!lastLoggedSessionId) return;
+      document.getElementById('toast').classList.remove('show');
+      openSessionModal(lastLoggedSessionId);
+    });
+
+    /* ==================== 5. TIMESTAMP TIMER ENGINE ==================== */
+    function getElapsedSec(now = Date.now()) {
+      if (!active.running || !active.startedAt) return Math.max(0, active.elapsedBeforePauseSec);
+      return Math.max(0, active.elapsedBeforePauseSec + Math.floor((now - active.startedAt) / 1000));
+    }
+
+    function logSession(durationSec, startTs, mode) {
+      if (durationSec < 15) return null; // ignore accidental taps under 15s
+      const endTs = startTs + durationSec * 1000;
+      const item = {
+        id: 's_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+        tagId: settings.selectedTagId,
+        mode,
+        startTime: startTs,
+        endTime: endTs,
+        durationSec: Math.round(durationSec),
+        note: ''
+      };
+      sessions.push(item);
+      saveSessions();
+      return item;
+    }
+
+    function advancePomodoroPhase(completedNaturally, elapsedSec, endTs) {
+      let logged = null;
+      if (active.phase === 'focus' && elapsedSec >= 15 && completedNaturally) {
+        const startTs = active.sessionStartTs || (endTs - elapsedSec * 1000);
+        logged = logSession(elapsedSec, startTs, 'pomodoro');
+      }
+
+      if (active.phase === 'focus') {
+        if (active.cycle >= settings.pomoCycles) {
+          active.phase = 'long';
+          active.targetSec = settings.pomoLongMin * 60;
+        } else {
+          active.phase = 'short';
+          active.targetSec = settings.pomoShortMin * 60;
+        }
+      } else {
+        if (active.phase === 'long') {
+          active.cycle = 1;
+        } else {
+          active.cycle = Math.min(settings.pomoCycles, active.cycle + 1);
+        }
+        active.phase = 'focus';
+        active.targetSec = settings.pomoFocusMin * 60;
+      }
+
+      active.running = false;
+      active.startedAt = null;
+      active.sessionStartTs = null;
+      active.elapsedBeforePauseSec = 0;
+      saveActive();
+
+      if (logged) {
+        showToast(`Saved ${formatDuration(logged.durationSec)} to ${getTag(logged.tagId).name}`, logged.id);
+      }
+    }
+
+    function stepBackPomodoroPhase() {
+      if (active.mode !== 'pomodoro') return;
+      active.running = false;
+      active.startedAt = null;
+      active.sessionStartTs = null;
+      active.elapsedBeforePauseSec = 0;
+
+      if (active.phase === 'short' || active.phase === 'long') {
+        active.phase = 'focus';
+        active.targetSec = settings.pomoFocusMin * 60;
+      } else {
+        if (active.cycle > 1) {
+          active.cycle -= 1;
+          active.phase = 'focus';
+          active.targetSec = settings.pomoFocusMin * 60;
+        } else {
+          active.targetSec = settings.pomoFocusMin * 60;
+        }
+      }
+      saveActive();
+      renderTimerView();
+      showToast('Returned to previous phase');
+    }
+
+    function checkCompletion() {
+      if (!active.running) return;
+      if (active.mode === 'stopwatch') return;
+
+      const now = Date.now();
+      const elapsed = getElapsedSec(now);
+      if (elapsed >= active.targetSec) {
+        const realEndTs = active.startedAt + (active.targetSec - active.elapsedBeforePauseSec) * 1000;
+        if (active.mode === 'pomodoro') {
+          advancePomodoroPhase(true, active.targetSec, realEndTs);
+        } else if (active.mode === 'timer') {
+          const startTs = active.sessionStartTs || (realEndTs - active.targetSec * 1000);
+          const logged = logSession(active.targetSec, startTs, 'timer');
+          active = createIdleActive('timer');
+          saveActive();
+          if (logged) showToast(`Saved ${formatDuration(logged.durationSec)} to ${getTag(logged.tagId).name}`, logged.id);
+        }
+      }
+    }
+
+    function togglePlayPause() {
+      const now = Date.now();
+      if (active.running) {
+        active.elapsedBeforePauseSec = getElapsedSec(now);
+        active.running = false;
+        active.startedAt = null;
+      } else {
+        if (!active.sessionStartTs) active.sessionStartTs = now;
+        active.startedAt = now;
+        active.running = true;
+      }
+      saveActive();
+      renderTimerView();
+    }
+
+    function discardCurrent() {
+      const elapsed = getElapsedSec();
+      if (elapsed >= 120 && !confirm(`Discard ${formatDuration(elapsed)} without saving?`)) return;
+      active.running = false;
+      active.startedAt = null;
+      active.sessionStartTs = null;
+      active.elapsedBeforePauseSec = 0;
+      if (active.mode === 'pomodoro') {
+        active.targetSec = active.phase === 'focus'
+          ? settings.pomoFocusMin * 60
+          : active.phase === 'short' ? settings.pomoShortMin * 60 : settings.pomoLongMin * 60;
+      } else if (active.mode === 'timer') {
+        active.targetSec = settings.timerDefaultMin * 60;
+      }
+      saveActive();
+      renderTimerView();
+      showToast('Session reset (not saved)');
+    }
+
+    function finishAndSave() {
+      const now = Date.now();
+      const elapsed = getElapsedSec(now);
+
+      if (active.mode === 'pomodoro') {
+        if (active.phase === 'focus') {
+          if (elapsed < 15) {
+            advancePomodoroPhase(false, 0, now);
+            showToast('Skipped to break');
+          } else {
+            advancePomodoroPhase(true, elapsed, now);
+          }
+        } else {
+          advancePomodoroPhase(false, 0, now);
+          showToast('Break skipped');
+        }
+      } else if (active.mode === 'timer') {
+        if (elapsed >= 15) {
+          const startTs = active.sessionStartTs || (now - elapsed * 1000);
+          const logged = logSession(elapsed, startTs, 'timer');
+          active = createIdleActive('timer');
+          saveActive();
+          if (logged) showToast(`Saved ${formatDuration(logged.durationSec)} to ${getTag(logged.tagId).name}`, logged.id);
+        } else {
+          showToast('Run timer first to save');
+        }
+      } else if (active.mode === 'stopwatch') {
+        if (elapsed >= 15) {
+          const startTs = active.sessionStartTs || (now - elapsed * 1000);
+          const logged = logSession(elapsed, startTs, 'stopwatch');
+          active = createIdleActive('stopwatch');
+          saveActive();
+          if (logged) showToast(`Saved ${formatDuration(logged.durationSec)} to ${getTag(logged.tagId).name}`, logged.id);
+        } else {
+          showToast('Stopwatch needs at least 15s to save');
+        }
+      }
+      renderTimerView();
+    }
+
+    function adjustTime(deltaMin) {
+      const deltaSec = deltaMin * 60;
+      const now = Date.now();
+      const elapsed = getElapsedSec(now);
+
+      if (active.mode === 'stopwatch') {
+        if (active.running) {
+          active.elapsedBeforePauseSec = Math.max(0, elapsed + deltaSec);
+          active.startedAt = now;
+        } else {
+          active.elapsedBeforePauseSec = Math.max(0, active.elapsedBeforePauseSec + deltaSec);
+        }
+      } else {
+        const minAllowed = active.running || elapsed > 0 ? elapsed + 5 : 60;
+        active.targetSec = Math.max(minAllowed, Math.min(24 * 3600, active.targetSec + deltaSec));
+      }
+      saveActive();
+      renderTimerView();
+    }
+
+    function switchMode(newMode) {
+      if (active.mode === newMode) return;
+      const elapsed = getElapsedSec();
+      if (elapsed >= 60 && !confirm('Switch mode? Current unsaved timer will reset.')) return;
+      active = createIdleActive(newMode);
+      saveActive();
+      renderTimerView();
+    }
+
+    /* ==================== 6. RING SVG RENDERER ==================== */
+    function polar(cx, cy, r, deg) {
+      const rad = ((deg - 90) * Math.PI) / 180;
+      return { x: cx + r * Math.cos(rad), y: cy + r * Math.sin(rad) };
+    }
+
+    function describeArc(cx, cy, r, startDeg, endDeg) {
+      let span = endDeg - startDeg;
+      if (span <= 0.1) return '';
+      if (span >= 359.8) span = 359.8;
+      const p1 = polar(cx, cy, r, startDeg);
+      const p2 = polar(cx, cy, r, startDeg + span);
+      const large = span > 180 ? 1 : 0;
+      return `M ${p1.x.toFixed(2)} ${p1.y.toFixed(2)} A ${r} ${r} 0 ${large} 1 ${p2.x.toFixed(2)} ${p2.y.toFixed(2)}`;
+    }
+
+    function renderRing(elapsed) {
+      const svg = document.getElementById('ring-svg');
+      const cx = 140, cy = 140, r = 118;
+      const tag = getTag(settings.selectedTagId);
+      const isBreak = active.mode === 'pomodoro' && active.phase !== 'focus';
+      const strokeColor = isBreak ? 'var(--break)' : tag.color;
+
+      let html = '';
+
+      if (active.mode === 'pomodoro' && !isBreak) {
+        const N = Math.max(1, settings.pomoCycles);
+        const gap = N === 1 ? 14 : Math.min(16, 48 / N);
+        const segSpan = (360 / N) - gap;
+        const remFrac = Math.max(0, Math.min(1, (active.targetSec - elapsed) / Math.max(1, active.targetSec)));
+
+        for (let i = 0; i < N; i++) {
+          const start = i * (360 / N) + gap / 2;
+          const end = start + segSpan;
+          // Track
+          html += `<path d="${describeArc(cx, cy, r, start, end)}" fill="none" stroke="var(--ring-track)" stroke-width="11" stroke-linecap="round"/>`;
+
+          if (i < active.cycle - 1) {
+            // Completed cycle
+            html += `<path d="${describeArc(cx, cy, r, start, end)}" fill="none" stroke="${strokeColor}" stroke-width="11" stroke-linecap="round" opacity="0.45"/>`;
+          } else if (i === active.cycle - 1) {
+            // Active cycle: drains counter-clockwise from end or fills; let's drain cleanly from start
+            const activeEnd = start + segSpan * remFrac;
+            if (remFrac > 0.005) {
+              html += `<path d="${describeArc(cx, cy, r, start, activeEnd)}" fill="none" stroke="${strokeColor}" stroke-width="11" stroke-linecap="round"/>`;
+            }
+            const dotPos = polar(cx, cy, r, activeEnd);
+            html += `<circle cx="${dotPos.x.toFixed(2)}" cy="${dotPos.y.toFixed(2)}" r="10" fill="${strokeColor}" stroke="#ffffff" stroke-width="3.5"/>`;
+          }
+        }
+      } else if (active.mode === 'stopwatch') {
+        const start = 7, span = 346;
+        const lapFrac = (elapsed % 60) / 60;
+        const activeEnd = start + span * (lapFrac === 0 && elapsed > 0 ? 1 : lapFrac);
+        html += `<path d="${describeArc(cx, cy, r, start, start + span)}" fill="none" stroke="var(--ring-track)" stroke-width="11" stroke-linecap="round"/>`;
+        if (elapsed > 0) {
+          html += `<path d="${describeArc(cx, cy, r, start, activeEnd)}" fill="none" stroke="${strokeColor}" stroke-width="11" stroke-linecap="round"/>`;
+        }
+        const dotPos = polar(cx, cy, r, elapsed > 0 ? activeEnd : start);
+        html += `<circle cx="${dotPos.x.toFixed(2)}" cy="${dotPos.y.toFixed(2)}" r="10" fill="${strokeColor}" stroke="#ffffff" stroke-width="3.5"/>`;
+      } else {
+        // Timer OR Pomodoro Break: single 346deg ring
+        const start = 7, span = 346;
+        const remFrac = Math.max(0, Math.min(1, (active.targetSec - elapsed) / Math.max(1, active.targetSec)));
+        const activeEnd = start + span * remFrac;
+        html += `<path d="${describeArc(cx, cy, r, start, start + span)}" fill="none" stroke="var(--ring-track)" stroke-width="11" stroke-linecap="round"/>`;
+        if (remFrac > 0.004) {
+          html += `<path d="${describeArc(cx, cy, r, start, activeEnd)}" fill="none" stroke="${strokeColor}" stroke-width="11" stroke-linecap="round"/>`;
+        }
+        const dotPos = polar(cx, cy, r, activeEnd);
+        html += `<circle cx="${dotPos.x.toFixed(2)}" cy="${dotPos.y.toFixed(2)}" r="10" fill="${strokeColor}" stroke="#ffffff" stroke-width="3.5"/>`;
+      }
+
+      svg.innerHTML = html;
+    }
+
+    function formatTimerText(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      const h = Math.floor(s / 3600);
+      const m = Math.floor((s % 3600) / 60);
+      const rem = s % 60;
+      if (h > 0) return `${h}:${pad2(m)}:${pad2(rem)}`;
+      return `${pad2(m)}:${pad2(rem)}`;
+    }
+
+    function renderTimerView() {
+      checkCompletion();
+      const elapsed = getElapsedSec();
+      const tag = getTag(settings.selectedTagId);
+
+      // Mode buttons
+      document.querySelectorAll('.mode-btn').forEach((b) => {
+        b.classList.toggle('active', b.dataset.mode === active.mode);
+      });
+
+      // Today's progress toward Daily Goal
+      const todayKey = getLocalDayKey(new Date());
+      const todaySec = sessions
+        .filter((s) => getLocalDayKey(new Date(s.startTime)) === todayKey)
+        .reduce((acc, s) => acc + s.durationSec, 0);
+      const goalSec = Math.max(60, settings.dailyGoalMin * 60);
+      const pct = Math.min(100, Math.round((todaySec / goalSec) * 100));
+
+      const headerTag = document.getElementById('header-tag-name');
+      headerTag.textContent = tag.name;
+      headerTag.style.color = tag.color;
+      document.getElementById('header-goal-nums').innerHTML =
+        `${formatDurationHM(todaySec)} <span>/ ${formatDurationHM(goalSec)}</span>`;
+      const bar = document.getElementById('header-goal-bar');
+      bar.style.width = `${pct}%`;
+      bar.style.background = tag.color;
+      document.getElementById('header-goal-pct').textContent = `${pct} %`;
+
+      // Active Tag Pill
+      document.getElementById('active-tag-dot').style.background = tag.color;
+      document.getElementById('active-tag-name').textContent = tag.name;
+
+      // Phase label & Time display
+      const phaseEl = document.getElementById('phase-label');
+      const timeEl = document.getElementById('time-display');
+      const cycleEl = document.getElementById('cycle-badge');
+
+      if (active.mode === 'stopwatch') {
+        phaseEl.textContent = active.running ? 'RUNNING' : (elapsed > 0 ? 'PAUSED' : 'STOPWATCH');
+        timeEl.textContent = formatTimerText(elapsed);
+        cycleEl.style.display = 'none';
+      } else {
+        const remaining = Math.max(0, active.targetSec - elapsed);
+        timeEl.textContent = formatTimerText(remaining);
+        if (active.mode === 'pomodoro') {
+          const pName = active.phase === 'focus' ? 'FOCUS' : active.phase === 'short' ? 'SHORT BREAK' : 'LONG BREAK';
+          phaseEl.textContent = active.running ? pName : (elapsed > 0 ? 'PAUSED' : pName);
+          cycleEl.style.display = 'inline-flex';
+          cycleEl.textContent = `${active.cycle} / ${settings.pomoCycles}`;
+        } else {
+          phaseEl.textContent = active.running ? 'COUNTDOWN' : (elapsed > 0 ? 'PAUSED' : 'TIMER');
+          cycleEl.style.display = 'none';
+        }
+      }
+
+      // Presets only in Timer when idle
+      document.getElementById('timer-presets').classList.toggle('show', active.mode === 'timer' && !active.running && elapsed === 0);
+
+      // Play/Pause Icon
+      document.getElementById('btn-play-pause').innerHTML = active.running
+        ? '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>'
+        : '<svg viewBox="0 0 24 24" fill="currentColor" style="margin-left:3px;"><polygon points="6 4 20 12 6 20 6 4"/></svg>';
+
+      // Finish button icon
+      const finBtn = document.getElementById('btn-finish');
+      finBtn.innerHTML = active.mode === 'pomodoro'
+        ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19"/></svg>'
+        : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
+
+      // Sub controls (only for Pomodoro)
+      document.getElementById('sub-controls').style.visibility = active.mode === 'pomodoro' ? 'visible' : 'hidden';
+
+      renderRing(elapsed);
+    }
+
+    /* ==================== 7. STATS, HEATMAP & CHARTS ==================== */
+    let currentView = 'timer';
+    let statsPeriod = 'day'; // 'day' | 'week' | 'month' | 'year'
+    let periodAnchor = new Date(); // Date inside current selected period
+    let historyTagFilter = 'all';
+    let selectedHeatDayKey = null;
+
+    function computeStreak() {
+      const dayTotals = new Map();
+      sessions.forEach((s) => {
+        const k = getLocalDayKey(new Date(s.startTime));
+        dayTotals.set(k, (dayTotals.get(k) || 0) + s.durationSec);
+      });
+      let streak = 0;
+      const d = new Date();
+      d.setHours(0, 0, 0, 0);
+      if ((dayTotals.get(getLocalDayKey(d)) || 0) < 60) {
+        d.setDate(d.getDate() - 1);
+      }
+      while ((dayTotals.get(getLocalDayKey(d)) || 0) >= 60) {
+        streak++;
+        d.setDate(d.getDate() - 1);
+      }
+      return streak;
+    }
+
+    function getPeriodBounds(period, anchor, calMode) {
+      const a = new Date(anchor.getFullYear(), anchor.getMonth(), anchor.getDate());
+      let start, end, label;
+
+      if (period === 'day') {
+        start = new Date(a.getFullYear(), a.getMonth(), a.getDate(), 0, 0, 0, 0);
+        end = new Date(a.getFullYear(), a.getMonth(), a.getDate(), 23, 59, 59, 999);
+        label = formatDate(a, calMode);
+      } else if (period === 'week') {
+        // Shamsi week starts Saturday; Gregorian starts Monday
+        const dow = calMode === 'shamsi' ? (a.getDay() + 1) % 7 : (a.getDay() + 6) % 7;
+        start = new Date(a);
+        start.setDate(a.getDate() - dow);
+        start.setHours(0, 0, 0, 0);
+        end = new Date(start);
+        end.setDate(start.getDate() + 6);
+        end.setHours(23, 59, 59, 999);
+        label = `${formatDateShort(start, calMode)} – ${formatDateShort(end, calMode)}`;
+      } else if (period === 'month') {
+        if (calMode === 'shamsi') {
+          const j = dateToJ(a);
+          const len = jalaaliMonthLength(j.jy, j.jm);
+          start = jToDate(j.jy, j.jm, 1);
+          end = jToDate(j.jy, j.jm, len);
+          end.setHours(23, 59, 59, 999);
+          label = `${J_MONTHS_FULL[j.jm - 1]} ${j.jy}`;
+        } else {
+          start = new Date(a.getFullYear(), a.getMonth(), 1, 0, 0, 0, 0);
+          end = new Date(a.getFullYear(), a.getMonth() + 1, 0, 23, 59, 59, 999);
+          label = `${G_MONTHS_FULL[a.getMonth()]} ${a.getFullYear()}`;
+        }
+      } else {
+        if (calMode === 'shamsi') {
+          const j = dateToJ(a);
+          const esfLen = jalaaliMonthLength(j.jy, 12);
+          start = jToDate(j.jy, 1, 1);
+          end = jToDate(j.jy, 12, esfLen);
+          end.setHours(23, 59, 59, 999);
+          label = `Year ${j.jy}`;
+        } else {
+          start = new Date(a.getFullYear(), 0, 1, 0, 0, 0, 0);
+          end = new Date(a.getFullYear(), 11, 31, 23, 59, 59, 999);
+          label = `Year ${a.getFullYear()}`;
+        }
+      }
+      return { start, end, label };
+    }
+
+    function shiftPeriod(dir) {
+      const a = new Date(periodAnchor);
+      if (statsPeriod === 'day') {
+        a.setDate(a.getDate() + dir);
+      } else if (statsPeriod === 'week') {
+        a.setDate(a.getDate() + dir * 7);
+      } else if (statsPeriod === 'month') {
+        if (settings.calendar === 'shamsi') {
+          let j = dateToJ(a);
+          j.jm += dir;
+          if (j.jm > 12) { j.jm = 1; j.jy += 1; }
+          if (j.jm < 1) { j.jm = 12; j.jy -= 1; }
+          periodAnchor = jToDate(j.jy, j.jm, 1);
+          renderStatsView();
+          return;
+        }
+        a.setMonth(a.getMonth() + dir);
+      } else {
+        if (settings.calendar === 'shamsi') {
+          let j = dateToJ(a);
+          periodAnchor = jToDate(j.jy + dir, 1, 1);
+          renderStatsView();
+          return;
+        }
+        a.setFullYear(a.getFullYear() + dir);
+      }
+      periodAnchor = a;
+      renderStatsView();
+    }
+
+    function renderHeatmap() {
+      const calMode = settings.calendar;
+      const dayTotals = new Map();
+      const dayCounts = new Map();
+      sessions.forEach((s) => {
+        const k = getLocalDayKey(new Date(s.startTime));
+        dayTotals.set(k, (dayTotals.get(k) || 0) + s.durationSec);
+        dayCounts.set(k, (dayCounts.get(k) || 0) + 1);
+      });
+
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      const todayDow = calMode === 'shamsi' ? (today.getDay() + 1) % 7 : (today.getDay() + 6) % 7;
+
+      // 52 weeks ending on the current week
+      const endOfWeek = new Date(today);
+      endOfWeek.setDate(today.getDate() + (6 - todayDow));
+      const startDate = new Date(endOfWeek);
+      startDate.setDate(endOfWeek.getDate() - (52 * 7 - 1));
+
+      const gridEl = document.getElementById('heatmap-grid');
+      const monthsEl = document.getElementById('heatmap-months');
+      gridEl.innerHTML = '';
+      monthsEl.innerHTML = '';
+
+      let lastMonth = -1;
+      for (let w = 0; w < 52; w++) {
+        const weekStart = new Date(startDate);
+        weekStart.setDate(startDate.getDate() + w * 7);
+        const mIdx = calMode === 'shamsi' ? dateToJ(weekStart).jm - 1 : weekStart.getMonth();
+        const mSpan = document.createElement('span');
+        if (mIdx !== lastMonth) {
+          mSpan.textContent = calMode === 'shamsi' ? J_MONTHS_SHORT[mIdx] : G_MONTHS_SHORT[mIdx];
+          lastMonth = mIdx;
+        }
+        monthsEl.appendChild(mSpan);
+
+        for (let r = 0; r < 7; r++) {
+          const d = new Date(weekStart);
+          d.setDate(weekStart.getDate() + r);
+          const k = getLocalDayKey(d);
+          const sec = dayTotals.get(k) || 0;
+          const level = sec === 0 ? 0 : sec < 1800 ? 1 : sec < 7200 ? 2 : sec < 14400 ? 3 : 4;
+
+          const cell = document.createElement('div');
+          cell.className = 'heat-cell';
+          cell.dataset.level = level;
+          if (d > today) cell.classList.add('future');
+          if (k === selectedHeatDayKey) cell.classList.add('selected');
+
+          cell.addEventListener('click', () => {
+            selectedHeatDayKey = k;
+            document.querySelectorAll('.heat-cell.selected').forEach((el) => el.classList.remove('selected'));
+            cell.classList.add('selected');
+            const detail = document.getElementById('heatmap-detail');
+            const cnt = dayCounts.get(k) || 0;
+            document.getElementById('heatmap-detail-text').textContent =
+              `${formatDate(d, calMode)} • ${formatDuration(sec)} (${cnt} ${cnt === 1 ? 'session' : 'sessions'})`;
+            detail.classList.add('show');
+            document.getElementById('btn-heatmap-jump').onclick = () => {
+              statsPeriod = 'day';
+              periodAnchor = new Date(d);
+              renderStatsView();
+            };
+          });
+          gridEl.appendChild(cell);
+        }
+      }
+
+      // Scroll to the rightmost (most recent) side
+      const scroller = document.getElementById('heatmap-scroll');
+      requestAnimationFrame(() => { scroller.scrollLeft = scroller.scrollWidth; });
+    }
+
+    function renderBarChart(periodSessions, bounds) {
+      const calMode = settings.calendar;
+      let buckets = [];
+
+      if (statsPeriod === 'day') {
+        for (let h = 0; h < 24; h++) {
+          buckets.push({
+            label: h % 4 === 0 ? pad2(h) : '',
+            fullLabel: `${pad2(h)}:00 – ${pad2(h)}:59`,
+            sec: 0
+          });
+        }
+        periodSessions.forEach((s) => {
+          const h = new Date(s.startTime).getHours();
+          buckets[h].sec += s.durationSec;
+        });
+      } else if (statsPeriod === 'week') {
+        const names = calMode === 'shamsi' ? SHAMSI_DAYS : GREG_DAYS;
+        for (let i = 0; i < 7; i++) {
+          const d = new Date(bounds.start);
+          d.setDate(bounds.start.getDate() + i);
+          buckets.push({
+            key: getLocalDayKey(d),
+            label: names[i],
+            fullLabel: `${names[i]}, ${formatDateShort(d, calMode)}`,
+            sec: 0
+          });
+        }
+        periodSessions.forEach((s) => {
+          const k = getLocalDayKey(new Date(s.startTime));
+          const b = buckets.find((x) => x.key === k);
+          if (b) b.sec += s.durationSec;
+        });
+      } else if (statsPeriod === 'month') {
+        const totalDays = Math.round((bounds.end - bounds.start) / 86400000) + 1;
+        for (let i = 0; i < totalDays; i++) {
+          const d = new Date(bounds.start);
+          d.setDate(bounds.start.getDate() + i);
+          const dayNum = i + 1;
+          buckets.push({
+            key: getLocalDayKey(d),
+            label: (dayNum === 1 || dayNum % 5 === 0 || dayNum === totalDays) ? String(dayNum) : '',
+            fullLabel: formatDate(d, calMode),
+            sec: 0
+          });
+        }
+        periodSessions.forEach((s) => {
+          const k = getLocalDayKey(new Date(s.startTime));
+          const b = buckets.find((x) => x.key === k);
+          if (b) b.sec += s.durationSec;
+        });
+      } else {
+        const mNames = calMode === 'shamsi' ? J_MONTHS_SHORT : G_MONTHS_SHORT;
+        const mFull = calMode === 'shamsi' ? J_MONTHS_FULL : G_MONTHS_FULL;
+        for (let m = 0; m < 12; m++) {
+          buckets.push({ label: mNames[m].slice(0, 3), fullLabel: mFull[m], sec: 0 });
+        }
+        periodSessions.forEach((s) => {
+          const d = new Date(s.startTime);
+          const idx = calMode === 'shamsi' ? dateToJ(d).jm - 1 : d.getMonth();
+          if (buckets[idx]) buckets[idx].sec += s.durationSec;
+        });
+      }
+
+      const maxSec = Math.max(60, ...buckets.map((b) => b.sec));
+      const chartEl = document.getElementById('bar-chart');
+      const labelsEl = document.getElementById('bar-labels');
+      const tooltipEl = document.getElementById('chart-tooltip');
+      chartEl.innerHTML = '';
+      labelsEl.innerHTML = '';
+      tooltipEl.textContent = 'Tap any bar for details';
+
+      buckets.forEach((b) => {
+        const col = document.createElement('div');
+        col.className = 'bar-col';
+        const pct = b.sec > 0 ? Math.max(5, Math.round((b.sec / maxSec) * 100)) : 2;
+        const fill = document.createElement('div');
+        fill.className = 'bar-fill' + (b.sec === 0 ? ' empty' : '');
+        fill.style.height = `${pct}%`;
+        col.appendChild(fill);
+        col.addEventListener('click', () => {
+          document.querySelectorAll('.bar-col.active').forEach((c) => c.classList.remove('active'));
+          col.classList.add('active');
+          tooltipEl.textContent = `${b.fullLabel}: ${formatDuration(b.sec)}`;
+        });
+        chartEl.appendChild(col);
+
+        const lbl = document.createElement('div');
+        lbl.className = 'bar-lbl';
+        lbl.textContent = b.label;
+        labelsEl.appendChild(lbl);
+      });
+    }
+
+    function renderStatsView() {
+      const calMode = settings.calendar;
+      document.getElementById('btn-toggle-cal').textContent = calMode === 'shamsi' ? 'Shamsi' : 'Gregorian';
+
+      document.querySelectorAll('.period-tab').forEach((t) => {
+        t.classList.toggle('active', t.dataset.period === statsPeriod);
+      });
+
+      const bounds = getPeriodBounds(statsPeriod, periodAnchor, calMode);
+      document.getElementById('period-label').textContent = bounds.label;
+
+      const todayBounds = getPeriodBounds(statsPeriod, new Date(), calMode);
+      document.getElementById('btn-period-today').style.display =
+        bounds.start.getTime() === todayBounds.start.getTime() ? 'none' : 'inline-block';
+
+      const periodSessions = sessions
+        .filter((s) => s.startTime >= bounds.start.getTime() && s.startTime <= bounds.end.getTime())
+        .sort((a, b) => b.startTime - a.startTime);
+
+      const totalSec = periodSessions.reduce((acc, s) => acc + s.durationSec, 0);
+      document.getElementById('kpi-sessions').textContent = periodSessions.length;
+      document.getElementById('kpi-focus').textContent = formatDuration(totalSec);
+      document.getElementById('kpi-streak').textContent = computeStreak();
+
+      renderHeatmap();
+      renderBarChart(periodSessions, bounds);
+
+      // Tag breakdown
+      const tagMap = new Map();
+      periodSessions.forEach((s) => {
+        tagMap.set(s.tagId, (tagMap.get(s.tagId) || 0) + s.durationSec);
+      });
+      const tagStatsEl = document.getElementById('tag-stats-list');
+      if (tagMap.size === 0) {
+        tagStatsEl.innerHTML = '<div class="empty-state" style="padding:12px;">No focus time recorded in this period</div>';
+      } else {
+        const sortedTags = [...tagMap.entries()].sort((a, b) => b[1] - a[1]);
+        tagStatsEl.innerHTML = sortedTags.map(([tid, sec]) => {
+          const t = getTag(tid);
+          const pct = totalSec > 0 ? Math.round((sec / totalSec) * 100) : 0;
+          return `
+            <div class="tag-stat-item ${historyTagFilter === tid ? 'filtered' : ''}" data-filter-tag="${tid}">
+              <div class="tag-stat-top">
+                <span style="display:inline-flex;align-items:center;gap:8px;">
+                  <span class="tag-dot" style="background:${t.color}"></span>
+                  ${escapeHtml(t.name)}
+                </span>
+                <span style="font-variant-numeric:tabular-nums;">${formatDuration(sec)} <span style="color:var(--text-muted);font-weight:500;">(${pct}%)</span></span>
+              </div>
+              <div class="tag-stat-bar">
+                <div class="tag-stat-fill" style="width:${pct}%;background:${t.color};"></div>
+              </div>
+            </div>`;
+        }).join('');
+        tagStatsEl.querySelectorAll('.tag-stat-item').forEach((el) => {
+          el.addEventListener('click', () => {
+            const tid = el.dataset.filterTag;
+            historyTagFilter = historyTagFilter === tid ? 'all' : tid;
+            renderStatsView();
+          });
+        });
+      }
+
+      // History Filter Chips
+      const filterBar = document.getElementById('history-filter-bar');
+      let chipsHtml = `<button class="filter-chip ${historyTagFilter === 'all' ? 'active' : ''}" data-tag="all">All Tags</button>`;
+      tags.forEach((t) => {
+        chipsHtml += `<button class="filter-chip ${historyTagFilter === t.id ? 'active' : ''}" data-tag="${t.id}">
+          <span class="tag-dot" style="background:${t.color}"></span>${escapeHtml(t.name)}
+        </button>`;
+      });
+      filterBar.innerHTML = chipsHtml;
+      filterBar.querySelectorAll('.filter-chip').forEach((c) => {
+        c.addEventListener('click', () => {
+          historyTagFilter = c.dataset.tag;
+          renderStatsView();
+        });
+      });
+
+      // History List
+      const filtered = historyTagFilter === 'all'
+        ? periodSessions
+        : periodSessions.filter((s) => s.tagId === historyTagFilter);
+
+      const listEl = document.getElementById('history-list');
+      if (filtered.length === 0) {
+        listEl.innerHTML = '<div class="empty-state">No sessions yet</div>';
+      } else {
+        listEl.innerHTML = filtered.map((s) => {
+          const t = getTag(s.tagId);
+          const dateStr = formatDate(new Date(s.startTime), calMode);
+          const timeRange = `${formatClock(s.startTime)} – ${formatClock(s.endTime || (s.startTime + s.durationSec * 1000))}`;
+          return `
+            <div class="session-card" data-sid="${s.id}">
+              <div class="session-left">
+                <div class="session-stripe" style="background:${t.color}"></div>
+                <div class="session-info">
+                  <div class="session-tag">${escapeHtml(t.name)}</div>
+                  <div class="session-meta">
+                    <span>${dateStr}</span>
+                    <span>•</span>
+                    <span>${timeRange}</span>
+                    <span class="mode-badge">${escapeHtml(s.mode)}</span>
+                  </div>
+                  ${s.note ? `<div class="session-meta" style="color:var(--text);">${escapeHtml(s.note)}</div>` : ''}
+                </div>
+              </div>
+              <div class="session-dur">${formatDuration(s.durationSec)}</div>
+            </div>`;
+        }).join('');
+        listEl.querySelectorAll('.session-card').forEach((card) => {
+          card.addEventListener('click', () => openSessionModal(card.dataset.sid));
+        });
+      }
+    }
+
+    /* ==================== 8. MODALS (TAGS, SETTINGS, SESSION EDIT, EXPORT) ==================== */
+    function openModal(id) { document.getElementById(id).classList.add('open'); }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+    document.querySelectorAll('[data-close]').forEach((b) => {
+      b.addEventListener('click', () => closeModal(b.dataset.close));
+    });
+    document.querySelectorAll('.modal-backdrop').forEach((bd) => {
+      bd.addEventListener('click', (e) => { if (e.target === bd) bd.classList.remove('open'); });
+    });
+
+    // --- Tag Modal ---
+    let selectedNewColor = SWATCHES[0];
+    function openTagModal() {
+      const list = document.getElementById('tag-list-modal');
+      list.innerHTML = tags.map((t) => `
+        <div class="tag-row-item ${t.id === settings.selectedTagId ? 'active' : ''}" data-pick="${t.id}">
+          <div class="tag-row-left">
+            <span class="tag-dot" style="background:${t.color}; width:12px; height:12px;"></span>
+            <span>${escapeHtml(t.name)}</span>
+          </div>
+          ${tags.length > 1 ? `<button class="tag-del-btn" data-del-tag="${t.id}">Delete</button>` : ''}
+        </div>`).join('');
+
+      list.querySelectorAll('[data-pick]').forEach((row) => {
+        row.addEventListener('click', (e) => {
+          if (e.target.dataset.delTag) return;
+          settings.selectedTagId = row.dataset.pick;
+          saveSettings();
+          renderTimerView();
+          closeModal('modal-tags');
+        });
+      });
+
+      list.querySelectorAll('[data-del-tag]').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const delId = btn.dataset.delTag;
+          if (!confirm('Delete this tag? Existing sessions under it will move to your default tag.')) return;
+          tags = tags.filter((t) => t.id !== delId);
+          const fallbackId = tags[0].id;
+          sessions.forEach((s) => { if (s.tagId === delId) s.tagId = fallbackId; });
+          if (settings.selectedTagId === delId) settings.selectedTagId = fallbackId;
+          saveTags();
+          saveSessions();
+          saveSettings();
+          renderTimerView();
+          openTagModal();
+        });
+      });
+
+      const swatchesEl = document.getElementById('new-tag-colors');
+      swatchesEl.innerHTML = SWATCHES.map((c) =>
+        `<div class="color-swatch ${c === selectedNewColor ? 'selected' : ''}" style="background:${c}" data-c="${c}"></div>`
+      ).join('');
+      swatchesEl.querySelectorAll('.color-swatch').forEach((s) => {
+        s.addEventListener('click', () => {
+          selectedNewColor = s.dataset.c;
+          swatchesEl.querySelectorAll('.color-swatch').forEach((x) => x.classList.remove('selected'));
+          s.classList.add('selected');
+        });
+      });
+
+      document.getElementById('new-tag-name').value = '';
+      openModal('modal-tags');
+    }
+
+    document.getElementById('btn-create-tag').addEventListener('click', () => {
+      const name = document.getElementById('new-tag-name').value.trim();
+      if (!name) return;
+      const newTag = { id: 'tag_' + Date.now(), name, color: selectedNewColor };
+      tags.push(newTag);
+      settings.selectedTagId = newTag.id;
+      saveTags();
+      saveSettings();
+      renderTimerView();
+      closeModal('modal-tags');
+      showToast(`Tag "${name}" created`);
+    });
+
+    // --- Settings Modal ---
+    function openSettingsModal() {
+      document.getElementById('set-pomo-focus').value = settings.pomoFocusMin;
+      document.getElementById('set-pomo-short').value = settings.pomoShortMin;
+      document.getElementById('set-pomo-long').value = settings.pomoLongMin;
+      document.getElementById('set-pomo-cycles').value = settings.pomoCycles;
+      document.getElementById('set-timer-default').value = settings.timerDefaultMin;
+      document.getElementById('set-daily-goal').value = settings.dailyGoalMin;
+      document.getElementById('set-calendar').value = settings.calendar;
+      document.getElementById('set-theme').value = settings.theme;
+      openModal('modal-settings');
+    }
+
+    document.getElementById('btn-save-settings').addEventListener('click', () => {
+      const clamp = (v, min, max, fb) => { const n = parseInt(v, 10); return isNaN(n) ? fb : Math.max(min, Math.min(max, n)); };
+      settings.pomoFocusMin = clamp(document.getElementById('set-pomo-focus').value, 1, 240, 25);
+      settings.pomoShortMin = clamp(document.getElementById('set-pomo-short').value, 1, 60, 5);
+      settings.pomoLongMin = clamp(document.getElementById('set-pomo-long').value, 1, 120, 15);
+      settings.pomoCycles = clamp(document.getElementById('set-pomo-cycles').value, 1, 12, 4);
+      settings.timerDefaultMin = clamp(document.getElementById('set-timer-default').value, 1, 600, 30);
+      settings.dailyGoalMin = clamp(document.getElementById('set-daily-goal').value, 10, 1440, 420);
+      settings.calendar = document.getElementById('set-calendar').value;
+      settings.theme = document.getElementById('set-theme').value;
+      saveSettings();
+      applyTheme();
+
+      // Update idle timer target to match new defaults
+      if (!active.running && active.elapsedBeforePauseSec === 0) {
+        if (active.mode === 'pomodoro') {
+          active.cycle = Math.min(active.cycle, settings.pomoCycles);
+          active.targetSec = active.phase === 'focus'
+            ? settings.pomoFocusMin * 60
+            : active.phase === 'short' ? settings.pomoShortMin * 60 : settings.pomoLongMin * 60;
+        } else if (active.mode === 'timer') {
+          active.targetSec = settings.timerDefaultMin * 60;
+        }
+        saveActive();
+      }
+      renderTimerView();
+      if (currentView === 'stats') renderStatsView();
+      closeModal('modal-settings');
+      showToast('Settings saved');
+    });
+
+    // --- Session Edit / Manual Add Modal ---
+    let editingSessionId = null;
+
+    function updateEditShamsiPreview() {
+      const val = document.getElementById('edit-session-date').value;
+      if (!val) return;
+      const [y, m, d] = val.split('-').map(Number);
+      const dt = new Date(y, m - 1, d);
+      document.getElementById('edit-shamsi-preview').textContent = `Shamsi date: ${formatDate(dt, 'shamsi')}`;
+    }
+
+    function openSessionModal(sid = null) {
+      editingSessionId = sid;
+      const sel = document.getElementById('edit-session-tag');
+      sel.innerHTML = tags.map((t) => `<option value="${t.id}">${escapeHtml(t.name)}</option>`).join('');
+
+      const delBtn = document.getElementById('btn-delete-session');
+      if (sid) {
+        const s = sessions.find((x) => x.id === sid);
+        if (!s) return;
+        document.getElementById('session-modal-title').textContent = 'Edit Session';
+        sel.value = getTag(s.tagId).id;
+        document.getElementById('edit-session-mins').value = Math.max(1, Math.round(s.durationSec / 60));
+        const d = new Date(s.startTime);
+        document.getElementById('edit-session-date').value = getLocalDayKey(d);
+        document.getElementById('edit-session-time').value = `${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
+        document.getElementById('edit-session-note').value = s.note || '';
+        delBtn.style.display = 'block';
+      } else {
+        document.getElementById('session-modal-title').textContent = 'Add Manual Session';
+        sel.value = settings.selectedTagId;
+        document.getElementById('edit-session-mins').value = 30;
+        const d = statsPeriod === 'day' ? new Date(periodAnchor) : new Date();
+        const now = new Date();
+        document.getElementById('edit-session-date').value = getLocalDayKey(d);
+        document.getElementById('edit-session-time').value = `${pad2(now.getHours())}:${pad2(now.getMinutes())}`;
+        document.getElementById('edit-session-note').value = '';
+        delBtn.style.display = 'none';
+      }
+      updateEditShamsiPreview();
+      openModal('modal-session');
+    }
+
+    document.getElementById('edit-session-date').addEventListener('change', updateEditShamsiPreview);
+
+    document.querySelectorAll('[data-edit-delta]').forEach((b) => {
+      b.addEventListener('click', () => {
+        const inp = document.getElementById('edit-session-mins');
+        const cur = parseInt(inp.value, 10) || 1;
+        inp.value = Math.max(1, Math.min(1440, cur + parseInt(b.dataset.editDelta, 10)));
+      });
+    });
+
+    document.getElementById('btn-save-session').addEventListener('click', () => {
+      const tagId = document.getElementById('edit-session-tag').value;
+      const mins = Math.max(1, Math.min(1440, parseInt(document.getElementById('edit-session-mins').value, 10) || 1));
+      const dateStr = document.getElementById('edit-session-date').value;
+      const timeStr = document.getElementById('edit-session-time').value || '12:00';
+      const note = document.getElementById('edit-session-note').value.trim();
+
+      const [y, m, d] = dateStr.split('-').map(Number);
+      const [hh, mm] = timeStr.split(':').map(Number);
+      const startTs = new Date(y, m - 1, d, hh, mm, 0, 0).getTime();
+      const durationSec = mins * 60;
+
+      if (editingSessionId) {
+        const s = sessions.find((x) => x.id === editingSessionId);
+        if (s) {
+          s.tagId = tagId;
+          s.startTime = startTs;
+          s.endTime = startTs + durationSec * 1000;
+          s.durationSec = durationSec;
+          s.note = note;
+        }
+      } else {
+        sessions.push({
+          id: 's_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+          tagId,
+          mode: 'manual',
+          startTime: startTs,
+          endTime: startTs + durationSec * 1000,
+          durationSec,
+          note
+        });
+      }
+      saveSessions();
+      closeModal('modal-session');
+      renderTimerView();
+      if (currentView === 'stats') renderStatsView();
+      showToast(editingSessionId ? 'Session updated' : 'Session added');
+    });
+
+    document.getElementById('btn-delete-session').addEventListener('click', () => {
+      if (!editingSessionId) return;
+      if (!confirm('Delete this session permanently?')) return;
+      sessions = sessions.filter((s) => s.id !== editingSessionId);
+      saveSessions();
+      closeModal('modal-session');
+      renderTimerView();
+      if (currentView === 'stats') renderStatsView();
+      showToast('Session deleted');
+    });
+
+    // --- Export / Import ---
+    function downloadFile(content, filename, mime) {
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    document.getElementById('btn-export-csv').addEventListener('click', () => {
+      const rows = [['Date (Gregorian)', 'Date (Shamsi)', 'Start', 'End', 'Duration (min)', 'Tag', 'Mode', 'Note']];
+      const sorted = [...sessions].sort((a, b) => a.startTime - b.startTime);
+      sorted.forEach((s) => {
+        const d = new Date(s.startTime);
+        const end = new Date(s.endTime || (s.startTime + s.durationSec * 1000));
+        const t = getTag(s.tagId);
+        const csvEsc = (v) => `"${String(v).replace(/"/g, '""')}"`;
+        rows.push([
+          getLocalDayKey(d),
+          formatDate(d, 'shamsi'),
+          formatClock(d.getTime()),
+          formatClock(end.getTime()),
+          (s.durationSec / 60).toFixed(1),
+          csvEsc(t.name),
+          s.mode,
+          csvEsc(s.note || '')
+        ]);
+      });
+      const csv = '\uFEFF' + rows.map((r) => r.join(',')).join('\n');
+      downloadFile(csv, `studydoro-export-${getLocalDayKey(new Date())}.csv`, 'text/csv;charset=utf-8;');
+      closeModal('modal-export');
+      showToast('CSV exported');
+    });
+
+    document.getElementById('btn-export-json').addEventListener('click', () => {
+      const payload = { app: 'Studydoro', version: 1, exportedAt: Date.now(), settings, tags, sessions };
+      downloadFile(JSON.stringify(payload, null, 2), `studydoro-backup-${getLocalDayKey(new Date())}.json`, 'application/json');
+      closeModal('modal-export');
+      showToast('JSON backup exported');
+    });
+
+    document.getElementById('btn-import-json-trigger').addEventListener('click', () => {
+      document.getElementById('import-file-input').click();
+    });
+
+    document.getElementById('import-file-input').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const data = JSON.parse(reader.result);
+          if (!Array.isArray(data.sessions) || !Array.isArray(data.tags)) throw new Error('Invalid backup');
+          if (!confirm(`Import ${data.sessions.length} sessions? This will replace current data.`)) return;
+          tags = data.tags.length ? data.tags : [...DEFAULT_TAGS];
+          sessions = data.sessions;
+          if (data.settings) settings = { ...DEFAULT_SETTINGS, ...data.settings };
+          saveTags();
+          saveSessions();
+          saveSettings();
+          applyTheme();
+          renderTimerView();
+          if (currentView === 'stats') renderStatsView();
+          closeModal('modal-export');
+          showToast('Backup restored successfully');
+        } catch {
+          alert('Could not read backup file. Please choose a valid Studydoro JSON file.');
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = '';
+    });
+
+    /* ==================== 9. EVENT WIRING & LIFECYCLE ==================== */
+    document.querySelectorAll('.mode-btn').forEach((b) => {
+      b.addEventListener('click', () => switchMode(b.dataset.mode));
+    });
+
+    document.querySelectorAll('.adj-btn').forEach((b) => {
+      b.addEventListener('click', () => adjustTime(parseInt(b.dataset.delta, 10)));
+    });
+
+    document.querySelectorAll('.preset-chip').forEach((c) => {
+      c.addEventListener('click', () => {
+        active.targetSec = parseInt(c.dataset.min, 10) * 60;
+        saveActive();
+        renderTimerView();
+      });
+    });
+
+    document.getElementById('btn-play-pause').addEventListener('click', togglePlayPause);
+    document.getElementById('btn-discard').addEventListener('click', discardCurrent);
+    document.getElementById('btn-finish').addEventListener('click', finishAndSave);
+    document.getElementById('btn-prev-phase').addEventListener('click', stepBackPomodoroPhase);
+    document.getElementById('btn-skip-nosave').addEventListener('click', () => {
+      if (active.mode !== 'pomodoro') return;
+      advancePomodoroPhase(false, 0, Date.now());
+      renderTimerView();
+      showToast('Skipped phase without saving');
+    });
+
+    document.getElementById('btn-select-tag').addEventListener('click', openTagModal);
+    document.getElementById('goal-header-click').addEventListener('click', openTagModal);
+    document.getElementById('btn-open-settings').addEventListener('click', openSettingsModal);
+    document.getElementById('btn-open-export').addEventListener('click', () => openModal('modal-export'));
+    document.getElementById('btn-add-manual').addEventListener('click', () => openSessionModal(null));
+
+    document.getElementById('btn-theme').addEventListener('click', () => {
+      settings.theme = settings.theme === 'dark' ? 'light' : 'dark';
+      saveSettings();
+      applyTheme();
+    });
+
+    document.getElementById('btn-open-stats').addEventListener('click', () => {
+      currentView = 'stats';
+      document.getElementById('view-timer').classList.remove('active');
+      document.getElementById('view-stats').classList.add('active');
+      renderStatsView();
+    });
+
+    document.getElementById('btn-back-timer').addEventListener('click', () => {
+      currentView = 'timer';
+      document.getElementById('view-stats').classList.remove('active');
+      document.getElementById('view-timer').classList.add('active');
+      renderTimerView();
+    });
+
+    document.getElementById('btn-toggle-cal').addEventListener('click', () => {
+      settings.calendar = settings.calendar === 'shamsi' ? 'gregorian' : 'shamsi';
+      saveSettings();
+      renderStatsView();
+    });
+
+    document.querySelectorAll('.period-tab').forEach((t) => {
+      t.addEventListener('click', () => {
+        statsPeriod = t.dataset.period;
+        renderStatsView();
+      });
+    });
+
+    document.getElementById('btn-period-prev').addEventListener('click', () => shiftPeriod(-1));
+    document.getElementById('btn-period-next').addEventListener('click', () => shiftPeriod(1));
+    document.getElementById('btn-period-today').addEventListener('click', () => {
+      periodAnchor = new Date();
+      renderStatsView();
+    });
+
+    // Wake up cleanly after phone lock / background
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) {
+        renderTimerView();
+        if (currentView === 'stats') renderStatsView();
+      }
+    });
+
+    // Tick every 500ms (accurate because calculations use Date.now())
+    setInterval(() => {
+      if (active.running) renderTimerView();
+    }, 500);
+
+    // Register Offline Service Worker
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+
+    // Boot
+    applyTheme();
+    renderTimerView();
+  })();
+  </script>
+</body>
+</html>
