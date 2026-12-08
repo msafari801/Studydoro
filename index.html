@@ -1069,7 +1069,7 @@
           </div>
         </div>
 
-        <div class="version-footer">Studydoro v4.3 • No-VPN Cloud Sync + YPT Rooms</div>
+        <div class="version-footer">Studydoro v4.4 • Supabase No-VPN Sync + YPT Rooms</div>
       </div>
     </div>
   </div>
@@ -1400,8 +1400,13 @@
     }
 
     /* ==================== 2. DUAL STORAGE & CLOUD STATE ==================== */
-    // Optional: Paste your free Firebase Realtime Database URL below so every user/friend connects automatically without setup!
-    const DEFAULT_CLOUD_URL = 'https://studydoro.pages.dev/db';
+    // Supabase Cloud Backend (No-VPN Direct Connection)
+    const SUPABASE_URL = 'https://ijcisghtteqcqltrygxd.supabase.co';
+    const SUPABASE_KEY = 'sb_publishable_d1iHz3QQbqLR-MTSkGxmOw_pDhYflAP';
+    const DEFAULT_CLOUD_URL = SUPABASE_URL;
+    function sbHeaders(extra = {}) {
+      return { 'apikey': SUPABASE_KEY, 'Content-Type': 'application/json', ...extra };
+    }
 
     const KEYS = {
       SESSIONS: 'studydoro_sessions_v1',
@@ -1501,7 +1506,7 @@
     const saveAccount = () => saveJSON(KEYS.ACCOUNT, accountState);
 
     function getActiveCloudUrl() {
-      return String(roomState.dbUrl || DEFAULT_CLOUD_URL || '').trim().replace(/\/+$/, '');
+      return SUPABASE_URL;
     }
 
     const saveTags = () => { saveJSON(KEYS.TAGS, tags); mirrorToIDB(); markAccountDirty(); };
@@ -2091,28 +2096,44 @@
       syncStatus = 'syncing';
       if (currentView === 'rooms') updateRoomStatusPill();
 
-      const roomPath = `${base}/rooms/${encodeURIComponent(roomState.roomCode)}.json`;
-      const myPath = `${base}/rooms/${encodeURIComponent(roomState.roomCode)}/members/${encodeURIComponent(roomState.userId)}.json`;
-
+      const codeEnc = encodeURIComponent(roomState.roomCode);
       try {
-        // Push my current status & accumulated offline study total
-        await fetch(myPath, {
-          method: 'PUT',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(me)
+        // Upsert my live presence & accumulated study total
+        const upRes = await fetch(`${base}/rest/v1/room_members?on_conflict=room_code,user_id`, {
+          method: 'POST',
+          headers: sbHeaders({ 'Prefer': 'resolution=merge-duplicates,return=minimal' }),
+          body: JSON.stringify({
+            room_code: roomState.roomCode,
+            user_id: roomState.userId,
+            data: me,
+            last_seen: Date.now()
+          })
         });
+        if (!upRes.ok) throw new Error('Upsert member failed');
 
-        // Pull all room members
-        const res = await fetch(roomPath);
-        if (res.ok) {
-          const data = await res.json();
-          if (data) {
-            if (data.name) roomState.roomName = data.name;
-            if (data.members && typeof data.members === 'object') {
-              roomState.members = { ...data.members, [roomState.userId]: me };
+        // Pull room metadata and all members in parallel
+        const [roomRes, memRes] = await Promise.all([
+          fetch(`${base}/rest/v1/rooms?room_code=eq.${codeEnc}&select=name`, { headers: sbHeaders() }),
+          fetch(`${base}/rest/v1/room_members?room_code=eq.${codeEnc}&select=user_id,data,last_seen`, { headers: sbHeaders() })
+        ]);
+
+        if (memRes.ok) {
+          if (roomRes.ok) {
+            const roomRows = await roomRes.json();
+            if (Array.isArray(roomRows) && roomRows[0] && roomRows[0].name) {
+              roomState.roomName = roomRows[0].name;
             }
-            saveRoom();
           }
+          const memRows = await memRes.json();
+          const merged = {};
+          if (Array.isArray(memRows)) {
+            memRows.forEach((row) => {
+              if (row && row.user_id && row.data) merged[row.user_id] = row.data;
+            });
+          }
+          merged[roomState.userId] = me;
+          roomState.members = merged;
+          saveRoom();
           syncStatus = 'online';
           document.getElementById('room-last-sync').textContent = `Synced ${formatClock(Date.now())}`;
         } else {
@@ -2293,10 +2314,10 @@
       const base = getActiveCloudUrl();
       if (base && navigator.onLine) {
         try {
-          await fetch(`${base}/rooms/${encodeURIComponent(code)}/name.json`, {
-            method: 'PUT',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(rName)
+          await fetch(`${base}/rest/v1/rooms?on_conflict=room_code`, {
+            method: 'POST',
+            headers: sbHeaders({ 'Prefer': 'resolution=merge-duplicates,return=minimal' }),
+            body: JSON.stringify({ room_code: code, name: rName, created_at: Date.now() })
           });
         } catch {}
       }
@@ -3111,7 +3132,7 @@
       const a = document.createElement('a'); a.href = url; a.download = filename; document.body.appendChild(a); a.click(); a.remove();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
     }
-    const buildBackupPayload = () => JSON.stringify({ app: 'Studydoro', version: 4.3, exportedAt: Date.now(), settings, tags, sessions }, null, 2);
+    const buildBackupPayload = () => JSON.stringify({ app: 'Studydoro', version: 4.4, exportedAt: Date.now(), settings, tags, sessions }, null, 2);
 
     async function shareOrDownloadBackup() {
       const filename = `studydoro-backup-${getLocalDayKey(new Date())}.json`, content = buildBackupPayload();
@@ -3301,50 +3322,60 @@
       saveAccount();
     }
 
+    async function fetchSupabaseAccount(username) {
+      const base = getActiveCloudUrl();
+      const res = await fetch(
+        `${base}/rest/v1/accounts?username=eq.${encodeURIComponent(username)}&select=username,pass_hash,data,updated_at`,
+        { headers: sbHeaders() }
+      );
+      if (!res.ok) throw new Error('Could not reach Supabase database.');
+      const rows = await res.json();
+      return (Array.isArray(rows) && rows.length > 0) ? rows[0] : null;
+    }
+
     async function syncCloudAccount(showFeedback = false) {
       if (!accountState.username || !accountState.passHash) return;
       const base = getActiveCloudUrl();
       if (!base || !navigator.onLine) {
         accSyncStatus = 'offline';
         updateAccountUI();
-        if (showFeedback) showToast(base ? 'Offline — saved locally, will sync when online' : 'Set Firebase URL to enable cloud sync');
+        if (showFeedback) showToast('Offline — saved locally, will sync when online');
         return;
       }
 
       accSyncStatus = 'syncing';
       updateAccountUI();
 
-      const accUrl = `${base}/accounts/${encodeURIComponent(accountState.username)}.json`;
       try {
-        const res = await fetch(accUrl);
-        if (!res.ok) throw new Error('Network error');
-        const cloudData = await res.json();
+        const row = await fetchSupabaseAccount(accountState.username);
 
-        if (cloudData && cloudData.passHash && cloudData.passHash !== accountState.passHash) {
+        if (row && row.pass_hash && row.pass_hash !== accountState.passHash) {
           accSyncStatus = 'offline';
           updateAccountUI();
           if (showFeedback) showToast('Account auth mismatch — please sign in again');
           return;
         }
 
-        if (cloudData) {
-          mergeCloudAndLocalData(cloudData, false);
+        if (row && row.data) {
+          mergeCloudAndLocalData(row.data, false);
         }
 
-        const payload = {
-          username: accountState.username,
-          passHash: accountState.passHash,
-          updatedAt: Date.now(),
+        const dataPayload = {
           settings,
           tags,
           sessions,
           deletedIds: accountState.deletedIds
         };
 
-        const putRes = await fetch(accUrl, {
-          method: 'PUT',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload)
+        const putRes = await fetch(`${base}/rest/v1/accounts?on_conflict=username`, {
+          method: 'POST',
+          headers: sbHeaders({ 'Prefer': 'resolution=merge-duplicates,return=minimal' }),
+          body: JSON.stringify({
+            username: accountState.username,
+            pass_hash: accountState.passHash,
+            data: dataPayload,
+            updated_at: Date.now()
+          })
         });
         if (!putRes.ok) throw new Error('Save failed');
 
@@ -3468,10 +3499,7 @@
 
       try {
         const passHash = await hashPassword(username, pass);
-        const accUrl = `${base}/accounts/${encodeURIComponent(username)}.json`;
-        const res = await fetch(accUrl);
-        if (!res.ok) throw new Error('Could not reach Firebase database. Check your URL & Test Mode rules.');
-        const existing = await res.json();
+        const existing = await fetchSupabaseAccount(username);
 
         if (authMode === 'register') {
           if (existing) { showAuthError('This username is already taken. Choose another or Sign In.'); return; }
@@ -3484,13 +3512,13 @@
           closeModal('modal-account');
           showToast(`Account @${username} created & backed up ✓`);
         } else {
-          if (!existing || !existing.passHash) { showAuthError('Account not found. Switch to Create Account.'); return; }
-          if (existing.passHash !== passHash) { showAuthError('Incorrect password.'); return; }
+          if (!existing || !existing.pass_hash) { showAuthError('Account not found. Switch to Create Account.'); return; }
+          if (existing.pass_hash !== passHash) { showAuthError('Incorrect password.'); return; }
           accountState.username = username;
           accountState.passHash = passHash;
           saveAccount();
           if (!roomState.userName) { roomState.userName = username; saveRoom(); }
-          mergeCloudAndLocalData(existing, true);
+          mergeCloudAndLocalData(existing.data || {}, true);
           await syncCloudAccount(false);
           closeModal('modal-account');
           showToast(`Welcome back @${username}! (${sessions.length} logs synced)`);
