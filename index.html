@@ -1069,7 +1069,7 @@
           </div>
         </div>
 
-        <div class="version-footer">Studydoro v4.2 • Cloud Accounts + YPT Study Rooms</div>
+        <div class="version-footer">Studydoro v4.3 • No-VPN Cloud Sync + YPT Rooms</div>
       </div>
     </div>
   </div>
@@ -1401,7 +1401,7 @@
 
     /* ==================== 2. DUAL STORAGE & CLOUD STATE ==================== */
     // Optional: Paste your free Firebase Realtime Database URL below so every user/friend connects automatically without setup!
-    const DEFAULT_CLOUD_URL = 'https://studydoro-5be46-default-rtdb.asia-southeast1.firebasedatabase.app';
+    const DEFAULT_CLOUD_URL = 'https://studydoro.pages.dev/db';
 
     const KEYS = {
       SESSIONS: 'studydoro_sessions_v1',
@@ -3111,7 +3111,7 @@
       const a = document.createElement('a'); a.href = url; a.download = filename; document.body.appendChild(a); a.click(); a.remove();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
     }
-    const buildBackupPayload = () => JSON.stringify({ app: 'Studydoro', version: 4.2, exportedAt: Date.now(), settings, tags, sessions }, null, 2);
+    const buildBackupPayload = () => JSON.stringify({ app: 'Studydoro', version: 4.3, exportedAt: Date.now(), settings, tags, sessions }, null, 2);
 
     async function shareOrDownloadBackup() {
       const filename = `studydoro-backup-${getLocalDayKey(new Date())}.json`, content = buildBackupPayload();
