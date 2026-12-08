@@ -90,15 +90,11 @@
     .bottom-nav {
       position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
       background: color-mix(in srgb, var(--bg) 88%, transparent);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
       border-top: 1px solid var(--border);
       padding: 8px 14px calc(env(safe-area-inset-bottom, 8px) + 8px);
     }
-    .bottom-nav-inner {
-      max-width: 460px; margin: 0 auto;
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
-    }
+    .bottom-nav-inner { max-width: 460px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
     .nav-item {
       height: 44px; border-radius: 999px;
       display: inline-flex; align-items: center; justify-content: center; gap: 7px;
@@ -108,10 +104,7 @@
     .nav-item:active { transform: scale(0.95); }
     .nav-item svg { width: 20px; height: 20px; stroke-width: 2; flex-shrink: 0; }
     .nav-item .nav-lbl { display: none; }
-    .nav-item.active {
-      background: color-mix(in srgb, var(--ring-color) 18%, var(--surface));
-      color: var(--ring-color);
-    }
+    .nav-item.active { background: color-mix(in srgb, var(--ring-color) 18%, var(--surface)); color: var(--ring-color); }
     .nav-item.active .nav-lbl { display: inline; }
 
     /* ==================== ZEN MODE ==================== */
@@ -133,13 +126,11 @@
     body.zen-active #view-timer .adjust-row,
     body.zen-active #view-timer .sub-controls { display: none !important; }
     body.zen-active .ring-wrap { width: min(334px, 86vw); height: min(334px, 86vw); }
+    body.zen-active .stopwatch-panel { background: transparent; border-color: transparent; box-shadow: none; }
     body.zen-active .controls { margin-bottom: 24px; opacity: 0.85; }
 
     /* Top Bar */
-    .topbar {
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      padding: 6px 0 8px; z-index: 2; width: 100%;
-    }
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 0 8px; z-index: 2; width: 100%; }
     .topbar-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
     .page-title-block { display: flex; flex-direction: column; }
     .page-date-sub { font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--text-muted); }
@@ -147,26 +138,18 @@
 
     .icon-btn {
       width: 38px; height: 38px; border-radius: 50%;
-      background: var(--surface); border: 1px solid var(--border);
-      box-shadow: inset 0 1px 0 var(--inner-hl);
-      display: inline-flex; align-items: center; justify-content: center;
-      color: var(--text); flex-shrink: 0;
+      background: var(--surface); border: 1px solid var(--border); box-shadow: inset 0 1px 0 var(--inner-hl);
+      display: inline-flex; align-items: center; justify-content: center; color: var(--text); flex-shrink: 0;
       transition: transform 0.12s, background 0.15s, border-color 0.2s, color 0.2s;
     }
     .icon-btn:active { transform: scale(0.92); }
-    .icon-btn.active-toggle {
-      border-color: var(--ring-color); color: var(--ring-color);
-      background: color-mix(in srgb, var(--ring-color) 14%, var(--surface));
-    }
+    .icon-btn.active-toggle { border-color: var(--ring-color); color: var(--ring-color); background: color-mix(in srgb, var(--ring-color) 14%, var(--surface)); }
     .icon-btn svg { width: 18px; height: 18px; stroke-width: 2; }
 
     .pill-btn {
       height: 36px; padding: 0 12px; border-radius: 999px;
-      background: var(--surface); border: 1px solid var(--border);
-      box-shadow: inset 0 1px 0 var(--inner-hl);
-      font-size: 12.5px; font-weight: 700;
-      display: inline-flex; align-items: center; gap: 6px;
-      color: var(--text); flex-shrink: 0; transition: transform 0.12s;
+      background: var(--surface); border: 1px solid var(--border); box-shadow: inset 0 1px 0 var(--inner-hl);
+      font-size: 12.5px; font-weight: 700; display: inline-flex; align-items: center; gap: 6px; color: var(--text); flex-shrink: 0;
     }
     .pill-btn:active { transform: scale(0.95); }
 
@@ -174,24 +157,14 @@
     .mode-row { display: flex; justify-content: center; margin: 2px 0 6px; z-index: 2; }
     .mode-switch {
       display: grid; grid-template-columns: repeat(3, 1fr); width: 100%; max-width: 304px;
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: 999px; padding: 3px; gap: 2px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 3px; gap: 2px;
       box-shadow: inset 0 1px 0 var(--inner-hl);
     }
-    .mode-btn {
-      padding: 7px 8px; border-radius: 999px; font-size: 12.5px; font-weight: 600;
-      color: var(--text-muted); transition: all 0.18s; text-align: center;
-    }
-    .mode-btn.active {
-      background: var(--surface-2); color: var(--text);
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22), inset 0 1px 0 var(--inner-hl);
-    }
+    .mode-btn { padding: 7px 8px; border-radius: 999px; font-size: 12.5px; font-weight: 600; color: var(--text-muted); transition: all 0.18s; text-align: center; }
+    .mode-btn.active { background: var(--surface-2); color: var(--text); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22), inset 0 1px 0 var(--inner-hl); }
 
     /* Daily Goal Header */
-    .goal-header {
-      text-align: center; margin: 0 auto 4px; width: 100%; max-width: 290px;
-      padding: 6px 14px; border-radius: 16px; transition: background 0.15s; z-index: 2;
-    }
+    .goal-header { text-align: center; margin: 0 auto 4px; width: 100%; max-width: 290px; padding: 6px 14px; border-radius: 16px; transition: background 0.15s; z-index: 2; }
     .goal-header:active { background: var(--surface); }
     .goal-tag-row { display: flex; align-items: baseline; justify-content: center; gap: 8px; margin-bottom: 3px; }
     .goal-tag-title { font-size: 18px; font-weight: 700; letter-spacing: -0.3px; }
@@ -207,11 +180,7 @@
     .goal-pct { font-size: 11px; color: var(--text-muted); font-weight: 600; font-variant-numeric: tabular-nums; }
 
     /* Ring & Digital Stopwatch Area */
-    .ring-section {
-      flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
-      margin: 2px 0 6px; position: relative; min-height: 260px;
-    }
-
+    .ring-section { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; margin: 2px 0 6px; position: relative; min-height: 260px; }
     .ring-ambient {
       position: absolute; width: min(275px, 74vw); height: min(275px, 74vw); border-radius: 50%;
       background: radial-gradient(circle, var(--ring-color) 0%, transparent 68%);
@@ -220,78 +189,45 @@
     }
     .ring-ambient.running { opacity: 0.19; transform: scale(1.03); }
     .ring-ambient.dragging { opacity: 0.25; transform: scale(1.07); }
-    .ring-ambient.overtime {
-      background: radial-gradient(circle, var(--overtime) 0%, transparent 68%);
-      animation: pulseGlow 2.2s ease-in-out infinite;
-    }
-    @keyframes pulseGlow {
-      0%, 100% { opacity: 0.15; transform: scale(1); }
-      50% { opacity: 0.3; transform: scale(1.08); }
-    }
+    .ring-ambient.overtime { background: radial-gradient(circle, var(--overtime) 0%, transparent 68%); animation: pulseGlow 2.2s ease-in-out infinite; }
+    @keyframes pulseGlow { 0%, 100% { opacity: 0.15; transform: scale(1); } 50% { opacity: 0.3; transform: scale(1.08); } }
 
-    .ring-wrap {
-      position: relative; width: min(290px, 76vw); height: min(290px, 76vw);
-      display: flex; align-items: center; justify-content: center;
-      touch-action: none; transition: width 0.2s, height 0.2s;
-    }
+    .ring-wrap { position: relative; width: min(290px, 76vw); height: min(290px, 76vw); display: flex; align-items: center; justify-content: center; touch-action: none; transition: width 0.2s, height 0.2s; }
     .ring-svg { width: 100%; height: 100%; overflow: visible; touch-action: none; cursor: grab; }
     .ring-svg.dragging { cursor: grabbing; }
     .ring-svg.locked { cursor: default; }
 
-    .ring-center {
-      position: absolute; inset: 48px; border-radius: 50%;
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      pointer-events: none; gap: 5px;
-    }
+    .ring-center { position: absolute; inset: 48px; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; pointer-events: none; gap: 5px; }
     .ring-center > button { pointer-events: auto; }
 
-    /* Clean Digital Stopwatch (NO Ring / NO Progress Bar) */
+    /* Clean Digital Stopwatch */
     .stopwatch-panel {
       display: none; flex-direction: column; align-items: center; justify-content: center;
-      gap: 12px; width: 100%; padding: 28px 16px;
-      border-radius: 26px; background: var(--surface); border: 1px solid var(--border);
-      box-shadow: inset 0 1px 0 var(--inner-hl);
+      gap: 12px; width: 100%; padding: 30px 16px;
+      border-radius: 26px; background: var(--surface); border: 1px solid var(--border); box-shadow: inset 0 1px 0 var(--inner-hl);
     }
     .stopwatch-panel.show { display: flex; }
-    .sw-digits {
-      font-size: clamp(54px, 16vw, 72px); font-weight: 500;
-      letter-spacing: -2px; line-height: 1; font-variant-numeric: tabular-nums;
-      color: var(--text); padding: 6px 14px; border-radius: 16px;
-      transition: background 0.15s;
-    }
+    .sw-digits { font-size: clamp(54px, 16vw, 72px); font-weight: 500; letter-spacing: -2px; line-height: 1; font-variant-numeric: tabular-nums; color: var(--text); padding: 6px 14px; border-radius: 16px; }
     .sw-digits:active { background: var(--surface-2); }
     .sw-sub { font-size: 12px; font-weight: 600; color: var(--text-muted); min-height: 16px; }
 
     .tag-pill {
       display: inline-flex; align-items: center; gap: 7px; padding: 5px 13px; border-radius: 999px;
-      background: var(--surface); border: 1px solid var(--border);
-      box-shadow: inset 0 1px 0 var(--inner-hl);
+      background: var(--surface); border: 1px solid var(--border); box-shadow: inset 0 1px 0 var(--inner-hl);
       font-size: 13px; font-weight: 700; color: var(--text); max-width: 175px;
-      transition: transform 0.12s, border-color 0.2s;
     }
     .tag-pill:active { transform: scale(0.95); }
     .tag-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
     .tag-pill-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-    .phase-label {
-      display: inline-flex; align-items: center; gap: 6px;
-      font-size: 11px; font-weight: 700; letter-spacing: 1.6px; text-transform: uppercase;
-      color: var(--text-muted); margin-top: 2px;
-    }
+    .phase-label { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 700; letter-spacing: 1.6px; text-transform: uppercase; color: var(--text-muted); margin-top: 2px; }
     .phase-label.overtime { color: var(--overtime); }
-    .live-dot {
-      width: 6px; height: 6px; border-radius: 50%; background: var(--ring-color);
-      display: none; animation: liveBlink 1.4s ease-in-out infinite;
-    }
+    .live-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--ring-color); display: none; animation: liveBlink 1.4s ease-in-out infinite; }
     .phase-label.overtime .live-dot { background: var(--overtime); }
     .phase-label.live .live-dot { display: inline-block; }
     @keyframes liveBlink { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.35; transform: scale(0.75); } }
 
-    .time-btn {
-      font-size: clamp(42px, 11.5vw, 52px); font-weight: 500; letter-spacing: -1.2px;
-      line-height: 1.05; font-variant-numeric: tabular-nums; color: var(--text);
-      padding: 2px 10px; border-radius: 14px; transition: background 0.15s, transform 0.1s, color 0.2s;
-    }
+    .time-btn { font-size: clamp(42px, 11.5vw, 52px); font-weight: 500; letter-spacing: -1.2px; line-height: 1.05; font-variant-numeric: tabular-nums; color: var(--text); padding: 2px 10px; border-radius: 14px; }
     .time-btn.overtime { color: var(--overtime); }
     .time-btn:active { background: var(--surface-2); transform: scale(0.97); }
 
@@ -309,14 +245,8 @@
     /* Presets & Adjusters */
     .preset-row { display: none; align-items: center; justify-content: center; gap: 6px; margin: 2px 0 8px; flex-wrap: wrap; }
     .preset-row.show { display: flex; }
-    .preset-chip {
-      padding: 5px 11px; border-radius: 999px; background: var(--surface); border: 1px solid var(--border);
-      font-size: 12px; font-weight: 600; color: var(--text-muted); transition: all 0.15s;
-    }
-    .preset-chip.current {
-      border-color: var(--ring-color); color: var(--text);
-      background: color-mix(in srgb, var(--ring-color) 15%, var(--surface));
-    }
+    .preset-chip { padding: 5px 11px; border-radius: 999px; background: var(--surface); border: 1px solid var(--border); font-size: 12px; font-weight: 600; color: var(--text-muted); transition: all 0.15s; }
+    .preset-chip.current { border-color: var(--ring-color); color: var(--text); background: color-mix(in srgb, var(--ring-color) 15%, var(--surface)); }
     .preset-chip:active { transform: scale(0.94); }
 
     .adjust-row { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 4px 0 14px; }
@@ -324,12 +254,8 @@
       height: 36px; min-width: 56px; padding: 0 12px; border-radius: 13px;
       background: var(--surface); border: 1px solid var(--border); box-shadow: inset 0 1px 0 var(--inner-hl);
       font-size: 13px; font-weight: 700; color: var(--text-muted); font-variant-numeric: tabular-nums;
-      transition: transform 0.1s, border-color 0.2s, background 0.2s, color 0.2s;
     }
-    .adj-btn.primary {
-      color: var(--text); border-color: color-mix(in srgb, var(--ring-color) 60%, var(--border));
-      background: color-mix(in srgb, var(--ring-color) 14%, var(--surface));
-    }
+    .adj-btn.primary { color: var(--text); border-color: color-mix(in srgb, var(--ring-color) 60%, var(--border)); background: color-mix(in srgb, var(--ring-color) 14%, var(--surface)); }
     .adj-btn:active { transform: scale(0.92); }
 
     /* Main Controls */
@@ -337,16 +263,14 @@
     .ctrl-side {
       width: 50px; height: 50px; border-radius: 50%;
       background: var(--surface); border: 1px solid var(--border); box-shadow: inset 0 1px 0 var(--inner-hl);
-      display: flex; align-items: center; justify-content: center; color: var(--text); transition: transform 0.12s;
+      display: flex; align-items: center; justify-content: center; color: var(--text);
     }
     .ctrl-side:active { transform: scale(0.91); background: var(--surface-2); }
     .ctrl-side svg { width: 20px; height: 20px; }
 
     .ctrl-play {
-      width: 72px; height: 72px; border-radius: 50%;
-      background: var(--play-bg); color: var(--play-fg);
-      display: flex; align-items: center; justify-content: center;
-      box-shadow: var(--shadow); transition: transform 0.12s;
+      width: 72px; height: 72px; border-radius: 50%; background: var(--play-bg); color: var(--play-fg);
+      display: flex; align-items: center; justify-content: center; box-shadow: var(--shadow);
     }
     .ctrl-play:active { transform: scale(0.92); }
     .ctrl-play svg { width: 28px; height: 28px; }
@@ -365,10 +289,7 @@
       padding: 9px 10px; border-radius: 10px; font-size: 13px; font-weight: 700; color: var(--text-muted);
       display: inline-flex; align-items: center; justify-content: center; gap: 6px; transition: all 0.18s;
     }
-    .stats-subtab.active {
-      background: var(--ring-color); color: var(--ring-on-color);
-      box-shadow: 0 4px 14px color-mix(in srgb, var(--ring-color) 32%, transparent);
-    }
+    .stats-subtab.active { background: var(--ring-color); color: var(--ring-on-color); box-shadow: 0 4px 14px color-mix(in srgb, var(--ring-color) 32%, transparent); }
     .subtab-badge { font-size: 11px; padding: 1px 7px; border-radius: 999px; background: rgba(128, 128, 128, 0.2); font-variant-numeric: tabular-nums; }
     .stats-subtab.active .subtab-badge { background: rgba(0, 0, 0, 0.22); }
 
@@ -376,37 +297,20 @@
     .stats-panel.active { display: flex; }
 
     .backup-banner {
-      display: none; align-items: center; justify-content: space-between; gap: 10px;
-      padding: 11px 13px; border-radius: 14px;
-      background: color-mix(in srgb, var(--ring-color) 12%, var(--surface));
-      border: 1px solid color-mix(in srgb, var(--ring-color) 35%, var(--border));
+      display: none; align-items: center; justify-content: space-between; gap: 10px; padding: 11px 13px; border-radius: 14px;
+      background: color-mix(in srgb, var(--ring-color) 12%, var(--surface)); border: 1px solid color-mix(in srgb, var(--ring-color) 35%, var(--border));
       margin-bottom: 10px; font-size: 12px;
     }
     .backup-banner.show { display: flex; }
     .backup-banner-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
 
-    .section-title {
-      font-size: 11px; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase;
-      color: var(--text-muted); margin: 16px 0 8px;
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
-    }
+    .section-title { font-size: 11px; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase; color: var(--text-muted); margin: 16px 0 8px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .card { background: var(--surface); border: 1px solid var(--border); box-shadow: inset 0 1px 0 var(--inner-hl); border-radius: 18px; padding: 14px; }
 
-    .card {
-      background: var(--surface); border: 1px solid var(--border);
-      box-shadow: inset 0 1px 0 var(--inner-hl);
-      border-radius: 18px; padding: 14px;
-    }
-
-    /* Quick 4-Period Overview Strip (Today | Week | Month | Total) */
-    .quick-strip {
-      display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: 16px; padding: 12px 6px; margin-bottom: 12px; text-align: center;
-    }
+    .quick-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 12px 6px; margin-bottom: 12px; text-align: center; }
     .qs-val { font-size: 14px; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--text); }
     .qs-lbl { font-size: 10.5px; color: var(--text-muted); font-weight: 600; margin-top: 3px; }
 
-    /* Streak + 7-Day Week Dots Card (Inspired by Screenshot 1) */
     .streak-banner {
       background: linear-gradient(145deg, color-mix(in srgb, var(--ring-color) 18%, var(--surface)), var(--surface) 68%);
       border: 1px solid color-mix(in srgb, var(--ring-color) 30%, var(--border));
@@ -419,80 +323,40 @@
     .streak-sub { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
     .week-dots { display: flex; gap: 6px; align-items: center; }
     .w-dot-col { display: flex; flex-direction: column; align-items: center; gap: 4px; }
-    .w-dot {
-      width: 14px; height: 14px; border-radius: 50%;
-      border: 1.5px solid var(--border); background: transparent;
-    }
+    .w-dot { width: 14px; height: 14px; border-radius: 50%; border: 1.5px solid var(--border); background: transparent; }
     .w-dot.done { background: var(--ring-color); border-color: var(--ring-color); }
     .w-dot.today { border-color: var(--text); border-width: 2px; }
     .w-dot-lbl { font-size: 9.5px; font-weight: 700; color: var(--text-muted); }
 
-    /* Period Tabs & Nav */
-    .period-tabs {
-      display: grid; grid-template-columns: repeat(4, 1fr);
-      border: 1px solid var(--border); border-radius: 13px; overflow: hidden;
-      padding: 3px; gap: 3px; background: var(--surface);
-    }
-    .period-tab {
-      padding: 8px 4px; border-radius: 9px; font-size: 12px; font-weight: 700;
-      letter-spacing: 0.4px; color: var(--text-muted); transition: background 0.15s, color 0.15s;
-    }
+    .period-tabs { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--border); border-radius: 13px; overflow: hidden; padding: 3px; gap: 3px; background: var(--surface); }
+    .period-tab { padding: 8px 4px; border-radius: 9px; font-size: 12px; font-weight: 700; letter-spacing: 0.4px; color: var(--text-muted); }
     .period-tab.active { background: var(--play-bg); color: var(--play-fg); }
 
     .period-nav { display: flex; align-items: center; justify-content: space-between; margin: 10px 0 10px; gap: 8px; }
-    .period-nav-btn {
-      width: 34px; height: 34px; border-radius: 11px; background: var(--surface); border: 1px solid var(--border);
-      display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 700;
-    }
+    .period-nav-btn { width: 34px; height: 34px; border-radius: 11px; background: var(--surface); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 700; }
     .period-title-wrap { display: flex; align-items: center; gap: 8px; font-size: 14.5px; font-weight: 700; }
-    .today-chip {
-      font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px;
-      background: color-mix(in srgb, var(--ring-color) 16%, var(--surface)); color: var(--ring-color);
-    }
+    .today-chip { font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: color-mix(in srgb, var(--ring-color) 16%, var(--surface)); color: var(--ring-color); }
 
-    /* Period Summary + Trend */
-    .period-summary-card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
-      padding: 14px; margin-bottom: 12px;
-    }
+    .period-summary-card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 14px; margin-bottom: 12px; }
     .ps-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
     .ps-big { font-size: 28px; font-weight: 800; letter-spacing: -0.8px; line-height: 1; font-variant-numeric: tabular-nums; }
-    .trend-pill {
-      display: inline-flex; align-items: center; gap: 4px; margin-top: 6px;
-      padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 700;
-      font-variant-numeric: tabular-nums; background: var(--surface-2); color: var(--text-muted);
-    }
+    .trend-pill { display: inline-flex; align-items: center; gap: 4px; margin-top: 6px; padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; font-variant-numeric: tabular-nums; background: var(--surface-2); color: var(--text-muted); }
     .trend-pill.up { background: rgba(34, 197, 94, 0.14); color: #4ade80; }
     .trend-pill.down { background: rgba(239, 68, 68, 0.14); color: #f87171; }
     [data-theme="light"] .trend-pill.up { color: #15803d; }
     [data-theme="light"] .trend-pill.down { color: #dc2626; }
 
-    .chart-type-toggle {
-      display: inline-flex; background: var(--surface-2); border-radius: 999px; padding: 2px; gap: 2px;
-    }
-    .ct-btn {
-      padding: 4px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; color: var(--text-muted);
-    }
+    .chart-type-toggle { display: inline-flex; background: var(--surface-2); border-radius: 999px; padding: 2px; gap: 2px; }
+    .ct-btn { padding: 4px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; color: var(--text-muted); }
     .ct-btn.active { background: var(--ring-color); color: var(--ring-on-color); }
 
-    /* Line/Area Chart & Bar Chart */
     .line-chart-wrap { width: 100%; position: relative; }
     .line-chart-svg { width: 100%; height: 165px; display: block; overflow: visible; }
-    .chart-empty-msg {
-      height: 120px; display: flex; flex-direction: column; align-items: center; justify-content: center;
-      gap: 6px; color: var(--text-muted); font-size: 12.5px; font-weight: 600;
-    }
+    .chart-empty-msg { height: 120px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; color: var(--text-muted); font-size: 12.5px; font-weight: 600; }
 
-    .bar-area {
-      position: relative; height: 132px; display: flex; align-items: flex-end; gap: 4px;
-      padding: 18px 2px 4px; border-bottom: 1px solid var(--border);
-    }
+    .bar-area { position: relative; height: 132px; display: flex; align-items: flex-end; gap: 4px; padding: 18px 2px 4px; border-bottom: 1px solid var(--border); }
     .bar-col { flex: 1; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; min-width: 0; cursor: pointer; z-index: 1; }
-    .bar-fill {
-      width: 100%; max-width: 24px; min-height: 3px; border-radius: 6px 6px 2px 2px;
-      background: linear-gradient(180deg, var(--ring-color), color-mix(in srgb, var(--ring-color) 42%, transparent));
-      transition: height 0.25s ease;
-    }
+    .bar-fill { width: 100%; max-width: 24px; min-height: 3px; border-radius: 6px 6px 2px 2px; background: linear-gradient(180deg, var(--ring-color), color-mix(in srgb, var(--ring-color) 42%, transparent)); transition: height 0.25s ease; }
     .bar-fill.empty { background: var(--surface-2); opacity: 0.65; }
     .bar-col.active .bar-fill { filter: brightness(1.18); transform: scaleX(1.1); }
     .bar-labels { display: flex; gap: 4px; padding-top: 6px; }
@@ -505,26 +369,16 @@
     .kpi-mini-val { font-size: 14.5px; font-weight: 700; font-variant-numeric: tabular-nums; }
     .kpi-mini-lbl { font-size: 10px; color: var(--text-muted); font-weight: 600; text-transform: uppercase; margin-top: 2px; }
 
-    /* Productive Hours Strip (Inspired by Screenshots 2 & 3) */
-    .prod-hours-grid {
-      display: grid; grid-template-columns: repeat(12, 1fr); gap: 5px; margin-top: 4px;
-    }
-    .ph-cell {
-      aspect-ratio: 1; border-radius: 6px; background: var(--heat-0); cursor: pointer;
-      transition: transform 0.1s;
-    }
+    .prod-hours-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 5px; margin-top: 4px; }
+    .ph-cell { aspect-ratio: 1; border-radius: 6px; background: var(--heat-0); cursor: pointer; transition: transform 0.1s; }
     .ph-cell:active { transform: scale(0.92); }
     .ph-cell[data-level="1"] { background: var(--heat-1); }
     .ph-cell[data-level="2"] { background: var(--heat-2); }
     .ph-cell[data-level="3"] { background: var(--heat-3); }
     .ph-cell[data-level="4"] { background: var(--heat-4); }
-    .ph-labels {
-      display: grid; grid-template-columns: repeat(12, 1fr); gap: 5px;
-      margin-top: 5px; font-size: 10px; color: var(--text-muted); text-align: center; font-variant-numeric: tabular-nums;
-    }
+    .ph-labels { display: grid; grid-template-columns: repeat(12, 1fr); gap: 5px; margin-top: 5px; font-size: 10px; color: var(--text-muted); text-align: center; font-variant-numeric: tabular-nums; }
     .ph-detail { font-size: 11.5px; color: var(--text-muted); text-align: center; margin-top: 8px; font-weight: 600; min-height: 16px; }
 
-    /* Donut + Tag Breakdown */
     .tag-visual-wrap { display: flex; align-items: center; gap: 14px; }
     .donut-wrap { position: relative; width: 104px; height: 104px; flex-shrink: 0; }
     .donut-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; pointer-events: none; }
@@ -538,24 +392,13 @@
     .tag-stat-bar { height: 5px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
     .tag-stat-fill { height: 100%; border-radius: 999px; }
 
-    /* Heatmap */
-    .heatmap-filter-select {
-      height: 28px; padding: 0 10px; border-radius: 999px;
-      background: var(--surface); border: 1px solid var(--border);
-      color: var(--text); font-size: 11px; font-weight: 700; outline: none; max-width: 150px;
-    }
+    .heatmap-filter-select { height: 28px; padding: 0 10px; border-radius: 999px; background: var(--surface); border: 1px solid var(--border); color: var(--text); font-size: 11px; font-weight: 700; outline: none; max-width: 150px; }
     .heatmap-card { padding: 13px 14px; }
     .heatmap-scroll { overflow-x: auto; padding: 2px 2px 6px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
     .heatmap-scroll::-webkit-scrollbar { display: none; }
-    .heatmap-months {
-      display: grid; grid-auto-flow: column; grid-auto-columns: 13px; gap: 3px;
-      font-size: 10px; font-weight: 600; color: var(--text-muted); margin-bottom: 6px; height: 14px; width: max-content;
-    }
+    .heatmap-months { display: grid; grid-auto-flow: column; grid-auto-columns: 13px; gap: 3px; font-size: 10px; font-weight: 600; color: var(--text-muted); margin-bottom: 6px; height: 14px; width: max-content; }
     .heatmap-months span { white-space: nowrap; }
-    .heatmap-grid {
-      display: grid; grid-template-rows: repeat(7, 13px); grid-auto-flow: column;
-      grid-auto-columns: 13px; gap: 3px; width: max-content;
-    }
+    .heatmap-grid { display: grid; grid-template-rows: repeat(7, 13px); grid-auto-flow: column; grid-auto-columns: 13px; gap: 3px; width: max-content; }
     .heat-cell { width: 13px; height: 13px; border-radius: 3px; background: var(--heat-0); cursor: pointer; }
     .heat-cell[data-level="1"] { background: var(--heat-1); }
     .heat-cell[data-level="2"] { background: var(--heat-2); }
@@ -565,42 +408,23 @@
     .heat-cell.future { opacity: 0.28; pointer-events: none; }
     .heatmap-legend { display: flex; align-items: center; justify-content: center; gap: 5px; margin-top: 8px; font-size: 11px; color: var(--text-muted); }
     .legend-sq { width: 11px; height: 11px; border-radius: 2.5px; }
-    .heatmap-detail {
-      margin-top: 10px; padding: 8px 12px; border-radius: 12px; background: var(--surface-2);
-      font-size: 12px; display: none; align-items: center; justify-content: space-between; gap: 8px;
-    }
+    .heatmap-detail { margin-top: 10px; padding: 8px 12px; border-radius: 12px; background: var(--surface-2); font-size: 12px; display: none; align-items: center; justify-content: space-between; gap: 8px; }
     .heatmap-detail.show { display: flex; }
 
     /* Logs Tab */
     .logs-toolbar { display: flex; gap: 8px; margin-bottom: 10px; }
-    .logs-search {
-      flex: 1; height: 38px; padding: 0 12px; border-radius: 12px;
-      background: var(--surface); border: 1px solid var(--border); color: var(--text); font-size: 13px; outline: none;
-    }
+    .logs-search { flex: 1; height: 38px; padding: 0 12px; border-radius: 12px; background: var(--surface); border: 1px solid var(--border); color: var(--text); font-size: 13px; outline: none; }
     .logs-search:focus { border-color: var(--ring-color); }
     .logs-actions-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
     .filter-bar { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 10px; scrollbar-width: none; }
     .filter-bar::-webkit-scrollbar { display: none; }
-    .filter-chip {
-      padding: 6px 12px; border-radius: 999px; background: var(--surface); border: 1px solid var(--border);
-      font-size: 12px; font-weight: 600; color: var(--text-muted); white-space: nowrap;
-      display: inline-flex; align-items: center; gap: 6px;
-    }
-    .filter-chip.active {
-      border-color: var(--ring-color); color: var(--text);
-      background: color-mix(in srgb, var(--ring-color) 14%, var(--surface));
-    }
+    .filter-chip { padding: 6px 12px; border-radius: 999px; background: var(--surface); border: 1px solid var(--border); font-size: 12px; font-weight: 600; color: var(--text-muted); white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; }
+    .filter-chip.active { border-color: var(--ring-color); color: var(--text); background: color-mix(in srgb, var(--ring-color) 14%, var(--surface)); }
     .history-list { display: flex; flex-direction: column; gap: 8px; }
-    .log-day-header {
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 10px 4px 4px; font-size: 11.5px; font-weight: 700; color: var(--text-muted);
-    }
+    .log-day-header { display: flex; align-items: center; justify-content: space-between; padding: 10px 4px 4px; font-size: 11.5px; font-weight: 700; color: var(--text-muted); }
     .log-day-header:first-child { padding-top: 2px; }
     .log-day-sum { font-variant-numeric: tabular-nums; color: var(--text); background: var(--surface-2); padding: 2px 8px; border-radius: 999px; font-size: 11px; }
-    .session-card {
-      background: var(--surface); border: 1px solid var(--border); box-shadow: inset 0 1px 0 var(--inner-hl);
-      border-radius: 15px; padding: 12px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; cursor: pointer;
-    }
+    .session-card { background: var(--surface); border: 1px solid var(--border); box-shadow: inset 0 1px 0 var(--inner-hl); border-radius: 15px; padding: 12px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; cursor: pointer; }
     .session-card:active { transform: scale(0.985); }
     .session-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
     .session-stripe { width: 4px; height: 36px; border-radius: 4px; flex-shrink: 0; }
@@ -618,21 +442,17 @@
     .session-dur { font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
     .empty-state { text-align: center; padding: 24px 14px; color: var(--text-muted); font-size: 13px; }
 
-    /* ==================== SETTINGS VIEW (DEDICATED TAB) ==================== */
+    /* ==================== SETTINGS VIEW ==================== */
     .settings-stack { display: flex; flex-direction: column; gap: 12px; }
-    .settings-card-title { font-size: 12px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--text-muted); margin-bottom: 12px; }
+    .settings-card-title { font-size: 12px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--text-muted); margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; }
+    .autosave-tag { font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: rgba(34, 197, 94, 0.14); color: #4ade80; letter-spacing: 0.4px; }
+    [data-theme="light"] .autosave-tag { color: #15803d; }
+    .version-footer { text-align: center; font-size: 11.5px; color: var(--text-muted); padding: 8px 0 6px; font-weight: 600; }
 
     /* ==================== FORMS & MODALS ==================== */
-    .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.72); backdrop-filter: blur(6px);
-      display: none; align-items: flex-end; justify-content: center; z-index: 100; padding: 12px;
-    }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.72); backdrop-filter: blur(6px); display: none; align-items: flex-end; justify-content: center; z-index: 100; padding: 12px; }
     .modal-backdrop.open { display: flex; }
-    .modal {
-      width: 100%; max-width: 460px; max-height: 88dvh; overflow-y: auto;
-      background: var(--surface); border: 1px solid var(--border); border-radius: 22px; padding: 18px;
-      box-shadow: var(--shadow); animation: slideUp 0.18s ease;
-    }
+    .modal { width: 100%; max-width: 460px; max-height: 88dvh; overflow-y: auto; background: var(--surface); border: 1px solid var(--border); border-radius: 22px; padding: 18px; box-shadow: var(--shadow); animation: slideUp 0.18s ease; }
     @keyframes slideUp { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
     .modal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
     .modal-title { font-size: 17px; font-weight: 700; }
@@ -640,10 +460,7 @@
     .form-group { margin-bottom: 12px; }
     .form-group:last-child { margin-bottom: 0; }
     .form-label { display: block; font-size: 12px; font-weight: 600; color: var(--text-muted); margin-bottom: 6px; }
-    .form-input, .form-select {
-      width: 100%; padding: 10px 12px; border-radius: 12px;
-      background: var(--surface-2); border: 1px solid var(--border); color: var(--text); font-size: 14px; outline: none;
-    }
+    .form-input, .form-select { width: 100%; padding: 10px 12px; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--border); color: var(--text); font-size: 14px; outline: none; }
     .form-input:focus, .form-select:focus { border-color: var(--ring-color); }
     .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 
@@ -651,10 +468,7 @@
     .cycle-pick-btn { padding: 12px 6px; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--border); font-size: 15px; font-weight: 700; color: var(--text); }
     .cycle-pick-btn.active { border-color: var(--ring-color); background: color-mix(in srgb, var(--ring-color) 18%, var(--surface)); color: var(--ring-color); }
 
-    .toggle-row {
-      display: flex; align-items: center; justify-content: space-between; gap: 12px;
-      padding: 11px 12px; border-radius: 12px; background: var(--surface-2); margin-bottom: 10px;
-    }
+    .toggle-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 11px 12px; border-radius: 12px; background: var(--surface-2); margin-bottom: 10px; }
     .toggle-row:last-child { margin-bottom: 0; }
     .toggle-info strong { display: block; font-size: 13px; }
     .toggle-info span { font-size: 11px; color: var(--text-muted); }
@@ -783,11 +597,11 @@
         <div class="goal-pct" id="header-goal-pct">0 % of daily goal</div>
       </div>
 
-      <!-- Center Display: Ring (Pomo/Timer) OR Clean Digital Panel (Stopwatch) -->
+      <!-- Center Display -->
       <div class="ring-section">
         <div class="ring-ambient" id="ring-ambient"></div>
 
-        <!-- Ring Display -->
+        <!-- Ring Display (Pomodoro & Timer) -->
         <div class="ring-wrap" id="ring-wrap">
           <svg class="ring-svg" viewBox="0 0 280 280" id="ring-svg"></svg>
           <div class="ring-center">
@@ -805,7 +619,7 @@
           </div>
         </div>
 
-        <!-- Digital Stopwatch Display (No Ring / No Progress) -->
+        <!-- Clean Digital Stopwatch Display -->
         <div class="stopwatch-panel" id="stopwatch-panel">
           <button class="tag-pill" id="btn-select-tag-sw">
             <span class="tag-dot" id="active-tag-dot-sw"></span>
@@ -892,7 +706,7 @@
         </div>
       </div>
 
-      <!-- Sub-Tabs: Overview vs Logs -->
+      <!-- Sub-Tabs -->
       <div class="stats-subtabs">
         <button class="stats-subtab active" data-subtab="overview">Overview</button>
         <button class="stats-subtab" data-subtab="logs">
@@ -902,7 +716,6 @@
 
       <!-- ===== SUB-PANEL 1: OVERVIEW ===== -->
       <div id="panel-overview" class="stats-panel active">
-        <!-- 4-Column Quick Overview Strip -->
         <div class="quick-strip">
           <div><div class="qs-val" id="qs-today">0m</div><div class="qs-lbl">Today</div></div>
           <div><div class="qs-val" id="qs-week">0m</div><div class="qs-lbl">This Week</div></div>
@@ -910,7 +723,6 @@
           <div><div class="qs-val" id="qs-total">0m</div><div class="qs-lbl">Total</div></div>
         </div>
 
-        <!-- Streak + Week Activity Dots -->
         <div class="streak-banner">
           <div class="streak-left">
             <span class="streak-fire">🔥</span>
@@ -922,10 +734,9 @@
           <div class="week-dots" id="week-dots"></div>
         </div>
 
-        <!-- Period Controls -->
         <div class="period-tabs">
-          <button class="period-tab active" data-period="day">DAY</button>
-          <button class="period-tab" data-period="week">WEEK</button>
+          <button class="period-tab" data-period="day">DAY</button>
+          <button class="period-tab active" data-period="week">WEEK</button>
           <button class="period-tab" data-period="month">MONTH</button>
           <button class="period-tab" data-period="year">YEAR</button>
         </div>
@@ -933,13 +744,12 @@
         <div class="period-nav">
           <button class="period-nav-btn" id="btn-period-prev">‹</button>
           <div class="period-title-wrap">
-            <span id="period-label">Today</span>
+            <span id="period-label">This Week</span>
             <button class="today-chip" id="btn-period-today" style="display:none;">Today</button>
           </div>
           <button class="period-nav-btn" id="btn-period-next">›</button>
         </div>
 
-        <!-- Focus Trend Card (Line/Area Chart + Bar Toggle) -->
         <div class="period-summary-card">
           <div class="ps-top">
             <div>
@@ -963,7 +773,7 @@
             </div>
             <div class="kpi-mini-box">
               <div class="kpi-mini-val" id="kpi-avg">0m</div>
-              <div class="kpi-mini-lbl" id="kpi-avg-lbl">Avg / Sess</div>
+              <div class="kpi-mini-lbl" id="kpi-avg-lbl">Avg / Day</div>
             </div>
             <div class="kpi-mini-box">
               <div class="kpi-mini-val" id="kpi-quality">—</div>
@@ -972,7 +782,6 @@
           </div>
         </div>
 
-        <!-- Productive Hours (24h in 12x2 blocks) -->
         <div class="section-title">
           <span>PRODUCTIVE HOURS</span>
           <span id="insight-peak" style="text-transform:none; letter-spacing:0;">Peak: —</span>
@@ -982,10 +791,9 @@
           <div class="ph-labels" id="prod-labels-am"></div>
           <div class="prod-hours-grid" id="prod-hours-pm" style="margin-top:8px;"></div>
           <div class="ph-labels" id="prod-labels-pm"></div>
-          <div class="ph-detail" id="ph-detail">Tap any hour block for total focus</div>
+          <div class="ph-detail" id="ph-detail">Tap any hour block for focus in this period</div>
         </div>
 
-        <!-- By Tag + Donut -->
         <div class="section-title">
           <span>BY TAG</span>
           <span style="font-weight:500; text-transform:none; letter-spacing:0;">Tap tag to open logs</span>
@@ -1003,7 +811,6 @@
           </div>
         </div>
 
-        <!-- Activity Heatmap -->
         <div class="section-title">
           <span>ACTIVITY HEATMAP</span>
           <select class="heatmap-filter-select" id="heatmap-tag-filter" title="Filter heatmap by tag"></select>
@@ -1033,15 +840,15 @@
       <div id="panel-logs" class="stats-panel">
         <div id="logs-period-bar" style="margin-bottom:8px;">
           <div class="period-tabs" id="logs-period-tabs">
-            <button class="period-tab active" data-period="day">DAY</button>
-            <button class="period-tab" data-period="week">WEEK</button>
+            <button class="period-tab" data-period="day">DAY</button>
+            <button class="period-tab active" data-period="week">WEEK</button>
             <button class="period-tab" data-period="month">MONTH</button>
             <button class="period-tab" data-period="year">YEAR</button>
           </div>
           <div class="period-nav">
             <button class="period-nav-btn" id="btn-logs-prev">‹</button>
             <div class="period-title-wrap">
-              <span id="logs-period-label">Today</span>
+              <span id="logs-period-label">This Week</span>
               <button class="today-chip" id="btn-logs-today" style="display:none;">Today</button>
             </div>
             <button class="period-nav-btn" id="btn-logs-next">›</button>
@@ -1062,17 +869,17 @@
       </div>
     </div>
 
-    <!-- ==================== VIEW 3: SETTINGS (DEDICATED TAB) ==================== -->
+    <!-- ==================== VIEW 3: SETTINGS (AUTO-SAVING) ==================== -->
     <div id="view-settings" class="view">
       <div class="topbar">
         <div class="page-title-block">
           <span class="page-date-sub">PREFERENCES</span>
           <span class="page-title">Settings</span>
         </div>
+        <span class="autosave-tag">Auto-saved</span>
       </div>
 
       <div class="settings-stack">
-        <!-- Appearance -->
         <div class="card">
           <div class="settings-card-title">Appearance & Ring</div>
           <div class="form-group">
@@ -1097,7 +904,6 @@
           </div>
         </div>
 
-        <!-- Timer & Pomodoro Rules -->
         <div class="card">
           <div class="settings-card-title">Timer & Pomodoro</div>
           <div class="toggle-row">
@@ -1163,10 +969,8 @@
               <option value="6">06:00 AM</option>
             </select>
           </div>
-          <button class="btn-primary" id="btn-save-settings" style="margin-top:14px;">Save Settings</button>
         </div>
 
-        <!-- Tags & Data Management -->
         <div class="card">
           <div class="settings-card-title">Tags & Data Safety</div>
           <div style="display:flex; flex-direction:column; gap:8px;">
@@ -1174,6 +978,8 @@
             <button class="btn-secondary" id="btn-settings-export">Export PDF / Backup & Restore</button>
           </div>
         </div>
+
+        <div class="version-footer">Studydoro v3.5 • Offline PWA</div>
       </div>
     </div>
   </div>
@@ -1796,7 +1602,7 @@
       haptic(8); active = createIdleActive(newMode); saveActive(); renderTimerView();
     }
 
-    /* ==================== 6. STRICT LINEAR CCW RING & DRAG DIAL ==================== */
+    /* ==================== 6. TRUE 12-O'CLOCK CCW LINEAR RING (NO SVG FILTER BUG) ==================== */
     let isDraggingRing = false, lastDragDeg = 0, dragFloatMin = 30, lastSnappedMin = 30;
 
     function polar(cx, cy, r, deg) {
@@ -1805,7 +1611,7 @@
     }
     function describeArc(cx, cy, r, startDeg, endDeg) {
       let span = endDeg - startDeg;
-      if (span <= 0.15) return '';
+      if (span <= 0.1) return '';
       if (span >= 359.8) span = 359.8;
       const p1 = polar(cx, cy, r, startDeg), p2 = polar(cx, cy, r, startDeg + span);
       return `M ${p1.x.toFixed(2)} ${p1.y.toFixed(2)} A ${r} ${r} 0 ${span > 180 ? 1 : 0} 1 ${p2.x.toFixed(2)} ${p2.y.toFixed(2)}`;
@@ -1874,7 +1680,7 @@
       const ringHex = overtime ? (settings.theme === 'dark' ? '#f59e0b' : '#d97706') : getEffectiveRingHex();
       const isBreak = active.mode === 'pomodoro' && active.phase !== 'focus';
       const exactRem = Math.max(0, active.targetSec - exactElapsed);
-      // Strictly linear fraction from 1.000 down to 0.000 from the very first second
+      // Strictly linear 1.0 -> 0.0 from the very first second
       const remFrac = Math.max(0, Math.min(1, exactRem / Math.max(1, active.targetSec)));
 
       svg.classList.toggle('locked', !canDragRing());
@@ -1882,17 +1688,8 @@
       amb.classList.toggle('overtime', overtime);
       amb.classList.toggle('running', active.running && !isDraggingRing);
 
-      let html = `
-        <defs>
-          <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="${ringHex}" stop-opacity="1"/>
-            <stop offset="100%" stop-color="${ringHex}" stop-opacity="0.72"/>
-          </linearGradient>
-          <filter id="arcGlow" x="-18%" y="-18%" width="136%" height="136%">
-            <feDropShadow dx="0" dy="0" stdDeviation="3" flood-color="${ringHex}" flood-opacity="0.38"/>
-          </filter>
-        </defs>` + DIAL_TICKS_SVG;
-
+      // Crisp rendering with zero SVG filter clipping glitches on Android Chrome
+      let html = DIAL_TICKS_SVG;
       if (canDragRing()) html += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="transparent" stroke-width="44"/>`;
 
       const knobR = isDraggingRing ? 13 : 10;
@@ -1904,42 +1701,46 @@
           const remInLap = Math.round(exactRem) - laps * 3600;
           const deg = Math.min(359.8, (remInLap / 3600) * 360);
           if (laps >= 1) html += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${ringHex}" stroke-width="11" opacity="0.32"/>`;
-          if (deg > 0.3) html += `<path d="${describeArc(cx, cy, r, 0, deg)}" fill="none" stroke="url(#ringGrad)" stroke-width="12" stroke-linecap="round" filter="url(#arcGlow)"/>`;
+          if (deg > 0.3) html += `<path d="${describeArc(cx, cy, r, 0, deg)}" fill="none" stroke="${ringHex}" stroke-width="12" stroke-linecap="round"/>`;
           const dot = polar(cx, cy, r, deg >= 359.7 ? 0 : deg);
-          html += `<circle cx="${dot.x.toFixed(2)}" cy="${dot.y.toFixed(2)}" r="20" fill="${ringHex}" opacity="0.24"/>`;
+          html += `<circle cx="${dot.x.toFixed(2)}" cy="${dot.y.toFixed(2)}" r="20" fill="${ringHex}" opacity="0.22"/>`;
           html += `<circle cx="${dot.x.toFixed(2)}" cy="${dot.y.toFixed(2)}" r="${knobR}" fill="${ringHex}" stroke="#ffffff" stroke-width="3.5"/>`;
         }
       } else if (overtime) {
         const extraLap = ((exactElapsed - active.targetSec) % 60) / 60;
         const deg = extraLap === 0 ? 359.8 : extraLap * 360;
         html += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${ringHex}" stroke-width="11" opacity="0.28"/>`;
-        if (deg > 0.3) html += `<path d="${describeArc(cx, cy, r, 0, deg)}" fill="none" stroke="url(#ringGrad)" stroke-width="11" stroke-linecap="round" filter="url(#arcGlow)"/>`;
+        if (deg > 0.3) html += `<path d="${describeArc(cx, cy, r, 0, deg)}" fill="none" stroke="${ringHex}" stroke-width="11" stroke-linecap="round"/>`;
         const dot = polar(cx, cy, r, deg >= 359.7 ? 0 : deg);
         html += `<circle cx="${dot.x.toFixed(2)}" cy="${dot.y.toFixed(2)}" r="10" fill="${ringHex}" stroke="#ffffff" stroke-width="3.5"/>`;
       } else if (active.mode === 'pomodoro' && !isBreak && settings.pomoCycles > 1) {
-        // Multi-cycle Pomodoro: Each segment drains linearly COUNTER-CLOCKWISE from its end back to its start
+        // Multi-cycle Pomodoro: Cycles arranged CCW starting from 12 o'clock (360° -> 0°)
+        // Cycle 1 starts at 12 o'clock and drains CCW linearly; finished cycles turn --done-color
         const N = settings.pomoCycles;
-        const gap = Math.max(5, Math.min(14, 48 / N));
-        const segSpan = (360 / N) - gap;
+        const sector = 360 / N;
+        const gap = Math.max(5, Math.min(12, 44 / N));
+        const segSpan = sector - gap;
         let knobPos = null;
 
         for (let i = 0; i < N; i++) {
-          const start = i * (360 / N) + gap / 2;
-          const end = start + segSpan;
+          const end = 360 - i * sector - gap / 2;
+          const start = end - segSpan;
+
+          // Dark background track for this segment
           html += `<path d="${describeArc(cx, cy, r, start, end)}" fill="none" stroke="var(--ring-track)" stroke-width="11" stroke-linecap="round"/>`;
 
           if (i < active.cycle - 1) {
-            // Finished cycle -> changed color
-            html += `<path d="${describeArc(cx, cy, r, start, end)}" fill="none" stroke="var(--done-color)" stroke-width="11" stroke-linecap="round" opacity="0.6"/>`;
+            // Completed cycle changes color
+            html += `<path d="${describeArc(cx, cy, r, start, end)}" fill="none" stroke="var(--done-color)" stroke-width="11" stroke-linecap="round" opacity="0.62"/>`;
           } else if (i === active.cycle - 1) {
-            // Active cycle: drains strictly CCW linearly from end -> start
+            // Active cycle: knob starts at `end` (12 o'clock for cycle 1) and moves CCW linearly to `start`
             const activeEnd = start + segSpan * remFrac;
-            if (remFrac > 0.004) {
-              html += `<path d="${describeArc(cx, cy, r, start, activeEnd)}" fill="none" stroke="url(#ringGrad)" stroke-width="11" stroke-linecap="round" filter="url(#arcGlow)"/>`;
+            if (remFrac > 0.002) {
+              html += `<path d="${describeArc(cx, cy, r, start, activeEnd)}" fill="none" stroke="${ringHex}" stroke-width="11" stroke-linecap="round"/>`;
             }
             knobPos = polar(cx, cy, r, activeEnd);
           } else {
-            // Remaining full cycles
+            // Upcoming cycles stay full colored
             html += `<path d="${describeArc(cx, cy, r, start, end)}" fill="none" stroke="${ringHex}" stroke-width="11" stroke-linecap="round" opacity="0.9"/>`;
           }
         }
@@ -1947,11 +1748,11 @@
           html += `<circle cx="${knobPos.x.toFixed(2)}" cy="${knobPos.y.toFixed(2)}" r="${knobR}" fill="${ringHex}" stroke="#ffffff" stroke-width="3.5"/>`;
         }
       } else {
-        // TIMER, BREAK & 1-CYCLE POMODORO: Full 360° ring, knob starts at 12 o'clock and moves linearly COUNTER-CLOCKWISE back to 12 o'clock
-        const span = 359.6 * remFrac;
+        // TIMER, BREAK & 1-CYCLE POMODORO: Full 360° ring, knob starts at 12 o'clock and moves linearly CCW back to 12 o'clock
+        const span = 359.7 * remFrac;
         html += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="var(--ring-track)" stroke-width="11"/>`;
-        if (span > 0.5) {
-          html += `<path d="${describeArc(cx, cy, r, 0, span)}" fill="none" stroke="url(#ringGrad)" stroke-width="11" stroke-linecap="round" filter="url(#arcGlow)"/>`;
+        if (span > 0.3) {
+          html += `<path d="${describeArc(cx, cy, r, 0, span)}" fill="none" stroke="${ringHex}" stroke-width="11" stroke-linecap="round"/>`;
         }
         const knobDeg = remFrac >= 0.999 ? 0 : remFrac <= 0.001 ? 0 : span;
         const dot = polar(cx, cy, r, knobDeg);
@@ -1976,7 +1777,6 @@
       const tag = getTag(settings.selectedTagId);
 
       document.getElementById('timer-date-sub').textContent = formatDate(getStudyNowDate(), settings.calendar).toUpperCase();
-
       document.querySelectorAll('.mode-btn').forEach((b) => b.classList.toggle('active', b.dataset.mode === active.mode));
 
       const todayKey = getStudyDayKey(Date.now());
@@ -2078,7 +1878,7 @@
       document.getElementById('sub-controls').style.visibility = active.mode === 'pomodoro' ? 'visible' : 'hidden';
     }
 
-    /* ==================== 7. PROGRESS / STATS (LINE CHART + PRODUCTIVE HOURS) ==================== */
+    /* ==================== 7. PROGRESS / STATS ==================== */
     let statsSubTab = 'overview', statsPeriod = 'week', periodAnchor = getStudyNowDate();
     let historyTagFilter = 'all', heatmapTagFilter = 'all', logsAllTime = false, logsSearchQuery = '', selectedHeatDayKey = null;
 
@@ -2145,9 +1945,7 @@
     }
 
     function renderWeekDots() {
-      const calMode = settings.calendar;
-      const now = getStudyNowDate();
-      const todayKey = getLocalDayKey(now);
+      const calMode = settings.calendar, now = getStudyNowDate(), todayKey = getLocalDayKey(now);
       const bounds = getPeriodBounds('week', now, calMode);
       const dayTotals = new Map();
       sessions.forEach((s) => { const k = getStudyDayKey(s.startTime); dayTotals.set(k, (dayTotals.get(k) || 0) + s.durationSec); });
@@ -2235,7 +2033,7 @@
         return;
       }
 
-      // AREA + LINE + DOTS CHART (Inspired by Screenshots 2 & 3)
+      // AREA + LINE + INTERACTIVE HIGHLIGHTED DOTS CHART
       const W = 340, H = 158, padL = 34, padR = 10, padT = 14, padB = 24;
       const plotW = W - padL - padR, plotH = H - padT - padB;
       const useHours = rawMax >= 3600;
@@ -2251,36 +2049,29 @@
           </linearGradient>
         </defs>`;
 
-      // Y-axis gridlines & labels (4 steps)
       for (let step = 0; step <= 3; step++) {
-        const frac = step / 3;
-        const y = padT + plotH * (1 - frac);
-        const val = maxVal * frac;
+        const frac = step / 3, y = padT + plotH * (1 - frac), val = maxVal * frac;
         const txt = useHours ? `${Math.round(val / 3600)}h` : `${Math.round(val / 60)}m`;
         svg += `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="var(--border)" stroke-dasharray="${step === 0 ? '' : '3 3'}" stroke-width="1"/>`;
         svg += `<text x="${padL - 6}" y="${(y + 3).toFixed(1)}" text-anchor="end" fill="var(--text-muted)" font-size="9.5" font-weight="600">${txt}</text>`;
       }
 
       const n = buckets.length;
-      const pts = buckets.map((b, i) => {
-        const x = padL + (n === 1 ? plotW / 2 : (i / (n - 1)) * plotW);
-        const y = padT + plotH * (1 - b.sec / maxVal);
-        return { x, y, b, i };
-      });
+      const pts = buckets.map((b, i) => ({
+        x: padL + (n === 1 ? plotW / 2 : (i / (n - 1)) * plotW),
+        y: padT + plotH * (1 - b.sec / maxVal),
+        b, i
+      }));
 
       const linePts = pts.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
       const baseY = (padT + plotH).toFixed(1);
-      const areaPts = `${pts[0].x.toFixed(1)},${baseY} ${linePts} ${pts[pts.length - 1].x.toFixed(1)},${baseY}`;
-
-      svg += `<polygon points="${areaPts}" fill="url(#areaGrad)"/>`;
+      svg += `<polygon points="${pts[0].x.toFixed(1)},${baseY} ${linePts} ${pts[pts.length - 1].x.toFixed(1)},${baseY}" fill="url(#areaGrad)"/>`;
       svg += `<polyline points="${linePts}" fill="none" stroke="${accent}" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>`;
 
-      // X labels & interactive dots
       pts.forEach((p) => {
-        if (p.b.label) {
-          svg += `<text x="${p.x.toFixed(1)}" y="${H - 6}" text-anchor="middle" fill="var(--text-muted)" font-size="9.5" font-weight="600">${p.b.label}</text>`;
-        }
+        if (p.b.label) svg += `<text x="${p.x.toFixed(1)}" y="${H - 6}" text-anchor="middle" fill="var(--text-muted)" font-size="9.5" font-weight="600">${p.b.label}</text>`;
         const dotR = n > 20 ? (p.b.sec > 0 ? 3 : 1.6) : 3.8;
+        svg += `<circle class="lc-halo" data-hidx="${p.i}" cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="9" fill="${accent}" opacity="0"/>`;
         svg += `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${dotR}" fill="${p.b.sec > 0 ? accent : 'var(--border)'}" stroke="var(--surface)" stroke-width="1.5"/>`;
         svg += `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="13" fill="transparent" class="lc-hit" data-pidx="${p.i}" style="cursor:pointer;"/>`;
       });
@@ -2290,7 +2081,9 @@
 
       container.querySelectorAll('.lc-hit').forEach((hit) => {
         hit.addEventListener('click', () => {
-          const b = buckets[parseInt(hit.dataset.pidx, 10)];
+          const idx = parseInt(hit.dataset.pidx, 10);
+          container.querySelectorAll('.lc-halo').forEach((h) => h.setAttribute('opacity', parseInt(h.dataset.hidx, 10) === idx ? '0.28' : '0'));
+          const b = buckets[idx];
           tooltipEl.className = 'chart-tooltip';
           tooltipEl.textContent = `${b.fullLabel}: ${formatDuration(b.sec)}`;
         });
@@ -2298,12 +2091,13 @@
     }
 
     function renderProductiveHours(periodSessions) {
+      // Strictly reflects the selected period (no silent fallback)
       const hourTotals = new Array(24).fill(0);
-      const src = periodSessions.length ? periodSessions : sessions;
-      src.forEach((s) => { hourTotals[new Date(s.startTime).getHours()] += s.durationSec; });
+      periodSessions.forEach((s) => { hourTotals[new Date(s.startTime).getHours()] += s.durationSec; });
       const maxH = Math.max(...hourTotals);
       const peakH = maxH > 0 ? hourTotals.indexOf(maxH) : -1;
       document.getElementById('insight-peak').textContent = peakH >= 0 ? `Peak: ${pad2(peakH)}:00 – ${pad2((peakH + 1) % 24)}:00` : 'Peak: —';
+      document.getElementById('ph-detail').textContent = maxH > 0 ? 'Tap any hour block for focus in this period' : 'No study hours logged in this period';
 
       function fillRow(gridId, lblId, startH) {
         const gEl = document.getElementById(gridId), lEl = document.getElementById(lblId);
@@ -2570,22 +2364,19 @@
       }
     }
 
-    /* ==================== 8. SETTINGS VIEW ==================== */
-    let tempRingColor = settings.ringColor;
+    /* ==================== 8. AUTO-SAVING SETTINGS VIEW ==================== */
     function renderRingColorSwatches() {
       const el = document.getElementById('set-ring-colors');
       el.innerHTML = RING_SWATCHES.map((c) =>
-        `<div class="color-swatch ${c === tempRingColor ? 'selected' : ''}" style="background:${c}; ${c === '#e5e7eb' ? 'border:1px solid var(--border);' : ''}" data-rc="${c}"></div>`
+        `<div class="color-swatch ${c === settings.ringColor ? 'selected' : ''}" style="background:${c}; ${c === '#e5e7eb' ? 'border:1px solid var(--border);' : ''}" data-rc="${c}"></div>`
       ).join('');
       el.querySelectorAll('.color-swatch').forEach((s) => s.addEventListener('click', () => {
-        tempRingColor = s.dataset.rc;
-        settings.ringColor = tempRingColor;
-        saveSettings(); applyRingColor(); renderRingColorSwatches();
+        settings.ringColor = s.dataset.rc;
+        saveSettings(); applyRingColor(); renderRingColorSwatches(); haptic(6);
       }));
     }
 
     function populateSettingsView() {
-      tempRingColor = settings.ringColor || '#ff6b1a';
       renderRingColorSwatches();
       document.getElementById('set-overtime').checked = Boolean(settings.overtimeEnabled);
       document.getElementById('set-auto-break').checked = Boolean(settings.autoStartBreak);
@@ -2600,9 +2391,8 @@
       document.getElementById('set-theme').value = settings.theme;
     }
 
-    document.getElementById('btn-save-settings').addEventListener('click', () => {
+    function autoSaveSettings() {
       const clamp = (v, min, max, fb) => { const n = parseInt(v, 10); return isNaN(n) ? fb : Math.max(min, Math.min(max, n)); };
-      settings.ringColor = tempRingColor;
       settings.overtimeEnabled = document.getElementById('set-overtime').checked;
       settings.autoStartBreak = document.getElementById('set-auto-break').checked;
       settings.pomoFocusMin = clamp(document.getElementById('set-pomo-focus').value, 1, 240, 25);
@@ -2623,8 +2413,11 @@
         } else if (active.mode === 'timer') active.targetSec = settings.timerDefaultMin * 60;
         saveActive();
       }
-      haptic(8); showToast('Settings saved');
-    });
+    }
+
+    ['set-overtime', 'set-auto-break', 'set-pomo-focus', 'set-pomo-short', 'set-pomo-long',
+     'set-pomo-cycles', 'set-timer-default', 'set-daily-goal', 'set-day-start', 'set-calendar', 'set-theme']
+      .forEach((id) => document.getElementById(id).addEventListener('change', autoSaveSettings));
 
     /* ==================== 9. MODALS ==================== */
     let pendingImportData = null;
@@ -2636,7 +2429,6 @@
     document.querySelectorAll('[data-close]').forEach((b) => b.addEventListener('click', () => closeModal(b.dataset.close)));
     document.querySelectorAll('.modal-backdrop').forEach((bd) => bd.addEventListener('click', (e) => { if (e.target === bd) closeModal(bd.id); }));
 
-    // Cycles Modal
     document.getElementById('cycle-badge').addEventListener('click', () => {
       if (active.mode !== 'pomodoro') return;
       const grid = document.getElementById('cycle-picker-grid');
@@ -2655,7 +2447,6 @@
       saveActive(); closeModal('modal-cycles'); renderTimerView(); showToast('Cycle reset to 1');
     });
 
-    // Quick Time Modal (Both Ring & Digital Stopwatch)
     function openQuickTimeModal() {
       if (active.running) return;
       const elapsed = getElapsedSec(), inp = document.getElementById('quick-time-input');
@@ -2690,7 +2481,6 @@
       saveActive(); closeModal('modal-quick-time'); renderTimerView();
     });
 
-    // Tag Modal
     let selectedNewColor = SWATCHES[0], editingTagId = null;
     function renderColorSwatches() {
       const el = document.getElementById('new-tag-colors');
@@ -2749,7 +2539,6 @@
       }
     });
 
-    // Session Edit / Split Modal
     let editingSessionId = null, editingQuality = 0;
     function updateEditShamsiPreview() {
       const val = document.getElementById('edit-session-date').value; if (!val) return;
@@ -2847,7 +2636,6 @@
       saveSessions(); closeModal('modal-session'); renderAllCurrent(); showToast('Session deleted', { deletedSession: backupCopy });
     });
 
-    // Export / PDF / Health / Merge
     function getPdfScopeInfo() {
       const useAllTime = currentView === 'stats' && statsSubTab === 'logs' && logsAllTime;
       const useTagFilter = currentView === 'stats' && statsSubTab === 'logs' && historyTagFilter !== 'all';
@@ -2873,7 +2661,7 @@
       const a = document.createElement('a'); a.href = url; a.download = filename; document.body.appendChild(a); a.click(); a.remove();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
     }
-    const buildBackupPayload = () => JSON.stringify({ app: 'Studydoro', version: 3.4, exportedAt: Date.now(), settings, tags, sessions }, null, 2);
+    const buildBackupPayload = () => JSON.stringify({ app: 'Studydoro', version: 3.5, exportedAt: Date.now(), settings, tags, sessions }, null, 2);
 
     async function shareOrDownloadBackup() {
       const filename = `studydoro-backup-${getLocalDayKey(new Date())}.json`, content = buildBackupPayload();
@@ -3036,7 +2824,7 @@
     document.getElementById('btn-logs-today').addEventListener('click', () => { periodAnchor = getStudyNowDate(); renderStatsView(); });
 
     document.addEventListener('visibilitychange', () => { if (!document.hidden) { syncWakeLock(); renderAllCurrent(); } });
-    setInterval(() => { if (active.running && currentView === 'timer') renderTimerView(); }, 300);
+    setInterval(() => { if (active.running && currentView === 'timer') renderTimerView(); }, 200);
 
     if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
 
