@@ -1,8 +1,137 @@
-<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" rx="112" fill="#0f1014"/>
-  <circle cx="256" cy="256" r="168" fill="none" stroke="#262933" stroke-width="32"/>
-  <path d="M 256 88 A 168 168 0 1 1 110.5 340" fill="none" stroke="#ff6b1a" stroke-width="32" stroke-linecap="round"/>
-  <circle cx="256" cy="88" r="24" fill="#ff6b1a" stroke="#ffffff" stroke-width="10"/>
-  <polygon points="232,208 232,304 308,256" fill="#f4f5f7"/>
+<defs>
+<!-- Dark Navy Squircle Background -->
+<linearGradient id="bgGrad" x1="0.2" y1="0" x2="0.8" y2="1">
+<stop offset="0%" stop-color="#1e293b"/>
+<stop offset="50%" stop-color="#131b2e"/>
+<stop offset="100%" stop-color="#0b101d"/>
+</linearGradient>
+​<!-- Book Cover & Pages -->
+<linearGradient id="bookCover" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0%" stop-color="#fb923c"/>
+<stop offset="60%" stop-color="#ea580c"/>
+<stop offset="100%" stop-color="#9a3412"/>
+</linearGradient>
+<linearGradient id="pageLeft" x1="0" y1="0" x2="1" y2="0.2">
+<stop offset="0%" stop-color="#fed7aa"/>
+<stop offset="70%" stop-color="#fff7ed"/>
+<stop offset="100%" stop-color="#fde68a"/>
+</linearGradient>
+<linearGradient id="pageRight" x1="1" y1="0" x2="0" y2="0.2">
+<stop offset="0%" stop-color="#fed7aa"/>
+<stop offset="70%" stop-color="#fff7ed"/>
+<stop offset="100%" stop-color="#fde68a"/>
+</linearGradient>
+​<!-- Metallic Buttons -->
+<linearGradient id="metalGrad" x1="0" y1="0" x2="1" y2="0">
+<stop offset="0%" stop-color="#94a3b8"/>
+<stop offset="35%" stop-color="#f8fafc"/>
+<stop offset="70%" stop-color="#cbd5e1"/>
+<stop offset="100%" stop-color="#64748b"/>
+</linearGradient>
+​<!-- Glossy 3D Orange Stopwatch -->
+<radialGradient id="watchBody" cx="0.35" cy="0.3" r="0.72">
+<stop offset="0%" stop-color="#fdba74"/>
+<stop offset="32%" stop-color="#f97316"/>
+<stop offset="78%" stop-color="#ea580c"/>
+<stop offset="100%" stop-color="#9a3412"/>
+</radialGradient>
+<linearGradient id="bezelRim" x1="0.2" y1="0" x2="0.8" y2="1">
+<stop offset="0%" stop-color="#fed7aa"/>
+<stop offset="45%" stop-color="#fb923c"/>
+<stop offset="100%" stop-color="#7c2d12"/>
+</linearGradient>
+<linearGradient id="glassHighlight" x1="0.2" y1="0" x2="0.7" y2="1">
+<stop offset="0%" stop-color="#ffffff" stop-opacity="0.48"/>
+<stop offset="55%" stop-color="#ffffff" stop-opacity="0.06"/>
+<stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+</linearGradient>
+​<!-- Sprout Leaves -->
+<linearGradient id="leafLeft" x1="0" y1="1" x2="1" y2="0">
+<stop offset="0%" stop-color="#15803d"/>
+<stop offset="100%" stop-color="#4ade80"/>
+</linearGradient>
+<linearGradient id="leafRight" x1="0" y1="1" x2="1" y2="0">
+<stop offset="0%" stop-color="#16a34a"/>
+<stop offset="100%" stop-color="#86efac"/>
+</linearGradient>
+​<!-- Soft Drop Shadow & Warm Glow -->
+<filter id="warmGlow" x="-25%" y="-25%" width="150%" height="150%">
+<feDropShadow dx="0" dy="8" stdDeviation="14" flood-color="#f97316" flood-opacity="0.42"/>
+</filter>
+<filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+<feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#090d16" flood-opacity="0.45"/>
+</filter>
+</defs>
+​<!-- Rounded App Icon Container -->
+<rect x="16" y="16" width="480" height="480" rx="112" fill="url(#bgGrad)"/>
+<rect x="17.5" y="17.5" width="477" height="477" rx="110.5" fill="none" stroke="#ffffff" stroke-opacity="0.08" stroke-width="2"/>
+​<!-- Golden Sparkles & Dust -->
+<g fill="#fbbf24">
+<path d="M138 176 L142 187 L153 191 L142 195 L138 206 L134 195 L123 191 L134 187 Z" opacity="0.9"/>
+<path d="M376 142 L383 159 L400 166 L383 173 L376 190 L369 173 L352 166 L369 159 Z" opacity="0.95"/>
+<circle cx="162" cy="144" r="4.5" opacity="0.7"/>
+<circle cx="184" cy="166" r="2.8" opacity="0.55"/>
+<circle cx="348" cy="134" r="3" opacity="0.6"/>
+<circle cx="394" cy="202" r="4" opacity="0.75"/>
+<circle cx="118" cy="212" r="2.5" opacity="0.5"/>
+</g>
+​<!-- Open Book Base -->
+<g filter="url(#softShadow)">
+<!-- Orange Hardcover -->
+<path d="M98 242 Q178 228 256 260 Q334 228 414 242 L422 384 Q338 364 256 394 Q174 364 90 384 Z" fill="url(#bookCover)"/>
+<!-- Spine Bottom Notch -->
+<path d="M234 388 Q256 404 278 388 L272 376 Q256 386 240 376 Z" fill="#c2410c"/>
+<!-- Page Stack Thickness -->
+<path d="M104 374 Q180 354 256 384 Q332 354 408 374 L412 381 Q334 360 256 391 Q178 360 100 381 Z" fill="#fed7aa"/>
+<!-- Left & Right Open Pages -->
+<path d="M112 224 Q184 210 256 246 L256 378 Q182 348 106 370 Z" fill="url(#pageLeft)"/>
+<path d="M400 224 Q328 210 256 246 L256 378 Q330 348 406 370 Z" fill="url(#pageRight)"/>
+<!-- Center Spine Crease -->
+<line x1="256" y1="246" x2="256" y2="380" stroke="#d97706" stroke-width="3" opacity="0.45"/>
+</g>
+​<!-- Side Diagonal Pusher Button -->
+<g transform="rotate(38 256 254)">
+<rect x="244" y="108" width="24" height="24" rx="5" fill="url(#metalGrad)"/>
+<rect x="239" y="102" width="34" height="12" rx="6" fill="url(#metalGrad)"/>
+</g>
+​<!-- Top Crown Stem & Cap -->
+<rect x="240" y="114" width="32" height="24" rx="4" fill="url(#metalGrad)"/>
+<rect x="226" y="98" width="60" height="19" rx="8" fill="url(#metalGrad)" filter="url(#softShadow)"/>
+​<!-- Fresh Green Sprout on Top -->
+<path d="M256 98 C252 78, 236 68, 224 68 C226 84, 240 96, 256 98 Z" fill="url(#leafLeft)"/>
+<path d="M256 98 C260 72, 280 60, 300 62 C296 82, 276 96, 256 98 Z" fill="url(#leafRight)"/>
+<path d="M256 98 Q274 78 294 66" fill="none" stroke="#dcfce7" stroke-width="1.8" stroke-linecap="round" opacity="0.7"/>
+​<!-- Main 3D Orange Stopwatch -->
+<g filter="url(#warmGlow)">
+<!-- Outer Bezel -->
+<circle cx="256" cy="254" r="122" fill="url(#bezelRim)"/>
+<!-- Inner Dial -->
+<circle cx="256" cy="254" r="110" fill="url(#watchBody)"/>
+<!-- Inner Rim Highlight -->
+<circle cx="256" cy="254" r="109" fill="none" stroke="#ffedd5" stroke-width="2.5" opacity="0.55"/>
+<!-- Glossy Top Dome Reflection -->
+<ellipse cx="236" cy="196" rx="74" ry="44" transform="rotate(-18 236 196)" fill="url(#glassHighlight)"/>
+</g>
+​<!-- 12 Raised Dial Tick Marks -->
+<g stroke="#fff7ed" stroke-width="5.5" stroke-linecap="round" opacity="0.9">
+<line x1="256" y1="158" x2="256" y2="174"/>
+<line x1="256" y1="334" x2="256" y2="350"/>
+<line x1="160" y1="254" x2="176" y2="254"/>
+<line x1="336" y1="254" x2="352" y2="254"/>
+<line x1="208" y1="171" x2="216" y2="185"/>
+<line x1="296" y1="323" x2="304" y2="337"/>
+<line x1="173" y1="206" x2="187" y2="214"/>
+<line x1="325" y1="294" x2="339" y2="302"/>
+<line x1="304" y1="171" x2="296" y2="185"/>
+<line x1="216" y1="323" x2="208" y2="337"/>
+<line x1="339" y1="206" x2="325" y2="214"/>
+<line x1="187" y1="294" x2="173" y2="302"/>
+</g>
+​<!-- Center Progress Ring & Play Triangle -->
+<g filter="url(#softShadow)">
+<circle cx="256" cy="254" r="46" fill="none" stroke="#ffedd5" stroke-width="4" opacity="0.35"/>
+<circle cx="256" cy="254" r="46" fill="none" stroke="#fff7ed" stroke-width="8" stroke-dasharray="215 290" stroke-linecap="round" transform="rotate(-90 256 254)"/>
+<polygon points="243,234 243,274 278,254" fill="#fff7ed" stroke="#fff7ed" stroke-width="3" stroke-linejoin="round"/>
+</g>
 </svg>
