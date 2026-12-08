@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#0a0b0f" id="meta-theme" />
+  <meta name="theme-color" content="#090a0e" id="meta-theme" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>Studydoro</title>
@@ -11,52 +11,55 @@
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
   <style>
     :root {
-      --bg: #0a0b0f;
-      --surface: #13151d;
-      --surface-2: #1c1f2b;
-      --border: #262a38;
-      --text: #f4f6fb;
-      --text-muted: #8990a3;
+      --bg: #090a0e;
+      --surface: #12151e;
+      --surface-2: #1b1f2c;
+      --border: #252a39;
+      --inner-highlight: rgba(255, 255, 255, 0.045);
+      --text: #f5f7fc;
+      --text-muted: #8a92a6;
       --ring-color: #ff6b1a;
       --ring-on-color: #ffffff;
       --done-color: #22c55e;
       --break: #22c55e;
       --overtime: #f59e0b;
       --danger: #ef4444;
-      --ring-track: #222634;
+      --ring-track: #202433;
       --tick-color: rgba(255, 255, 255, 0.13);
       --tick-major: rgba(255, 255, 255, 0.34);
-      --play-bg: #f4f6fb;
-      --play-fg: #0a0b0f;
-      --heat-0: #222634;
-      --heat-1: color-mix(in srgb, var(--ring-color) 32%, #222634);
-      --heat-2: color-mix(in srgb, var(--ring-color) 56%, #222634);
-      --heat-3: color-mix(in srgb, var(--ring-color) 78%, #222634);
-      --heat-4: var(--ring-color);
-      --shadow: 0 14px 36px rgba(0, 0, 0, 0.5);
+      --play-bg: #f5f7fc;
+      --play-fg: #090a0e;
+      --heat-tint: var(--ring-color);
+      --heat-0: #1f2331;
+      --heat-1: color-mix(in srgb, var(--heat-tint) 32%, #1f2331);
+      --heat-2: color-mix(in srgb, var(--heat-tint) 56%, #1f2331);
+      --heat-3: color-mix(in srgb, var(--heat-tint) 78%, #1f2331);
+      --heat-4: var(--heat-tint);
+      --shadow: 0 14px 36px rgba(0, 0, 0, 0.52);
     }
 
     [data-theme="light"] {
-      --bg: #f3f5f9;
+      --bg: #f2f4f9;
       --surface: #ffffff;
       --surface-2: #eaedf5;
-      --border: #dce1ec;
-      --text: #12151f;
-      --text-muted: #646c80;
+      --border: #dce2ee;
+      --inner-highlight: rgba(255, 255, 255, 0.8);
+      --text: #121520;
+      --text-muted: #646d82;
       --done-color: #16a34a;
       --break: #16a34a;
       --overtime: #d97706;
       --danger: #dc2626;
-      --ring-track: #dfe4ef;
-      --tick-color: rgba(18, 21, 31, 0.14);
-      --tick-major: rgba(18, 21, 31, 0.32);
-      --play-bg: #12151f;
+      --ring-track: #dfe5f0;
+      --tick-color: rgba(18, 21, 32, 0.14);
+      --tick-major: rgba(18, 21, 32, 0.32);
+      --play-bg: #121520;
       --play-fg: #ffffff;
       --heat-0: #e2e7f0;
-      --heat-1: color-mix(in srgb, var(--ring-color) 28%, #ffffff);
-      --heat-2: color-mix(in srgb, var(--ring-color) 52%, #ffffff);
-      --heat-3: color-mix(in srgb, var(--ring-color) 76%, #ffffff);
-      --heat-4: var(--ring-color);
+      --heat-1: color-mix(in srgb, var(--heat-tint) 28%, #ffffff);
+      --heat-2: color-mix(in srgb, var(--heat-tint) 52%, #ffffff);
+      --heat-3: color-mix(in srgb, var(--heat-tint) 76%, #ffffff);
+      --heat-4: var(--heat-tint);
       --shadow: 0 10px 26px rgba(15, 23, 42, 0.08);
     }
 
@@ -98,7 +101,7 @@
       min-height: 100dvh;
       display: flex;
       flex-direction: column;
-      padding: env(safe-area-inset-top, 10px) 16px calc(env(safe-area-inset-bottom, 24px) + 54px);
+      padding: env(safe-area-inset-top, 10px) 16px calc(env(safe-area-inset-bottom, 24px) + 56px);
       position: relative;
     }
 
@@ -137,8 +140,8 @@
       display: none !important;
     }
     body.zen-active .ring-wrap {
-      width: min(330px, 86vw);
-      height: min(330px, 86vw);
+      width: min(334px, 86vw);
+      height: min(334px, 86vw);
     }
     body.zen-active .controls {
       margin-bottom: 24px;
@@ -168,6 +171,7 @@
       border-radius: 50%;
       background: var(--surface);
       border: 1px solid var(--border);
+      box-shadow: inset 0 1px 0 var(--inner-highlight);
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -189,6 +193,7 @@
       border-radius: 999px;
       background: var(--surface);
       border: 1px solid var(--border);
+      box-shadow: inset 0 1px 0 var(--inner-highlight);
       font-size: 13px;
       font-weight: 700;
       display: inline-flex;
@@ -211,12 +216,13 @@
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       width: 100%;
-      max-width: 296px;
+      max-width: 300px;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 999px;
       padding: 3px;
       gap: 2px;
+      box-shadow: inset 0 1px 0 var(--inner-highlight);
     }
     .mode-btn {
       padding: 7px 8px;
@@ -230,7 +236,7 @@
     .mode-btn.active {
       background: var(--surface-2);
       color: var(--text);
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22), inset 0 1px 0 var(--inner-highlight);
     }
 
     /* Daily Goal Header */
@@ -238,9 +244,9 @@
       text-align: center;
       margin: 0 auto 4px;
       width: 100%;
-      max-width: 280px;
-      padding: 6px 12px;
-      border-radius: 14px;
+      max-width: 290px;
+      padding: 7px 14px;
+      border-radius: 16px;
       transition: background 0.15s;
       z-index: 2;
     }
@@ -249,11 +255,11 @@
       display: flex;
       align-items: baseline;
       justify-content: center;
-      gap: 7px;
+      gap: 8px;
       margin-bottom: 3px;
     }
     .goal-tag-title {
-      font-size: 18px;
+      font-size: 18.5px;
       font-weight: 700;
       letter-spacing: -0.3px;
     }
@@ -282,7 +288,7 @@
       height: 100%;
       width: 0%;
       border-radius: 999px;
-      background: var(--ring-color);
+      background: linear-gradient(90deg, color-mix(in srgb, var(--ring-color) 75%, #ffffff), var(--ring-color));
       transition: width 0.35s ease, background 0.25s ease;
     }
     .goal-pct {
@@ -305,29 +311,30 @@
 
     .ring-ambient {
       position: absolute;
-      width: min(275px, 74vw);
-      height: min(275px, 74vw);
+      width: min(280px, 74vw);
+      height: min(280px, 74vw);
       border-radius: 50%;
-      background: radial-gradient(circle, var(--ring-color) 0%, transparent 70%);
-      opacity: 0.11;
-      filter: blur(28px);
+      background: radial-gradient(circle, var(--ring-color) 0%, transparent 68%);
+      opacity: 0.13;
+      filter: blur(30px);
       pointer-events: none;
       transition: background 0.3s ease, opacity 0.25s ease, transform 0.25s ease;
     }
-    .ring-ambient.dragging { opacity: 0.22; transform: scale(1.06); }
+    .ring-ambient.running { opacity: 0.19; transform: scale(1.03); }
+    .ring-ambient.dragging { opacity: 0.25; transform: scale(1.07); }
     .ring-ambient.overtime {
-      background: radial-gradient(circle, var(--overtime) 0%, transparent 70%);
+      background: radial-gradient(circle, var(--overtime) 0%, transparent 68%);
       animation: pulseGlow 2.2s ease-in-out infinite;
     }
     @keyframes pulseGlow {
-      0%, 100% { opacity: 0.14; transform: scale(1); }
-      50% { opacity: 0.28; transform: scale(1.07); }
+      0%, 100% { opacity: 0.15; transform: scale(1); }
+      50% { opacity: 0.3; transform: scale(1.08); }
     }
 
     .ring-wrap {
       position: relative;
-      width: min(294px, 78vw);
-      height: min(294px, 78vw);
+      width: min(296px, 78vw);
+      height: min(296px, 78vw);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -365,6 +372,7 @@
       border-radius: 999px;
       background: var(--surface);
       border: 1px solid var(--border);
+      box-shadow: inset 0 1px 0 var(--inner-highlight);
       font-size: 13px;
       font-weight: 700;
       color: var(--text);
@@ -385,6 +393,9 @@
     }
 
     .phase-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       font-size: 11px;
       font-weight: 700;
       letter-spacing: 1.6px;
@@ -393,6 +404,20 @@
       margin-top: 2px;
     }
     .phase-label.overtime { color: var(--overtime); }
+    .live-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--ring-color);
+      display: none;
+      animation: liveBlink 1.4s ease-in-out infinite;
+    }
+    .phase-label.overtime .live-dot { background: var(--overtime); }
+    .phase-label.live .live-dot { display: inline-block; }
+    @keyframes liveBlink {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.35; transform: scale(0.75); }
+    }
 
     .time-btn {
       font-size: clamp(42px, 11.5vw, 52px);
@@ -459,7 +484,7 @@
     .preset-chip.current {
       border-color: var(--ring-color);
       color: var(--text);
-      background: color-mix(in srgb, var(--ring-color) 14%, var(--surface));
+      background: color-mix(in srgb, var(--ring-color) 15%, var(--surface));
     }
     .preset-chip:active { transform: scale(0.94); }
 
@@ -472,12 +497,13 @@
       margin: 4px 0 14px;
     }
     .adj-btn {
-      height: 36px;
+      height: 37px;
       min-width: 56px;
       padding: 0 12px;
-      border-radius: 12px;
+      border-radius: 13px;
       background: var(--surface);
       border: 1px solid var(--border);
+      box-shadow: inset 0 1px 0 var(--inner-highlight);
       font-size: 13px;
       font-weight: 700;
       color: var(--text-muted);
@@ -486,7 +512,7 @@
     }
     .adj-btn.primary {
       color: var(--text);
-      border-color: color-mix(in srgb, var(--ring-color) 65%, var(--border));
+      border-color: color-mix(in srgb, var(--ring-color) 60%, var(--border));
       background: color-mix(in srgb, var(--ring-color) 14%, var(--surface));
     }
     .adj-btn:active { transform: scale(0.92); }
@@ -500,11 +526,12 @@
       margin-bottom: 6px;
     }
     .ctrl-side {
-      width: 50px;
-      height: 50px;
+      width: 52px;
+      height: 52px;
       border-radius: 50%;
       background: var(--surface);
       border: 1px solid var(--border);
+      box-shadow: inset 0 1px 0 var(--inner-highlight);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -515,8 +542,8 @@
     .ctrl-side svg { width: 20px; height: 20px; }
 
     .ctrl-play {
-      width: 72px;
-      height: 72px;
+      width: 74px;
+      height: 74px;
       border-radius: 50%;
       background: var(--play-bg);
       color: var(--play-fg);
@@ -544,12 +571,13 @@
     }
     .text-link-btn:active { background: var(--surface-2); }
 
-    /* ==================== STATS VIEW (2-TAB ORGANIZED) ==================== */
+    /* ==================== STATS VIEW ==================== */
     .stats-subtabs {
       display: grid;
       grid-template-columns: 1fr 1fr;
       background: var(--surface);
       border: 1px solid var(--border);
+      box-shadow: inset 0 1px 0 var(--inner-highlight);
       border-radius: 14px;
       padding: 3px;
       gap: 4px;
@@ -570,17 +598,16 @@
     .stats-subtab.active {
       background: var(--ring-color);
       color: var(--ring-on-color);
+      box-shadow: 0 4px 14px color-mix(in srgb, var(--ring-color) 32%, transparent);
     }
     .subtab-badge {
       font-size: 11px;
       padding: 1px 7px;
       border-radius: 999px;
-      background: rgba(128, 128, 128, 0.22);
+      background: rgba(128, 128, 128, 0.2);
       font-variant-numeric: tabular-nums;
     }
-    .stats-subtab.active .subtab-badge {
-      background: rgba(0, 0, 0, 0.22);
-    }
+    .stats-subtab.active .subtab-badge { background: rgba(0, 0, 0, 0.22); }
 
     .stats-panel { display: none; flex-direction: column; }
     .stats-panel.active { display: flex; }
@@ -606,15 +633,17 @@
       letter-spacing: 1.4px;
       text-transform: uppercase;
       color: var(--text-muted);
-      margin: 14px 0 8px;
+      margin: 16px 0 8px;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
     }
 
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
+      box-shadow: inset 0 1px 0 var(--inner-highlight);
       border-radius: 18px;
       padding: 14px;
     }
@@ -679,20 +708,21 @@
       color: var(--ring-color);
     }
 
-    /* Hero Stats Card */
+    /* Hero Stats Card with Trend Pill */
     .hero-stats {
-      background: linear-gradient(145deg, color-mix(in srgb, var(--ring-color) 15%, var(--surface)), var(--surface) 62%);
+      background: linear-gradient(145deg, color-mix(in srgb, var(--ring-color) 16%, var(--surface)), var(--surface) 64%);
       border: 1px solid color-mix(in srgb, var(--ring-color) 28%, var(--border));
+      box-shadow: inset 0 1px 0 var(--inner-highlight);
       border-radius: 20px;
-      padding: 14px;
+      padding: 15px;
       margin-bottom: 12px;
     }
     .hero-top {
       display: flex;
-      align-items: flex-end;
+      align-items: flex-start;
       justify-content: space-between;
       gap: 12px;
-      padding-bottom: 11px;
+      padding-bottom: 12px;
       border-bottom: 1px solid var(--border);
     }
     .hero-big-label {
@@ -704,12 +734,36 @@
       margin-bottom: 4px;
     }
     .hero-big-val {
-      font-size: 30px;
+      font-size: 32px;
       font-weight: 700;
       letter-spacing: -1px;
       line-height: 1;
       font-variant-numeric: tabular-nums;
     }
+    .trend-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 7px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      background: var(--surface-2);
+      color: var(--text-muted);
+    }
+    .trend-pill.up {
+      background: rgba(34, 197, 94, 0.14);
+      color: #4ade80;
+    }
+    .trend-pill.down {
+      background: rgba(239, 68, 68, 0.14);
+      color: #f87171;
+    }
+    [data-theme="light"] .trend-pill.up { color: #15803d; }
+    [data-theme="light"] .trend-pill.down { color: #dc2626; }
+
     .streak-pill {
       display: inline-flex;
       align-items: center;
@@ -721,16 +775,17 @@
       font-size: 13px;
       font-weight: 700;
       font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
     }
 
     .kpi-mini-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 8px;
-      padding-top: 10px;
+      padding-top: 11px;
     }
     .kpi-mini-box {
-      background: color-mix(in srgb, var(--surface-2) 65%, transparent);
+      background: color-mix(in srgb, var(--surface-2) 68%, transparent);
       border-radius: 12px;
       padding: 8px 6px;
       text-align: center;
@@ -770,15 +825,15 @@
     .insight-pill span { color: var(--text-muted); font-weight: 600; }
     .insight-pill strong { font-variant-numeric: tabular-nums; color: var(--text); }
 
-    /* Bar Chart with Gridlines & Clean Empty State */
+    /* Bar Chart */
     .chart-card { position: relative; }
     .chart-area {
       position: relative;
-      height: 118px;
+      height: 124px;
       display: flex;
       align-items: flex-end;
       gap: 4px;
-      padding: 16px 2px 4px;
+      padding: 18px 2px 4px;
       border-bottom: 1px solid var(--border);
     }
     .chart-empty-overlay {
@@ -826,7 +881,7 @@
       max-width: 24px;
       min-height: 3px;
       border-radius: 6px 6px 2px 2px;
-      background: linear-gradient(180deg, var(--ring-color), color-mix(in srgb, var(--ring-color) 48%, transparent));
+      background: linear-gradient(180deg, var(--ring-color), color-mix(in srgb, var(--ring-color) 42%, transparent));
       transition: height 0.28s ease, opacity 0.15s, transform 0.15s;
     }
     .bar-fill.empty {
@@ -835,7 +890,7 @@
     }
     .bar-col.active .bar-fill {
       filter: brightness(1.18);
-      transform: scaleX(1.08);
+      transform: scaleX(1.1);
     }
     .bar-labels {
       display: flex;
@@ -851,13 +906,14 @@
       overflow: hidden;
     }
     .chart-tooltip {
-      font-size: 11.5px;
-      color: var(--text-muted);
+      font-size: 12px;
+      color: var(--ring-color);
       text-align: center;
-      margin-top: 6px;
-      min-height: 16px;
-      font-weight: 600;
+      margin-top: 7px;
+      min-height: 17px;
+      font-weight: 700;
     }
+    .chart-tooltip.muted { color: var(--text-muted); font-weight: 600; }
 
     /* Donut + Tag Breakdown */
     .tag-visual-wrap {
@@ -924,7 +980,19 @@
     }
     .tag-stat-fill { height: 100%; border-radius: 999px; }
 
-    /* Heatmap */
+    /* Heatmap with Tag Filter */
+    .heatmap-filter-select {
+      height: 28px;
+      padding: 0 10px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 11px;
+      font-weight: 700;
+      outline: none;
+      max-width: 150px;
+    }
     .heatmap-card { padding: 13px 14px; }
     .heatmap-scroll {
       overflow-x: auto;
@@ -995,7 +1063,7 @@
     }
     .heatmap-detail.show { display: flex; }
 
-    /* Dedicated Logs Tab */
+    /* Dedicated Logs Tab with Daily Grouping */
     .logs-toolbar {
       display: flex;
       gap: 8px;
@@ -1054,9 +1122,30 @@
       flex-direction: column;
       gap: 8px;
     }
+    .log-day-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 4px 4px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      letter-spacing: 0.3px;
+    }
+    .log-day-header:first-child { padding-top: 2px; }
+    .log-day-sum {
+      font-variant-numeric: tabular-nums;
+      color: var(--text);
+      background: var(--surface-2);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+    }
+
     .session-card {
       background: var(--surface);
       border: 1px solid var(--border);
+      box-shadow: inset 0 1px 0 var(--inner-highlight);
       border-radius: 15px;
       padding: 12px 14px;
       display: flex;
@@ -1075,7 +1164,7 @@
     }
     .session-stripe {
       width: 4px;
-      height: 38px;
+      height: 36px;
       border-radius: 4px;
       flex-shrink: 0;
     }
@@ -1138,8 +1227,8 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.7);
-      backdrop-filter: blur(5px);
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(6px);
       display: none;
       align-items: flex-end;
       justify-content: center;
@@ -1225,7 +1314,7 @@
       padding: 11px 12px;
       border-radius: 12px;
       background: var(--surface-2);
-      margin-bottom: 14px;
+      margin-bottom: 10px;
     }
     .toggle-info strong { display: block; font-size: 13px; }
     .toggle-info span { font-size: 11px; color: var(--text-muted); }
@@ -1288,6 +1377,47 @@
       font-size: 14px;
       font-weight: 700;
     }
+
+    /* Storage Health & Import Merge Box */
+    .health-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .health-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 9px 6px;
+      text-align: center;
+    }
+    .health-box strong {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+    .health-box span {
+      font-size: 10px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+    .health-ok { color: #4ade80; }
+    .health-warn { color: #facc15; }
+    [data-theme="light"] .health-ok { color: #15803d; }
+    [data-theme="light"] .health-warn { color: #b45309; }
+
+    .import-merge-box {
+      display: none;
+      padding: 12px;
+      border-radius: 14px;
+      background: var(--surface-2);
+      border: 1px solid var(--ring-color);
+      margin-bottom: 12px;
+    }
+    .import-merge-box.open { display: block; }
 
     .color-row { display: flex; gap: 8px; flex-wrap: wrap; }
     .color-swatch {
@@ -1544,9 +1674,9 @@
           <span class="goal-tag-title" id="header-tag-name">Study</span>
           <span class="goal-tag-sub" id="header-tag-today">0m today</span>
         </div>
-        <div class="goal-nums" id="header-goal-nums">Today: 0h 00m <span>/ 7h 00m</span></div>
+        <div class="goal-nums" id="header-goal-nums">Total: 0h 00m <span>/ 7h 00m</span></div>
         <div class="goal-bar-wrap"><div class="goal-bar-fill" id="header-goal-bar"></div></div>
-        <div class="goal-pct" id="header-goal-pct">0 %</div>
+        <div class="goal-pct" id="header-goal-pct">0 % of daily goal</div>
       </div>
 
       <!-- Ring & Time -->
@@ -1559,10 +1689,13 @@
               <span class="tag-dot" id="active-tag-dot"></span>
               <span class="tag-pill-name" id="active-tag-name">Study</span>
             </button>
-            <div class="phase-label" id="phase-label">FOCUS</div>
+            <div class="phase-label" id="phase-label">
+              <span class="live-dot"></span>
+              <span id="phase-text">FOCUS</span>
+            </div>
             <button class="time-btn" id="time-display" title="Tap to type exact minutes">25:00</button>
             <div class="drag-hint" id="drag-hint">Drag ring or tap time</div>
-            <button class="cycle-badge" id="cycle-badge" title="Tap to change cycles">1 / 4</button>
+            <button class="cycle-badge" id="cycle-badge" title="Tap to change cycles">1 / 4 ▾</button>
           </div>
         </div>
       </div>
@@ -1642,7 +1775,7 @@
         </div>
       </div>
 
-      <!-- Main Stats Sub-Tabs: Overview vs Logs (History) -->
+      <!-- Main Stats Sub-Tabs -->
       <div class="stats-subtabs">
         <button class="stats-subtab active" data-subtab="overview">Overview</button>
         <button class="stats-subtab" data-subtab="logs">
@@ -1650,7 +1783,7 @@
         </button>
       </div>
 
-      <!-- Shared Period Controls (Hidden only when Logs is in All-Time mode) -->
+      <!-- Shared Period Controls -->
       <div id="shared-period-controls">
         <div class="period-tabs">
           <button class="period-tab active" data-period="day">DAY</button>
@@ -1677,6 +1810,7 @@
             <div>
               <div class="hero-big-label">Total Focus Time</div>
               <div class="hero-big-val" id="kpi-focus">0m</div>
+              <div class="trend-pill" id="kpi-trend" style="display:none;"></div>
             </div>
             <div class="streak-pill" title="Current active streak">
               <span>🔥</span>
@@ -1716,7 +1850,7 @@
         <div class="card chart-card">
           <div class="chart-area" id="bar-chart"></div>
           <div class="bar-labels" id="bar-labels"></div>
-          <div class="chart-tooltip" id="chart-tooltip">Tap any bar for details</div>
+          <div class="chart-tooltip muted" id="chart-tooltip"></div>
         </div>
 
         <!-- Tag Breakdown + Donut -->
@@ -1737,12 +1871,12 @@
           </div>
         </div>
 
-        <!-- Activity Heatmap -->
+        <!-- Activity Heatmap with Tag Filter -->
         <div class="section-title">
           <span>ACTIVITY HEATMAP</span>
-          <span>Last 12 Months</span>
+          <select class="heatmap-filter-select" id="heatmap-tag-filter" title="Filter heatmap by tag"></select>
         </div>
-        <div class="card heatmap-card">
+        <div class="card heatmap-card" id="heatmap-card">
           <div class="heatmap-scroll" id="heatmap-scroll">
             <div class="heatmap-months" id="heatmap-months"></div>
             <div class="heatmap-grid" id="heatmap-grid"></div>
@@ -1782,7 +1916,7 @@
 
   <!-- ==================== MODALS ==================== -->
 
-  <!-- Quick Cycle Picker Modal (Tap 1/4 badge in Pomodoro) -->
+  <!-- Quick Cycle Picker Modal -->
   <div class="modal-backdrop" id="modal-cycles">
     <div class="modal">
       <div class="modal-head">
@@ -1795,18 +1929,18 @@
     </div>
   </div>
 
-  <!-- Quick Set Duration Modal -->
+  <!-- Quick Set Duration / Adjust Stopwatch Modal -->
   <div class="modal-backdrop" id="modal-quick-time">
     <div class="modal">
       <div class="modal-head">
-        <div class="modal-title">Set Duration</div>
+        <div class="modal-title" id="quick-time-title">Set Duration</div>
         <button class="icon-btn" data-close="modal-quick-time">✕</button>
       </div>
       <div class="form-group">
-        <label class="form-label">Minutes (1 to 300)</label>
-        <input type="number" class="form-input" id="quick-time-input" min="1" max="300" inputmode="numeric" />
+        <label class="form-label" id="quick-time-label">Minutes (1 to 300)</label>
+        <input type="number" class="form-input" id="quick-time-input" min="0" max="1440" inputmode="numeric" />
       </div>
-      <button class="btn-primary" id="btn-apply-quick-time">Apply Duration</button>
+      <button class="btn-primary" id="btn-apply-quick-time">Apply</button>
     </div>
   </div>
 
@@ -1855,6 +1989,17 @@
         </div>
         <label class="switch">
           <input type="checkbox" id="set-overtime" />
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="toggle-row" style="margin-bottom:14px;">
+        <div class="toggle-info">
+          <strong>Auto-Start Break</strong>
+          <span>Start Pomodoro break automatically (when Overtime is off)</span>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="set-auto-break" />
           <span class="slider"></span>
         </label>
       </div>
@@ -2002,18 +2147,46 @@
     </div>
   </div>
 
-  <!-- Export / Import Modal -->
+  <!-- Export / Import & Storage Health Modal -->
   <div class="modal-backdrop" id="modal-export">
     <div class="modal">
       <div class="modal-head">
-        <div class="modal-title">Export & Backup</div>
+        <div class="modal-title">Export & Data Safety</div>
         <button class="icon-btn" data-close="modal-export">✕</button>
       </div>
-      <p style="font-size:13px; color:var(--text-muted); margin-top:0; line-height:1.5;">
-        Data is protected with dual local storage on your device. Share a weekly JSON backup to Telegram or Google Drive to stay 100% safe if browser data is cleared.
-      </p>
+
+      <!-- Storage Health Status -->
+      <div class="health-grid">
+        <div class="health-box">
+          <strong id="health-persist">Checking...</strong>
+          <span>Storage</span>
+        </div>
+        <div class="health-box">
+          <strong id="health-count">0 logs</strong>
+          <span>Saved Data</span>
+        </div>
+        <div class="health-box">
+          <strong id="health-backup">Never</strong>
+          <span>Last Backup</span>
+        </div>
+      </div>
+
+      <!-- Smart Import Merge vs Replace Choice -->
+      <div class="import-merge-box" id="import-merge-box">
+        <div style="font-size:13px; font-weight:700; margin-bottom:4px;">Backup File Ready</div>
+        <div id="import-merge-summary" style="font-size:12px; color:var(--text-muted); margin-bottom:10px;"></div>
+        <div style="display:flex; flex-direction:column; gap:7px;">
+          <button class="btn-primary" id="btn-import-merge">Merge (Keep current + add missing)</button>
+          <button class="btn-danger" id="btn-import-replace">Replace All Data</button>
+          <button class="text-link-btn" id="btn-import-cancel" style="text-align:center;">Cancel</button>
+        </div>
+      </div>
+
       <div style="display:flex; flex-direction:column; gap:9px;">
-        <button class="btn-primary" id="btn-export-pdf">Export PDF Report (Current Period)</button>
+        <button class="btn-primary" id="btn-export-pdf">
+          Export PDF Report
+          <div id="pdf-scope-sub" style="font-size:11px; font-weight:600; opacity:0.85; margin-top:2px;"></div>
+        </button>
         <button class="btn-secondary" id="btn-share-backup">Share Backup (Telegram / Drive)</button>
         <button class="btn-secondary" id="btn-export-csv">Export CSV (Excel / Sheets)</button>
         <button class="btn-secondary" id="btn-export-json">Download Full Backup (JSON)</button>
@@ -2023,7 +2196,7 @@
     </div>
   </div>
 
-  <!-- Toast with Quick Focus Rating -->
+  <!-- Toast with Quick Focus Rating / Undo -->
   <div class="toast" id="toast">
     <div class="toast-top">
       <span id="toast-msg"></span>
@@ -2137,6 +2310,7 @@
 
     const pad2 = (n) => String(n).padStart(2, '0');
     const getLocalDayKey = (d) => `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
+    const parseDayKey = (k) => { const [y, m, d] = k.split('-').map(Number); return new Date(y, m - 1, d); };
     const haptic = (ms = 8) => { if (navigator.vibrate) { try { navigator.vibrate(ms); } catch {} } };
 
     function formatDate(d, calMode) {
@@ -2205,6 +2379,7 @@
       ringColor: '#ff6b1a',
       dayStartHour: 0,
       overtimeEnabled: false,
+      autoStartBreak: false,
       lastBackupAt: 0,
       backupBannerDismissedAt: 0
     };
@@ -2256,7 +2431,7 @@
             applyTheme();
             renderTimerView();
             if (currentView === 'stats') renderStatsView();
-            showToast('Restored study history from local backup');
+            showToast('Restored study history from local mirror');
           }
         };
       }).catch(() => {});
@@ -2309,10 +2484,18 @@
       return getLocalDayKey(new Date(ts - (settings.dayStartHour || 0) * 3600000));
     }
 
-    /* ==================== 3. THEME, RING COLOR & CONTRAST ==================== */
+    /* ==================== 3. THEME, RING COLOR & WAKE LOCK ==================== */
+    function getEffectiveRingHex() {
+      const isBreak = active.mode === 'pomodoro' && active.phase !== 'focus';
+      let color = settings.ringColor || '#ff6b1a';
+      if (settings.theme === 'light' && color.toLowerCase() === '#e5e7eb') color = '#1f2937';
+      if (isBreak) color = settings.theme === 'dark' ? '#22c55e' : '#16a34a';
+      return color;
+    }
+
     function applyTheme() {
       document.documentElement.setAttribute('data-theme', settings.theme);
-      document.getElementById('meta-theme').setAttribute('content', settings.theme === 'dark' ? '#0a0b0f' : '#f3f5f9');
+      document.getElementById('meta-theme').setAttribute('content', settings.theme === 'dark' ? '#090a0e' : '#f2f4f9');
       const btn = document.getElementById('btn-theme');
       btn.innerHTML = settings.theme === 'dark'
         ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>'
@@ -2321,16 +2504,13 @@
     }
 
     function applyRingColor() {
-      const isBreak = active.mode === 'pomodoro' && active.phase !== 'focus';
-      let color = settings.ringColor || '#ff6b1a';
-      if (settings.theme === 'light' && color.toLowerCase() === '#e5e7eb') color = '#1f2937';
-      const doneColor = color.toLowerCase() === '#22c55e' ? '#38bdf8' : (settings.theme === 'dark' ? '#22c55e' : '#16a34a');
+      const color = getEffectiveRingHex();
+      const baseRing = (settings.ringColor || '#ff6b1a').toLowerCase();
+      const doneColor = baseRing === '#22c55e' ? '#38bdf8' : (settings.theme === 'dark' ? '#22c55e' : '#16a34a');
       document.documentElement.style.setProperty('--done-color', doneColor);
-      if (isBreak) color = settings.theme === 'dark' ? '#22c55e' : '#16a34a';
       document.documentElement.style.setProperty('--ring-color', color);
-      // Accessible button text contrast on light accent colors
       const needsDarkText = ['#e5e7eb', '#eab308', '#06b6d4'].includes(color.toLowerCase());
-      document.documentElement.style.setProperty('--ring-on-color', needsDarkText ? '#0a0b0f' : '#ffffff');
+      document.documentElement.style.setProperty('--ring-on-color', needsDarkText ? '#090a0e' : '#ffffff');
     }
 
     let manualWakeLock = false;
@@ -2378,31 +2558,45 @@
     document.getElementById('btn-zen').addEventListener('click', () => toggleZen(true));
     document.getElementById('btn-exit-zen').addEventListener('click', () => toggleZen(false));
 
-    /* ==================== 4. TOAST ==================== */
+    /* ==================== 4. TOAST (LOGGED UNDO/RATE + DELETE UNDO) ==================== */
     let toastTimer = null;
     let lastLoggedSessionId = null;
+    let lastDeletedSession = null;
 
-    function showToast(msg, sessionId = null) {
+    function showToast(msg, opts = {}) {
       const el = document.getElementById('toast');
       document.getElementById('toast-msg').textContent = msg;
-      lastLoggedSessionId = sessionId;
-      document.getElementById('toast-edit').style.display = sessionId ? 'inline-block' : 'none';
-      document.getElementById('toast-undo').style.display = sessionId ? 'inline-block' : 'none';
-      document.getElementById('toast-qual-row').classList.toggle('show', Boolean(sessionId));
+      lastLoggedSessionId = opts.loggedId || null;
+      lastDeletedSession = opts.deletedSession || null;
+
+      document.getElementById('toast-edit').style.display = lastLoggedSessionId ? 'inline-block' : 'none';
+      document.getElementById('toast-undo').style.display = (lastLoggedSessionId || lastDeletedSession) ? 'inline-block' : 'none';
+      document.getElementById('toast-qual-row').classList.toggle('show', Boolean(lastLoggedSessionId));
       el.classList.add('show');
+
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.remove('show'), sessionId ? 8500 : 4000);
+      const dur = lastLoggedSessionId ? 8500 : lastDeletedSession ? 6500 : 3800;
+      toastTimer = setTimeout(() => el.classList.remove('show'), dur);
     }
 
     document.getElementById('toast-undo').addEventListener('click', () => {
-      if (!lastLoggedSessionId) return;
-      sessions = sessions.filter((s) => s.id !== lastLoggedSessionId);
-      saveSessions();
-      lastLoggedSessionId = null;
-      document.getElementById('toast').classList.remove('show');
-      renderTimerView();
-      if (currentView === 'stats') renderStatsView();
-      showToast('Session undone');
+      if (lastLoggedSessionId) {
+        sessions = sessions.filter((s) => s.id !== lastLoggedSessionId);
+        saveSessions();
+        lastLoggedSessionId = null;
+        document.getElementById('toast').classList.remove('show');
+        renderTimerView();
+        if (currentView === 'stats') renderStatsView();
+        showToast('Session undone');
+      } else if (lastDeletedSession) {
+        sessions.push(lastDeletedSession);
+        saveSessions();
+        lastDeletedSession = null;
+        document.getElementById('toast').classList.remove('show');
+        renderTimerView();
+        if (currentView === 'stats') renderStatsView();
+        showToast('Deleted session restored');
+      }
     });
 
     document.getElementById('toast-edit').addEventListener('click', () => {
@@ -2427,7 +2621,7 @@
       });
     });
 
-    /* ==================== 5. TIMESTAMP TIMER ENGINE ==================== */
+    /* ==================== 5. TIMESTAMP TIMER ENGINE (+ AUTO-START BREAK) ==================== */
     function getElapsedSec(now = Date.now()) {
       if (!active.running || !active.startedAt) return Math.max(0, active.elapsedBeforePauseSec);
       return Math.max(0, active.elapsedBeforePauseSec + Math.floor((now - active.startedAt) / 1000));
@@ -2458,14 +2652,15 @@
       return item;
     }
 
-    function advancePomodoroPhase(completedNaturally, elapsedSec, endTs) {
+    function advancePomodoroPhase(completedNaturally, elapsedSec, endTs, allowAutoBreak = false) {
       let logged = null;
-      if (active.phase === 'focus' && elapsedSec >= 15 && completedNaturally) {
+      const wasFocus = active.phase === 'focus';
+      if (wasFocus && elapsedSec >= 15 && completedNaturally) {
         const startTs = active.sessionStartTs || (endTs - elapsedSec * 1000);
         logged = logSession(elapsedSec, startTs, 'pomodoro');
       }
 
-      if (active.phase === 'focus') {
+      if (wasFocus) {
         if (active.cycle >= settings.pomoCycles) {
           active.phase = 'long';
           active.targetSec = settings.pomoLongMin * 60;
@@ -2484,10 +2679,21 @@
       active.startedAt = null;
       active.sessionStartTs = null;
       active.elapsedBeforePauseSec = 0;
+
+      // Auto-Start Break if enabled and break hasn't already expired in background
+      if (allowAutoBreak && wasFocus && completedNaturally && settings.autoStartBreak && !settings.overtimeEnabled) {
+        const sinceEndSec = Math.max(0, Math.floor((Date.now() - endTs) / 1000));
+        if (sinceEndSec < active.targetSec) {
+          active.running = true;
+          active.startedAt = endTs;
+          active.sessionStartTs = endTs;
+        }
+      }
+
       saveActive();
 
       if (logged) {
-        showToast(`Saved ${formatDuration(logged.durationSec)} to ${getTag(logged.tagId).name}`, logged.id);
+        showToast(`Saved ${formatDuration(logged.durationSec)} to ${getTag(logged.tagId).name}`, { loggedId: logged.id });
       }
     }
 
@@ -2520,13 +2726,13 @@
         if (settings.overtimeEnabled && (active.mode === 'timer' || active.phase === 'focus')) return;
         const realEndTs = active.startedAt + (active.targetSec - active.elapsedBeforePauseSec) * 1000;
         if (active.mode === 'pomodoro') {
-          advancePomodoroPhase(true, active.targetSec, realEndTs);
+          advancePomodoroPhase(true, active.targetSec, realEndTs, true);
         } else if (active.mode === 'timer') {
           const startTs = active.sessionStartTs || (realEndTs - active.targetSec * 1000);
           const logged = logSession(active.targetSec, startTs, 'timer');
           active = createIdleActive('timer');
           saveActive();
-          if (logged) showToast(`Saved ${formatDuration(logged.durationSec)} to ${getTag(logged.tagId).name}`, logged.id);
+          if (logged) showToast(`Saved ${formatDuration(logged.durationSec)} to ${getTag(logged.tagId).name}`, { loggedId: logged.id });
         }
       }
     }
@@ -2575,13 +2781,13 @@
       if (active.mode === 'pomodoro') {
         if (active.phase === 'focus') {
           if (elapsed < 15) {
-            advancePomodoroPhase(false, 0, now);
+            advancePomodoroPhase(false, 0, now, false);
             showToast('Skipped to break');
           } else {
-            advancePomodoroPhase(true, elapsed, now);
+            advancePomodoroPhase(true, elapsed, now, false);
           }
         } else {
-          advancePomodoroPhase(false, 0, now);
+          advancePomodoroPhase(false, 0, now, false);
           showToast('Break skipped');
         }
       } else if (active.mode === 'timer') {
@@ -2590,7 +2796,7 @@
           const logged = logSession(elapsed, startTs, 'timer');
           active = createIdleActive('timer');
           saveActive();
-          if (logged) showToast(`Saved ${formatDuration(logged.durationSec)} to ${getTag(logged.tagId).name}`, logged.id);
+          if (logged) showToast(`Saved ${formatDuration(logged.durationSec)} to ${getTag(logged.tagId).name}`, { loggedId: logged.id });
         } else {
           showToast('Run timer first to save');
         }
@@ -2600,7 +2806,7 @@
           const logged = logSession(elapsed, startTs, 'stopwatch');
           active = createIdleActive('stopwatch');
           saveActive();
-          if (logged) showToast(`Saved ${formatDuration(logged.durationSec)} to ${getTag(logged.tagId).name}`, logged.id);
+          if (logged) showToast(`Saved ${formatDuration(logged.durationSec)} to ${getTag(logged.tagId).name}`, { loggedId: logged.id });
         } else {
           showToast('Stopwatch needs at least 15s to save');
         }
@@ -2639,7 +2845,7 @@
       renderTimerView();
     }
 
-    /* ==================== 6. INTERACTIVE RING (SINGLE TIMER / DYNAMIC POMODORO) ==================== */
+    /* ==================== 6. INTERACTIVE RING (CCW TIMER / DYNAMIC POMO) ==================== */
     let isDraggingRing = false;
     let lastDragDeg = 0;
     let dragFloatMin = 30;
@@ -2754,14 +2960,28 @@
       const svg = document.getElementById('ring-svg');
       const cx = 140, cy = 140, r = 122;
       const overtime = isInOvertime(elapsed);
-      const strokeColor = overtime ? 'var(--overtime)' : 'var(--ring-color)';
+      const ringHex = overtime ? (settings.theme === 'dark' ? '#f59e0b' : '#d97706') : getEffectiveRingHex();
       const isBreak = active.mode === 'pomodoro' && active.phase !== 'focus';
       const remaining = Math.max(0, active.targetSec - elapsed);
 
       svg.classList.toggle('locked', !canDragRing());
-      document.getElementById('ring-ambient').classList.toggle('overtime', overtime);
+      const amb = document.getElementById('ring-ambient');
+      amb.classList.toggle('overtime', overtime);
+      amb.classList.toggle('running', active.running && !isDraggingRing);
 
-      let html = DIAL_TICKS_SVG;
+      // Subtle gradient & soft glow for premium native visual polish
+      let html = `
+        <defs>
+          <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="${ringHex}" stop-opacity="1"/>
+            <stop offset="100%" stop-color="${ringHex}" stop-opacity="0.72"/>
+          </linearGradient>
+          <filter id="arcGlow" x="-18%" y="-18%" width="136%" height="136%">
+            <feDropShadow dx="0" dy="0" stdDeviation="3.2" flood-color="${ringHex}" flood-opacity="0.4"/>
+          </filter>
+        </defs>
+      ` + DIAL_TICKS_SVG;
+
       if (canDragRing()) {
         html += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="transparent" stroke-width="44"/>`;
       }
@@ -2769,49 +2989,47 @@
       const knobR = isDraggingRing ? 13 : 10;
 
       if (isDraggingRing) {
-        // Analog 60-minute dial while user drags ring with thumb
+        // Analog 60-minute dial while user drags ring clockwise/CCW with thumb
         html += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="var(--ring-track)" stroke-width="11"/>`;
         if (remaining > 0) {
           const laps = Math.floor((remaining - 1) / 3600);
           const remInLap = remaining - laps * 3600;
           const deg = Math.min(359.8, (remInLap / 3600) * 360);
           if (laps >= 1) {
-            html += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${strokeColor}" stroke-width="11" opacity="0.34"/>`;
+            html += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${ringHex}" stroke-width="11" opacity="0.32"/>`;
           }
           if (deg > 0.3) {
-            html += `<path d="${describeArc(cx, cy, r, 0, deg)}" fill="none" stroke="${strokeColor}" stroke-width="12" stroke-linecap="round"/>`;
+            html += `<path d="${describeArc(cx, cy, r, 0, deg)}" fill="none" stroke="url(#ringGrad)" stroke-width="12" stroke-linecap="round" filter="url(#arcGlow)"/>`;
           }
           const dot = polar(cx, cy, r, deg >= 359.7 ? 0 : deg);
-          html += `<circle cx="${dot.x.toFixed(2)}" cy="${dot.y.toFixed(2)}" r="20" fill="${strokeColor}" opacity="0.24"/>`;
-          html += `<circle cx="${dot.x.toFixed(2)}" cy="${dot.y.toFixed(2)}" r="${knobR}" fill="${strokeColor}" stroke="#ffffff" stroke-width="3.5"/>`;
+          html += `<circle cx="${dot.x.toFixed(2)}" cy="${dot.y.toFixed(2)}" r="20" fill="${ringHex}" opacity="0.24"/>`;
+          html += `<circle cx="${dot.x.toFixed(2)}" cy="${dot.y.toFixed(2)}" r="${knobR}" fill="${ringHex}" stroke="#ffffff" stroke-width="3.5"/>`;
         }
       } else if (overtime) {
         const extraLap = ((elapsed - active.targetSec) % 60) / 60;
         const deg = extraLap === 0 ? 359.8 : extraLap * 360;
-        html += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${strokeColor}" stroke-width="11" opacity="0.28"/>`;
+        html += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${ringHex}" stroke-width="11" opacity="0.28"/>`;
         if (deg > 0.3) {
-          html += `<path d="${describeArc(cx, cy, r, 0, deg)}" fill="none" stroke="${strokeColor}" stroke-width="11" stroke-linecap="round"/>`;
+          html += `<path d="${describeArc(cx, cy, r, 0, deg)}" fill="none" stroke="url(#ringGrad)" stroke-width="11" stroke-linecap="round" filter="url(#arcGlow)"/>`;
         }
         const dot = polar(cx, cy, r, deg >= 359.7 ? 0 : deg);
-        html += `<circle cx="${dot.x.toFixed(2)}" cy="${dot.y.toFixed(2)}" r="10" fill="${strokeColor}" stroke="#ffffff" stroke-width="3.5"/>`;
+        html += `<circle cx="${dot.x.toFixed(2)}" cy="${dot.y.toFixed(2)}" r="10" fill="${ringHex}" stroke="#ffffff" stroke-width="3.5"/>`;
       } else if (active.mode === 'pomodoro' && !isBreak) {
-        // POMODORO FOCUS: Dynamically segmented ONLY by settings.pomoCycles (N pieces)
+        // POMODORO FOCUS: Segmented strictly by settings.pomoCycles (N pieces)
         const N = Math.max(1, settings.pomoCycles);
         const consumedFrac = Math.max(0, Math.min(1, elapsed / Math.max(1, active.targetSec)));
+        const remFrac = 1 - consumedFrac;
 
         if (N === 1) {
-          // Single cycle = 1 continuous ring draining clockwise
-          const start = 5, end = 355, span = end - start;
-          const splitDeg = start + span * consumedFrac;
-          html += `<path d="${describeArc(cx, cy, r, start, end)}" fill="none" stroke="var(--ring-track)" stroke-width="11" stroke-linecap="round"/>`;
-          if (consumedFrac > 0.005) {
-            html += `<path d="${describeArc(cx, cy, r, start, splitDeg)}" fill="none" stroke="var(--done-color)" stroke-width="11" stroke-linecap="round" opacity="0.35"/>`;
+          // Single cycle drains counter-clockwise back to 12 o'clock
+          const start = 3, span = 354;
+          const endDeg = start + span * remFrac;
+          html += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="var(--ring-track)" stroke-width="11"/>`;
+          if (remFrac > 0.005) {
+            html += `<path d="${describeArc(cx, cy, r, start, endDeg)}" fill="none" stroke="url(#ringGrad)" stroke-width="11" stroke-linecap="round" filter="url(#arcGlow)"/>`;
           }
-          if (consumedFrac < 0.995) {
-            html += `<path d="${describeArc(cx, cy, r, splitDeg, end)}" fill="none" stroke="${strokeColor}" stroke-width="11" stroke-linecap="round"/>`;
-          }
-          const dot = polar(cx, cy, r, splitDeg);
-          html += `<circle cx="${dot.x.toFixed(2)}" cy="${dot.y.toFixed(2)}" r="${knobR}" fill="${strokeColor}" stroke="#ffffff" stroke-width="3.5"/>`;
+          const dot = polar(cx, cy, r, remFrac >= 0.998 ? 0 : endDeg);
+          html += `<circle cx="${dot.x.toFixed(2)}" cy="${dot.y.toFixed(2)}" r="${knobR}" fill="${ringHex}" stroke="#ffffff" stroke-width="3.5"/>`;
         } else {
           const gap = Math.max(5, Math.min(14, 48 / N));
           const segSpan = (360 / N) - gap;
@@ -2823,49 +3041,47 @@
             html += `<path d="${describeArc(cx, cy, r, start, end)}" fill="none" stroke="var(--ring-track)" stroke-width="11" stroke-linecap="round"/>`;
 
             if (i < active.cycle - 1) {
-              html += `<path d="${describeArc(cx, cy, r, start, end)}" fill="none" stroke="var(--done-color)" stroke-width="11" stroke-linecap="round" opacity="0.58"/>`;
+              html += `<path d="${describeArc(cx, cy, r, start, end)}" fill="none" stroke="var(--done-color)" stroke-width="11" stroke-linecap="round" opacity="0.6"/>`;
             } else if (i === active.cycle - 1) {
               const splitDeg = start + segSpan * consumedFrac;
               if (consumedFrac > 0.005) {
                 html += `<path d="${describeArc(cx, cy, r, start, splitDeg)}" fill="none" stroke="var(--done-color)" stroke-width="11" stroke-linecap="round" opacity="0.35"/>`;
               }
               if (consumedFrac < 0.995) {
-                html += `<path d="${describeArc(cx, cy, r, splitDeg, end)}" fill="none" stroke="${strokeColor}" stroke-width="11" stroke-linecap="round"/>`;
+                html += `<path d="${describeArc(cx, cy, r, splitDeg, end)}" fill="none" stroke="url(#ringGrad)" stroke-width="11" stroke-linecap="round" filter="url(#arcGlow)"/>`;
               }
               knobPos = polar(cx, cy, r, splitDeg);
             } else {
-              html += `<path d="${describeArc(cx, cy, r, start, end)}" fill="none" stroke="${strokeColor}" stroke-width="11" stroke-linecap="round"/>`;
+              html += `<path d="${describeArc(cx, cy, r, start, end)}" fill="none" stroke="${ringHex}" stroke-width="11" stroke-linecap="round" opacity="0.92"/>`;
             }
           }
           if (knobPos) {
-            html += `<circle cx="${knobPos.x.toFixed(2)}" cy="${knobPos.y.toFixed(2)}" r="${knobR}" fill="${strokeColor}" stroke="#ffffff" stroke-width="3.5"/>`;
+            html += `<circle cx="${knobPos.x.toFixed(2)}" cy="${knobPos.y.toFixed(2)}" r="${knobR}" fill="${ringHex}" stroke="#ffffff" stroke-width="3.5"/>`;
           }
         }
       } else if (active.mode === 'timer' || (active.mode === 'pomodoro' && isBreak)) {
-        // TIMER MODE & POMODORO BREAK: Strictly ONE single continuous ring draining clockwise
-        const start = 5, end = 355, span = end - start;
-        const consumedFrac = Math.max(0, Math.min(1, elapsed / Math.max(1, active.targetSec)));
-        const splitDeg = start + span * consumedFrac;
+        // TIMER & POMODORO BREAK: Single continuous ring draining COUNTER-CLOCKWISE toward 12 o'clock
+        const remFrac = Math.max(0, Math.min(1, remaining / Math.max(1, active.targetSec)));
+        const start = 2, span = 356;
+        const endDeg = start + span * remFrac;
 
-        html += `<path d="${describeArc(cx, cy, r, start, end)}" fill="none" stroke="var(--ring-track)" stroke-width="11" stroke-linecap="round"/>`;
-        if (consumedFrac > 0.005 && active.mode === 'timer') {
-          html += `<path d="${describeArc(cx, cy, r, start, splitDeg)}" fill="none" stroke="var(--done-color)" stroke-width="11" stroke-linecap="round" opacity="0.32"/>`;
+        html += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="var(--ring-track)" stroke-width="11"/>`;
+        if (remFrac > 0.004) {
+          html += `<path d="${describeArc(cx, cy, r, start, endDeg)}" fill="none" stroke="url(#ringGrad)" stroke-width="11" stroke-linecap="round" filter="url(#arcGlow)"/>`;
         }
-        if (consumedFrac < 0.995) {
-          html += `<path d="${describeArc(cx, cy, r, splitDeg, end)}" fill="none" stroke="${strokeColor}" stroke-width="11" stroke-linecap="round"/>`;
-        }
-        const dot = polar(cx, cy, r, splitDeg);
-        html += `<circle cx="${dot.x.toFixed(2)}" cy="${dot.y.toFixed(2)}" r="${knobR}" fill="${strokeColor}" stroke="#ffffff" stroke-width="3.5"/>`;
+        const knobDeg = remFrac >= 0.998 ? 0 : remFrac <= 0.004 ? 0 : endDeg;
+        const dot = polar(cx, cy, r, knobDeg);
+        html += `<circle cx="${dot.x.toFixed(2)}" cy="${dot.y.toFixed(2)}" r="${knobR}" fill="${ringHex}" stroke="#ffffff" stroke-width="3.5"/>`;
       } else {
-        // STOPWATCH MODE: Single continuous ring
+        // STOPWATCH MODE: Single continuous ring counting clockwise
         const lapFrac = (elapsed % 60) / 60;
         const deg = elapsed > 0 ? (lapFrac === 0 ? 359.8 : lapFrac * 360) : 0;
         html += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="var(--ring-track)" stroke-width="11"/>`;
         if (deg > 0.3) {
-          html += `<path d="${describeArc(cx, cy, r, 0, deg)}" fill="none" stroke="${strokeColor}" stroke-width="11" stroke-linecap="round"/>`;
+          html += `<path d="${describeArc(cx, cy, r, 0, deg)}" fill="none" stroke="url(#ringGrad)" stroke-width="11" stroke-linecap="round" filter="url(#arcGlow)"/>`;
         }
         const dot = polar(cx, cy, r, deg >= 359.7 ? 0 : deg);
-        html += `<circle cx="${dot.x.toFixed(2)}" cy="${dot.y.toFixed(2)}" r="10" fill="${strokeColor}" stroke="#ffffff" stroke-width="3.5"/>`;
+        html += `<circle cx="${dot.x.toFixed(2)}" cy="${dot.y.toFixed(2)}" r="10" fill="${ringHex}" stroke="#ffffff" stroke-width="3.5"/>`;
       }
 
       svg.innerHTML = html;
@@ -2915,23 +3131,25 @@
       activeTagEl.textContent = tag.name;
       activeTagEl.style.color = tag.color;
 
-      const phaseEl = document.getElementById('phase-label');
+      const phaseWrap = document.getElementById('phase-label');
+      const phaseText = document.getElementById('phase-text');
       const timeEl = document.getElementById('time-display');
       const cycleEl = document.getElementById('cycle-badge');
       const hintEl = document.getElementById('drag-hint');
 
-      phaseEl.classList.toggle('overtime', overtime);
+      phaseWrap.classList.toggle('overtime', overtime);
+      phaseWrap.classList.toggle('live', active.running);
       timeEl.classList.toggle('overtime', overtime);
 
       if (active.mode === 'stopwatch') {
-        phaseEl.textContent = active.running ? 'RUNNING' : (elapsed > 0 ? 'PAUSED' : 'STOPWATCH');
+        phaseText.textContent = active.running ? 'RUNNING' : (elapsed > 0 ? 'PAUSED' : 'STOPWATCH');
         timeEl.textContent = formatTimerText(elapsed);
         cycleEl.style.display = 'none';
-        hintEl.textContent = '';
+        hintEl.textContent = (!active.running && elapsed > 0) ? 'Tap time to adjust minutes' : '';
         hintEl.classList.remove('active');
       } else if (overtime) {
         const extra = elapsed - active.targetSec;
-        phaseEl.textContent = 'OVERTIME';
+        phaseText.textContent = 'OVERTIME';
         timeEl.textContent = '+' + formatTimerText(extra);
         cycleEl.style.display = active.mode === 'pomodoro' ? 'inline-flex' : 'none';
         if (active.mode === 'pomodoro') cycleEl.textContent = `${active.cycle} / ${settings.pomoCycles}`;
@@ -2943,11 +3161,11 @@
 
         if (active.mode === 'pomodoro') {
           const pName = active.phase === 'focus' ? 'FOCUS' : active.phase === 'short' ? 'SHORT BREAK' : 'LONG BREAK';
-          phaseEl.textContent = active.running ? pName : (elapsed > 0 ? 'PAUSED' : pName);
+          phaseText.textContent = active.running ? pName : (elapsed > 0 ? 'PAUSED' : pName);
           cycleEl.style.display = 'inline-flex';
           cycleEl.textContent = `${active.cycle} / ${settings.pomoCycles} ▾`;
         } else {
-          phaseEl.textContent = active.running ? 'COUNTDOWN' : (elapsed > 0 ? 'PAUSED' : 'TIMER');
+          phaseText.textContent = active.running ? 'COUNTDOWN' : (elapsed > 0 ? 'PAUSED' : 'TIMER');
           cycleEl.style.display = 'none';
         }
 
@@ -2995,12 +3213,13 @@
       renderRing(elapsed);
     }
 
-    /* ==================== 7. STATS (OVERVIEW & LOGS SUB-TABS) ==================== */
+    /* ==================== 7. STATS (TREND, TAG-HEATMAP & GROUPED LOGS) ==================== */
     let currentView = 'timer';
-    let statsSubTab = 'overview'; // 'overview' | 'logs'
+    let statsSubTab = 'overview';
     let statsPeriod = 'day';
     let periodAnchor = getStudyNowDate();
     let historyTagFilter = 'all';
+    let heatmapTagFilter = 'all';
     let logsAllTime = false;
     let logsSearchQuery = '';
     let selectedHeatDayKey = null;
@@ -3077,33 +3296,29 @@
       };
     }
 
-    function shiftPeriod(dir) {
-      const a = new Date(periodAnchor);
-      if (statsPeriod === 'day') {
-        a.setDate(a.getDate() + dir);
-      } else if (statsPeriod === 'week') {
-        a.setDate(a.getDate() + dir * 7);
-      } else if (statsPeriod === 'month') {
-        if (settings.calendar === 'shamsi') {
+    function getShiftedAnchor(period, anchor, dir, calMode) {
+      const a = new Date(anchor);
+      if (period === 'day') { a.setDate(a.getDate() + dir); return a; }
+      if (period === 'week') { a.setDate(a.getDate() + dir * 7); return a; }
+      if (period === 'month') {
+        if (calMode === 'shamsi') {
           let j = dateToJ(a);
           j.jm += dir;
           if (j.jm > 12) { j.jm = 1; j.jy += 1; }
           if (j.jm < 1) { j.jm = 12; j.jy -= 1; }
-          periodAnchor = jToDate(j.jy, j.jm, 1);
-          renderStatsView();
-          return;
+          return jToDate(j.jy, j.jm, 1);
         }
-        a.setMonth(a.getMonth() + dir);
-      } else {
-        if (settings.calendar === 'shamsi') {
-          let j = dateToJ(a);
-          periodAnchor = jToDate(j.jy + dir, 1, 1);
-          renderStatsView();
-          return;
-        }
-        a.setFullYear(a.getFullYear() + dir);
+        return new Date(a.getFullYear(), a.getMonth() + dir, 1);
       }
-      periodAnchor = a;
+      if (calMode === 'shamsi') {
+        let j = dateToJ(a);
+        return jToDate(j.jy + dir, 1, 1);
+      }
+      return new Date(a.getFullYear() + dir, 0, 1);
+    }
+
+    function shiftPeriod(dir) {
+      periodAnchor = getShiftedAnchor(statsPeriod, periodAnchor, dir, settings.calendar);
       renderStatsView();
     }
 
@@ -3135,9 +3350,28 @@
 
     function renderHeatmap() {
       const calMode = settings.calendar;
+      if (heatmapTagFilter !== 'all' && !tags.some((t) => t.id === heatmapTagFilter)) {
+        heatmapTagFilter = 'all';
+      }
+
+      // Sync dropdown options
+      const sel = document.getElementById('heatmap-tag-filter');
+      sel.innerHTML = `<option value="all">All Tags</option>` +
+        tags.map((t) => `<option value="${t.id}">${escapeHtml(t.name)}</option>`).join('');
+      sel.value = heatmapTagFilter;
+
+      // Tint heatmap cells with selected tag color
+      const card = document.getElementById('heatmap-card');
+      if (heatmapTagFilter === 'all') {
+        card.style.removeProperty('--heat-tint');
+      } else {
+        card.style.setProperty('--heat-tint', getTag(heatmapTagFilter).color);
+      }
+
       const dayTotals = new Map();
       const dayCounts = new Map();
       sessions.forEach((s) => {
+        if (heatmapTagFilter !== 'all' && s.tagId !== heatmapTagFilter) return;
         const k = getStudyDayKey(s.startTime);
         dayTotals.set(k, (dayTotals.get(k) || 0) + s.durationSec);
         dayCounts.set(k, (dayCounts.get(k) || 0) + 1);
@@ -3188,13 +3422,15 @@
             cell.classList.add('selected');
             const detail = document.getElementById('heatmap-detail');
             const cnt = dayCounts.get(k) || 0;
+            const tagSuffix = heatmapTagFilter === 'all' ? '' : ` • ${getTag(heatmapTagFilter).name}`;
             document.getElementById('heatmap-detail-text').textContent =
-              `${formatDate(d, calMode)} • ${formatDuration(sec)} (${cnt} ${cnt === 1 ? 'session' : 'sessions'})`;
+              `${formatDate(d, calMode)}${tagSuffix} — ${formatDuration(sec)} (${cnt})`;
             detail.classList.add('show');
             document.getElementById('btn-heatmap-jump').onclick = () => {
               statsPeriod = 'day';
               periodAnchor = new Date(d);
               logsAllTime = false;
+              if (heatmapTagFilter !== 'all') historyTagFilter = heatmapTagFilter;
               renderStatsView();
               window.scrollTo({ top: 0, behavior: 'smooth' });
             };
@@ -3281,6 +3517,7 @@
       const tooltipEl = document.getElementById('chart-tooltip');
       chartEl.innerHTML = '';
       labelsEl.innerHTML = '';
+      tooltipEl.className = 'chart-tooltip muted';
       tooltipEl.textContent = rawMax > 0 ? 'Tap any bar for details' : '';
 
       if (rawMax === 0) {
@@ -3291,7 +3528,7 @@
       } else {
         const topLine = document.createElement('div');
         topLine.className = 'chart-gridline';
-        topLine.style.top = '16px';
+        topLine.style.top = '18px';
         topLine.innerHTML = `<span>${formatDuration(maxSec)}</span>`;
         chartEl.appendChild(topLine);
 
@@ -3313,6 +3550,7 @@
         col.addEventListener('click', () => {
           document.querySelectorAll('.bar-col.active').forEach((c) => c.classList.remove('active'));
           col.classList.add('active');
+          tooltipEl.className = 'chart-tooltip';
           tooltipEl.textContent = `${b.fullLabel}: ${formatDuration(b.sec)}`;
         });
         chartEl.appendChild(col);
@@ -3335,17 +3573,19 @@
 
     function renderStatsView() {
       const calMode = settings.calendar;
+      if (historyTagFilter !== 'all' && !tags.some((t) => t.id === historyTagFilter)) {
+        historyTagFilter = 'all';
+      }
+
       document.getElementById('btn-toggle-cal').textContent = calMode === 'shamsi' ? 'Shamsi' : 'Gregorian';
       updateBackupBanner();
 
-      // Sub-tab UI
       document.querySelectorAll('.stats-subtab').forEach((t) => {
         t.classList.toggle('active', t.dataset.subtab === statsSubTab);
       });
       document.getElementById('panel-overview').classList.toggle('active', statsSubTab === 'overview');
       document.getElementById('panel-logs').classList.toggle('active', statsSubTab === 'logs');
 
-      // Show period controls always in Overview, and in Logs when not All-Time
       document.getElementById('shared-period-controls').style.display =
         (statsSubTab === 'logs' && logsAllTime) ? 'none' : 'block';
 
@@ -3364,14 +3604,33 @@
         .filter((s) => s.startTime >= bounds.start.getTime() && s.startTime <= bounds.end.getTime())
         .sort((a, b) => b.startTime - a.startTime);
 
-      // Update Logs badge count
-      const baseLogs = (statsSubTab === 'logs' && logsAllTime)
-        ? [...sessions].sort((a, b) => b.startTime - a.startTime)
-        : periodSessions;
-      document.getElementById('logs-count-badge').textContent = baseLogs.length;
+      // Trend vs Previous Period
+      const prevAnchor = getShiftedAnchor(statsPeriod, periodAnchor, -1, calMode);
+      const prevBounds = getPeriodBounds(statsPeriod, prevAnchor, calMode);
+      const prevTotalSec = sessions
+        .filter((s) => s.startTime >= prevBounds.start.getTime() && s.startTime <= prevBounds.end.getTime())
+        .reduce((acc, s) => acc + s.durationSec, 0);
 
-      // OVERVIEW PANEL
       const totalSec = periodSessions.reduce((acc, s) => acc + s.durationSec, 0);
+      const trendEl = document.getElementById('kpi-trend');
+      const diffSec = totalSec - prevTotalSec;
+      const prevWord = statsPeriod === 'day' ? 'prev day' : `prev ${statsPeriod}`;
+      if (totalSec === 0 && prevTotalSec === 0) {
+        trendEl.style.display = 'none';
+      } else {
+        trendEl.style.display = 'inline-flex';
+        if (Math.abs(diffSec) < 60) {
+          trendEl.className = 'trend-pill';
+          trendEl.textContent = `Same as ${prevWord}`;
+        } else if (diffSec > 0) {
+          trendEl.className = 'trend-pill up';
+          trendEl.textContent = `▲ +${formatDuration(diffSec)} vs ${prevWord}`;
+        } else {
+          trendEl.className = 'trend-pill down';
+          trendEl.textContent = `▼ -${formatDuration(Math.abs(diffSec))} vs ${prevWord}`;
+        }
+      }
+
       document.getElementById('kpi-sessions').textContent = periodSessions.length;
       document.getElementById('kpi-focus').textContent = formatDuration(totalSec);
       document.getElementById('kpi-streak').textContent = computeStreak();
@@ -3449,7 +3708,6 @@
                 </div>
               </div>`;
           }).join('');
-          // Tapping any tag in Overview jumps directly to its filtered Logs!
           tagStatsEl.querySelectorAll('[data-jump-tag]').forEach((el) => {
             el.addEventListener('click', () => {
               historyTagFilter = el.dataset.jumpTag;
@@ -3462,7 +3720,11 @@
         }
       }
 
-      // LOGS & HISTORY PANEL
+      // LOGS & HISTORY PANEL (Grouped by Study Day)
+      const baseLogs = logsAllTime
+        ? [...sessions].sort((a, b) => b.startTime - a.startTime)
+        : periodSessions;
+
       const scopeBtn = document.getElementById('btn-logs-alltime');
       scopeBtn.classList.toggle('active', logsAllTime);
       scopeBtn.textContent = logsAllTime ? 'Scope: All Time' : 'Scope: Current Period';
@@ -3493,34 +3755,54 @@
         return true;
       });
 
+      // Exact badge count reflects filtered logs when in Logs tab
+      document.getElementById('logs-count-badge').textContent =
+        statsSubTab === 'logs' ? filtered.length : periodSessions.length;
+
       const listEl = document.getElementById('history-list');
       if (filtered.length === 0) {
         listEl.innerHTML = `<div class="empty-state">No study logs found.<br/><span style="font-size:12px;">Complete a timer session or tap <strong>+ Add Manual Log</strong> above.</span></div>`;
       } else {
-        listEl.innerHTML = filtered.map((s) => {
-          const t = getTag(s.tagId);
-          const dateStr = formatDate(new Date(s.startTime), calMode);
-          const timeRange = `${formatClock(s.startTime)} – ${formatClock(s.endTime || (s.startTime + s.durationSec * 1000))}`;
-          const qBadge = s.quality ? `<span class="qual-badge qual-${s.quality}">${QUAL_LABELS[s.quality]}</span>` : '';
-          return `
-            <div class="session-card" data-sid="${s.id}">
-              <div class="session-left">
-                <div class="session-stripe" style="background:${t.color}"></div>
-                <div class="session-info">
-                  <div class="session-tag" style="color:${t.color};">${escapeHtml(t.name)}</div>
-                  <div class="session-meta">
-                    <span>${dateStr}</span>
-                    <span>•</span>
-                    <span>${timeRange}</span>
-                    <span class="mode-badge">${escapeHtml(s.mode)}</span>
-                    ${qBadge}
-                  </div>
-                  ${s.note ? `<div class="session-meta" style="color:var(--text);">${escapeHtml(s.note)}</div>` : ''}
-                </div>
-              </div>
-              <div class="session-dur">${formatDuration(s.durationSec)}</div>
+        // Group sessions by study day
+        const groups = new Map();
+        filtered.forEach((s) => {
+          const dk = getStudyDayKey(s.startTime);
+          if (!groups.has(dk)) groups.set(dk, []);
+          groups.get(dk).push(s);
+        });
+
+        let html = '';
+        for (const [dk, items] of groups.entries()) {
+          const daySec = items.reduce((a, x) => a + x.durationSec, 0);
+          const dLabel = formatDate(parseDayKey(dk), calMode);
+          html += `
+            <div class="log-day-header">
+              <span>${dLabel}</span>
+              <span class="log-day-sum">${formatDuration(daySec)} • ${items.length} ${items.length === 1 ? 'log' : 'logs'}</span>
             </div>`;
-        }).join('');
+          items.forEach((s) => {
+            const t = getTag(s.tagId);
+            const timeRange = `${formatClock(s.startTime)} – ${formatClock(s.endTime || (s.startTime + s.durationSec * 1000))}`;
+            const qBadge = s.quality ? `<span class="qual-badge qual-${s.quality}">${QUAL_LABELS[s.quality]}</span>` : '';
+            html += `
+              <div class="session-card" data-sid="${s.id}">
+                <div class="session-left">
+                  <div class="session-stripe" style="background:${t.color}"></div>
+                  <div class="session-info">
+                    <div class="session-tag" style="color:${t.color};">${escapeHtml(t.name)}</div>
+                    <div class="session-meta">
+                      <span>${timeRange}</span>
+                      <span class="mode-badge">${escapeHtml(s.mode)}</span>
+                      ${qBadge}
+                    </div>
+                    ${s.note ? `<div class="session-meta" style="color:var(--text);">${escapeHtml(s.note)}</div>` : ''}
+                  </div>
+                </div>
+                <div class="session-dur">${formatDuration(s.durationSec)}</div>
+              </div>`;
+          });
+        }
+        listEl.innerHTML = html;
         listEl.querySelectorAll('.session-card').forEach((card) => {
           card.addEventListener('click', () => openSessionModal(card.dataset.sid));
         });
@@ -3529,13 +3811,19 @@
 
     /* ==================== 8. MODALS ==================== */
     function openModal(id) { document.getElementById(id).classList.add('open'); }
-    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+      if (id === 'modal-export') {
+        pendingImportData = null;
+        document.getElementById('import-merge-box').classList.remove('open');
+      }
+    }
 
     document.querySelectorAll('[data-close]').forEach((b) => {
       b.addEventListener('click', () => closeModal(b.dataset.close));
     });
     document.querySelectorAll('.modal-backdrop').forEach((bd) => {
-      bd.addEventListener('click', (e) => { if (e.target === bd) bd.classList.remove('open'); });
+      bd.addEventListener('click', (e) => { if (e.target === bd) closeModal(bd.id); });
     });
 
     // --- Quick Cycle Picker Modal ---
@@ -3575,23 +3863,44 @@
       showToast('Cycle reset to 1');
     });
 
-    // --- Quick Time Modal ---
+    // --- Quick Time Modal (Countdown Set + Paused Stopwatch Adjustment) ---
     document.getElementById('time-display').addEventListener('click', () => {
-      if (active.mode === 'stopwatch' || active.running) return;
+      if (active.running) return;
       const elapsed = getElapsedSec();
-      const remMin = Math.max(1, Math.round(Math.max(60, active.targetSec - elapsed) / 60));
       const inp = document.getElementById('quick-time-input');
-      inp.value = remMin;
+
+      if (active.mode === 'stopwatch') {
+        if (elapsed === 0) return;
+        document.getElementById('quick-time-title').textContent = 'Adjust Stopwatch Time';
+        document.getElementById('quick-time-label').textContent = 'Elapsed Minutes (0 to 1440)';
+        inp.min = '0';
+        inp.max = '1440';
+        inp.value = Math.round(elapsed / 60);
+      } else {
+        document.getElementById('quick-time-title').textContent = 'Set Duration';
+        document.getElementById('quick-time-label').textContent = 'Minutes (1 to 300)';
+        inp.min = '1';
+        inp.max = '300';
+        inp.value = Math.max(1, Math.round(Math.max(60, active.targetSec - elapsed) / 60));
+      }
       openModal('modal-quick-time');
       setTimeout(() => { inp.focus(); inp.select(); }, 60);
     });
 
     document.getElementById('btn-apply-quick-time').addEventListener('click', () => {
       const val = parseInt(document.getElementById('quick-time-input').value, 10);
-      if (isNaN(val) || val < 1) return;
-      const mins = Math.max(1, Math.min(300, val));
-      const elapsed = getElapsedSec();
-      active.targetSec = elapsed > 0 ? elapsed + mins * 60 : mins * 60;
+      if (isNaN(val)) return;
+
+      if (active.mode === 'stopwatch') {
+        const mins = Math.max(0, Math.min(1440, val));
+        active.elapsedBeforePauseSec = mins * 60;
+        if (mins === 0) active.sessionStartTs = null;
+      } else {
+        if (val < 1) return;
+        const mins = Math.max(1, Math.min(300, val));
+        const elapsed = getElapsedSec();
+        active.targetSec = elapsed > 0 ? elapsed + mins * 60 : mins * 60;
+      }
       saveActive();
       closeModal('modal-quick-time');
       renderTimerView();
@@ -3673,6 +3982,8 @@
           const fallbackId = tags[0].id;
           sessions.forEach((s) => { if (s.tagId === delId) s.tagId = fallbackId; });
           if (settings.selectedTagId === delId) settings.selectedTagId = fallbackId;
+          if (historyTagFilter === delId) historyTagFilter = 'all';
+          if (heatmapTagFilter === delId) heatmapTagFilter = 'all';
           saveTags();
           saveSessions();
           saveSettings();
@@ -3730,6 +4041,7 @@
       tempRingColor = settings.ringColor || '#ff6b1a';
       renderRingColorSwatches();
       document.getElementById('set-overtime').checked = Boolean(settings.overtimeEnabled);
+      document.getElementById('set-auto-break').checked = Boolean(settings.autoStartBreak);
       document.getElementById('set-pomo-focus').value = settings.pomoFocusMin;
       document.getElementById('set-pomo-short').value = settings.pomoShortMin;
       document.getElementById('set-pomo-long').value = settings.pomoLongMin;
@@ -3746,6 +4058,7 @@
       const clamp = (v, min, max, fb) => { const n = parseInt(v, 10); return isNaN(n) ? fb : Math.max(min, Math.min(max, n)); };
       settings.ringColor = tempRingColor;
       settings.overtimeEnabled = document.getElementById('set-overtime').checked;
+      settings.autoStartBreak = document.getElementById('set-auto-break').checked;
       settings.pomoFocusMin = clamp(document.getElementById('set-pomo-focus').value, 1, 240, 25);
       settings.pomoShortMin = clamp(document.getElementById('set-pomo-short').value, 1, 60, 5);
       settings.pomoLongMin = clamp(document.getElementById('set-pomo-long').value, 1, 120, 15);
@@ -3775,7 +4088,7 @@
       showToast('Settings saved');
     });
 
-    // --- Session Edit / Manual Add / Split Modal ---
+    // --- Session Edit / Manual Add / Split Modal (Fixed Post-Midnight Date Bug + Delete Undo) ---
     let editingSessionId = null;
     let editingQuality = 0;
 
@@ -3849,10 +4162,18 @@
         document.getElementById('session-modal-title').textContent = 'Add Manual Session';
         sel.value = historyTagFilter !== 'all' ? historyTagFilter : settings.selectedTagId;
         document.getElementById('edit-session-mins').value = 30;
-        const d = statsPeriod === 'day' ? new Date(periodAnchor) : new Date();
+
+        // Post-midnight fix: use true wall-clock date/time when adding to today
+        const isViewingPastDay = !logsAllTime && statsPeriod === 'day'
+          && getLocalDayKey(periodAnchor) !== getLocalDayKey(getStudyNowDate());
         const now = new Date();
-        document.getElementById('edit-session-date').value = getLocalDayKey(d);
-        document.getElementById('edit-session-time').value = `${pad2(now.getHours())}:${pad2(now.getMinutes())}`;
+        if (isViewingPastDay) {
+          document.getElementById('edit-session-date').value = getLocalDayKey(periodAnchor);
+          document.getElementById('edit-session-time').value = '12:00';
+        } else {
+          document.getElementById('edit-session-date').value = getLocalDayKey(now);
+          document.getElementById('edit-session-time').value = `${pad2(now.getHours())}:${pad2(now.getMinutes())}`;
+        }
         document.getElementById('edit-session-note').value = '';
         editingQuality = 0;
         delBtn.style.display = 'none';
@@ -3954,16 +4275,68 @@
 
     document.getElementById('btn-delete-session').addEventListener('click', () => {
       if (!editingSessionId) return;
-      if (!confirm('Delete this session permanently?')) return;
+      const target = sessions.find((s) => s.id === editingSessionId);
+      if (!target) return;
+      if (!confirm('Delete this session?')) return;
+      const backupCopy = { ...target };
       sessions = sessions.filter((s) => s.id !== editingSessionId);
       saveSessions();
       closeModal('modal-session');
       renderTimerView();
       if (currentView === 'stats') renderStatsView();
-      showToast('Session deleted');
+      showToast('Session deleted', { deletedSession: backupCopy });
     });
 
-    // --- Export PDF, CSV, JSON & Share Backup ---
+    /* ==================== 9. EXPORT, PDF (FILTER-AWARE), HEALTH & SMART MERGE ==================== */
+    let pendingImportData = null;
+
+    function getPdfScopeInfo() {
+      const calMode = settings.calendar;
+      const useAllTime = statsSubTab === 'logs' && logsAllTime;
+      const useTagFilter = statsSubTab === 'logs' && historyTagFilter !== 'all';
+      const bounds = getPeriodBounds(statsPeriod, periodAnchor, calMode);
+      const tagName = useTagFilter ? getTag(historyTagFilter).name : 'All Tags';
+      const periodText = useAllTime ? 'All Time' : bounds.label;
+      return { useAllTime, useTagFilter, bounds, tagName, periodText };
+    }
+
+    async function openExportModal() {
+      // Update Storage Health Card
+      document.getElementById('health-count').textContent = `${sessions.length} logs`;
+
+      const backupEl = document.getElementById('health-backup');
+      if (!settings.lastBackupAt) {
+        backupEl.textContent = 'Never';
+        backupEl.className = 'health-warn';
+      } else {
+        const daysAgo = Math.floor((Date.now() - settings.lastBackupAt) / 86400000);
+        backupEl.textContent = daysAgo === 0 ? 'Today' : `${daysAgo}d ago`;
+        backupEl.className = daysAgo <= 7 ? 'health-ok' : 'health-warn';
+      }
+
+      const persistEl = document.getElementById('health-persist');
+      persistEl.textContent = 'Checking...';
+      persistEl.className = '';
+      if (navigator.storage && navigator.storage.persisted) {
+        navigator.storage.persisted().then((ok) => {
+          persistEl.textContent = ok ? 'Protected' : 'Standard';
+          persistEl.className = ok ? 'health-ok' : 'health-warn';
+        }).catch(() => {
+          persistEl.textContent = 'Standard';
+        });
+      } else {
+        persistEl.textContent = 'Local';
+      }
+
+      // Show exact active PDF scope
+      const scope = getPdfScopeInfo();
+      document.getElementById('pdf-scope-sub').textContent = `${scope.periodText} • ${scope.tagName}`;
+
+      pendingImportData = null;
+      document.getElementById('import-merge-box').classList.remove('open');
+      openModal('modal-export');
+    }
+
     function downloadFile(content, filename, mime) {
       const blob = new Blob([content], { type: mime });
       const url = URL.createObjectURL(blob);
@@ -3977,7 +4350,7 @@
     }
 
     function buildBackupPayload() {
-      return JSON.stringify({ app: 'Studydoro', version: 3.2, exportedAt: Date.now(), settings, tags, sessions }, null, 2);
+      return JSON.stringify({ app: 'Studydoro', version: 3.3, exportedAt: Date.now(), settings, tags, sessions }, null, 2);
     }
 
     async function shareOrDownloadBackup() {
@@ -4013,20 +4386,26 @@
 
     document.getElementById('btn-export-pdf').addEventListener('click', () => {
       const calMode = settings.calendar;
-      const bounds = getPeriodBounds(statsPeriod, periodAnchor, calMode);
-      const periodSessions = sessions
-        .filter((s) => s.startTime >= bounds.start.getTime() && s.startTime <= bounds.end.getTime())
-        .sort((a, b) => a.startTime - b.startTime);
+      const scope = getPdfScopeInfo();
 
-      const totalSec = periodSessions.reduce((acc, s) => acc + s.durationSec, 0);
-      const activeDays = new Set(periodSessions.map((s) => getStudyDayKey(s.startTime))).size;
-      const avgSec = statsPeriod === 'day'
-        ? (periodSessions.length ? totalSec / periodSessions.length : 0)
+      let reportSessions = scope.useAllTime
+        ? [...sessions]
+        : sessions.filter((s) => s.startTime >= scope.bounds.start.getTime() && s.startTime <= scope.bounds.end.getTime());
+
+      if (scope.useTagFilter) {
+        reportSessions = reportSessions.filter((s) => s.tagId === historyTagFilter);
+      }
+      reportSessions.sort((a, b) => a.startTime - b.startTime);
+
+      const totalSec = reportSessions.reduce((acc, s) => acc + s.durationSec, 0);
+      const activeDays = new Set(reportSessions.map((s) => getStudyDayKey(s.startTime))).size;
+      const avgSec = (!scope.useAllTime && statsPeriod === 'day')
+        ? (reportSessions.length ? totalSec / reportSessions.length : 0)
         : (activeDays ? totalSec / activeDays : 0);
 
       const tagMap = new Map();
       const tagCnt = new Map();
-      periodSessions.forEach((s) => {
+      reportSessions.forEach((s) => {
         tagMap.set(s.tagId, (tagMap.get(s.tagId) || 0) + s.durationSec);
         tagCnt.set(s.tagId, (tagCnt.get(s.tagId) || 0) + 1);
       });
@@ -4038,10 +4417,10 @@
             const pct = totalSec ? Math.round((sec / totalSec) * 100) : 0;
             return `<tr><td>${escapeHtml(t.name)}</td><td>${tagCnt.get(tid)}</td><td>${formatDuration(sec)}</td><td>${pct}%</td></tr>`;
           }).join('')
-        : '<tr><td colspan="4">No study records in this period</td></tr>';
+        : '<tr><td colspan="4">No study records in this selection</td></tr>';
 
-      const logRows = periodSessions.length
-        ? periodSessions.map((s) => {
+      const logRows = reportSessions.length
+        ? reportSessions.map((s) => {
             const d = new Date(s.startTime);
             const end = new Date(s.endTime || (s.startTime + s.durationSec * 1000));
             return `<tr>
@@ -4061,7 +4440,7 @@
         <div class="pr-head">
           <div>
             <h1 class="pr-title">Studydoro Report</h1>
-            <div class="pr-sub">Period: ${escapeHtml(bounds.label)} (${statsPeriod.toUpperCase()})</div>
+            <div class="pr-sub">Scope: ${escapeHtml(scope.periodText)} • Filter: ${escapeHtml(scope.tagName)}</div>
           </div>
           <div class="pr-sub" style="text-align:right;">
             Generated: ${formatDate(now, 'shamsi')}<br/>(${formatDate(now, 'gregorian')})
@@ -4069,8 +4448,8 @@
         </div>
         <div class="pr-kpis">
           <div class="pr-kpi"><strong>${formatDuration(totalSec)}</strong><span>Total Focus</span></div>
-          <div class="pr-kpi"><strong>${periodSessions.length}</strong><span>Sessions</span></div>
-          <div class="pr-kpi"><strong>${formatDuration(avgSec)}</strong><span>${statsPeriod === 'day' ? 'Avg / Session' : 'Avg / Active Day'}</span></div>
+          <div class="pr-kpi"><strong>${reportSessions.length}</strong><span>Sessions</span></div>
+          <div class="pr-kpi"><strong>${formatDuration(avgSec)}</strong><span>${(!scope.useAllTime && statsPeriod === 'day') ? 'Avg / Session' : 'Avg / Active Day'}</span></div>
           <div class="pr-kpi"><strong>${computeStreak()} d</strong><span>Current Streak</span></div>
         </div>
         <div class="pr-h2">Breakdown by Tag</div>
@@ -4136,18 +4515,12 @@
         try {
           const data = JSON.parse(reader.result);
           if (!Array.isArray(data.sessions) || !Array.isArray(data.tags)) throw new Error('Invalid backup');
-          if (!confirm(`Import ${data.sessions.length} sessions? This will replace current data.`)) return;
-          tags = data.tags.length ? data.tags : [...DEFAULT_TAGS];
-          sessions = data.sessions;
-          if (data.settings) settings = { ...DEFAULT_SETTINGS, ...data.settings };
-          saveTags();
-          saveSessions();
-          saveSettings();
-          applyTheme();
-          renderTimerView();
-          if (currentView === 'stats') renderStatsView();
-          closeModal('modal-export');
-          showToast('Backup restored successfully');
+          pendingImportData = data;
+          const existingIds = new Set(sessions.map((s) => s.id));
+          const newCount = data.sessions.filter((s) => !existingIds.has(s.id)).length;
+          document.getElementById('import-merge-summary').textContent =
+            `Found ${data.sessions.length} sessions (${newCount} new) and ${data.tags.length} tags.`;
+          document.getElementById('import-merge-box').classList.add('open');
         } catch {
           alert('Could not read backup file. Please choose a valid Studydoro JSON file.');
         }
@@ -4156,7 +4529,54 @@
       e.target.value = '';
     });
 
-    /* ==================== 9. EVENT WIRING & LIFECYCLE ==================== */
+    document.getElementById('btn-import-cancel').addEventListener('click', () => {
+      pendingImportData = null;
+      document.getElementById('import-merge-box').classList.remove('open');
+    });
+
+    document.getElementById('btn-import-merge').addEventListener('click', () => {
+      if (!pendingImportData) return;
+      const existingTagIds = new Set(tags.map((t) => t.id));
+      pendingImportData.tags.forEach((t) => {
+        if (t && t.id && !existingTagIds.has(t.id)) {
+          tags.push(t);
+          existingTagIds.add(t.id);
+        }
+      });
+      const existingSessIds = new Set(sessions.map((s) => s.id));
+      let added = 0;
+      pendingImportData.sessions.forEach((s) => {
+        if (s && s.id && !existingSessIds.has(s.id)) {
+          sessions.push(s);
+          existingSessIds.add(s.id);
+          added++;
+        }
+      });
+      saveTags();
+      saveSessions();
+      renderTimerView();
+      if (currentView === 'stats') renderStatsView();
+      closeModal('modal-export');
+      showToast(`Merged ${added} new ${added === 1 ? 'session' : 'sessions'}`);
+    });
+
+    document.getElementById('btn-import-replace').addEventListener('click', () => {
+      if (!pendingImportData) return;
+      if (!confirm(`Replace all current data with ${pendingImportData.sessions.length} sessions from backup?`)) return;
+      tags = pendingImportData.tags.length ? pendingImportData.tags : [...DEFAULT_TAGS];
+      sessions = pendingImportData.sessions;
+      if (pendingImportData.settings) settings = { ...DEFAULT_SETTINGS, ...pendingImportData.settings };
+      saveTags();
+      saveSessions();
+      saveSettings();
+      applyTheme();
+      renderTimerView();
+      if (currentView === 'stats') renderStatsView();
+      closeModal('modal-export');
+      showToast('Backup restored (replaced all)');
+    });
+
+    /* ==================== 10. EVENT WIRING & LIFECYCLE ==================== */
     document.querySelectorAll('.mode-btn').forEach((b) => {
       b.addEventListener('click', () => switchMode(b.dataset.mode));
     });
@@ -4192,7 +4612,7 @@
     document.getElementById('btn-prev-phase').addEventListener('click', stepBackPomodoroPhase);
     document.getElementById('btn-skip-nosave').addEventListener('click', () => {
       if (active.mode !== 'pomodoro') return;
-      advancePomodoroPhase(false, 0, Date.now());
+      advancePomodoroPhase(false, 0, Date.now(), false);
       renderTimerView();
       showToast('Skipped phase without saving');
     });
@@ -4200,7 +4620,7 @@
     document.getElementById('btn-select-tag').addEventListener('click', openTagModal);
     document.getElementById('goal-header-click').addEventListener('click', openTagModal);
     document.getElementById('btn-open-settings').addEventListener('click', openSettingsModal);
-    document.getElementById('btn-open-export').addEventListener('click', () => openModal('modal-export'));
+    document.getElementById('btn-open-export').addEventListener('click', openExportModal);
     document.getElementById('btn-add-manual').addEventListener('click', () => openSessionModal(null));
 
     document.getElementById('btn-theme').addEventListener('click', () => {
@@ -4231,6 +4651,13 @@
       settings.calendar = settings.calendar === 'shamsi' ? 'gregorian' : 'shamsi';
       saveSettings();
       renderStatsView();
+    });
+
+    document.getElementById('heatmap-tag-filter').addEventListener('change', (e) => {
+      heatmapTagFilter = e.target.value;
+      selectedHeatDayKey = null;
+      document.getElementById('heatmap-detail').classList.remove('show');
+      renderHeatmap();
     });
 
     document.querySelectorAll('.stats-subtab').forEach((t) => {
