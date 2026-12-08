@@ -143,6 +143,42 @@
       background: var(--ring-color); color: var(--ring-on-color); font-size: 11px; font-weight: 800;
     }
 
+    
+    /* ==================== v4.7: DUAL GOALS, MEMBER SUMMARY MODAL & FIXED REST ICON ==================== */
+    .goal-sub-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      font-size: 11px; font-weight: 600; color: var(--text-muted); font-variant-numeric: tabular-nums;
+      margin-top: 5px;
+    }
+    .goal-pages-bar-wrap { height: 4px; border-radius: 999px; background: var(--surface-2); overflow: hidden; margin-top: 4px; }
+    .goal-pages-bar-fill {
+      height: 100%; width: 0%; border-radius: 999px;
+      background: linear-gradient(90deg, #38bdf8, #22c55e);
+      transition: width 0.35s ease;
+    }
+    .goal-celeb-actions { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-top: 7px; }
+
+    .ypt-tile { cursor: pointer; }
+    .ypt-tile:active { transform: scale(0.96); }
+
+    .member-detail-hero {
+      display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 16px;
+      background: var(--surface-2); border: 1px solid var(--border); margin-bottom: 12px;
+    }
+    .member-stat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+    .member-stat-box {
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: 13px;
+      padding: 10px 6px; text-align: center;
+    }
+    .member-stat-box strong { display: block; font-size: 14px; font-weight: 800; font-variant-numeric: tabular-nums; }
+    .member-stat-box small { display: block; font-size: 11px; font-weight: 700; color: var(--ring-color); margin-top: 2px; font-variant-numeric: tabular-nums; }
+    .member-stat-box span { display: block; font-size: 10px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.4px; margin-top: 3px; }
+    .member-goal-block {
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: 13px;
+      padding: 10px 12px; margin-bottom: 8px;
+    }
+    .member-goal-top { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; margin-bottom: 6px; font-variant-numeric: tabular-nums; }
+
     /* ==================== 4-TAB BOTTOM NAVIGATION ==================== */
     .bottom-nav {
       position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
@@ -727,13 +763,20 @@
         </div>
         <div class="goal-nums" id="header-goal-nums">Total: 0h 00m <span>/ 7h 00m</span></div>
         <div class="goal-bar-wrap"><div class="goal-bar-fill" id="header-goal-bar"></div></div>
-        <div class="goal-pct" id="header-goal-pct">0 % of daily goal</div>
+        <div class="goal-sub-row">
+          <span id="header-goal-pct">0% time goal</span>
+          <span id="header-pages-nums">Pages: 0 / 30p (0%)</span>
+        </div>
+        <div class="goal-pages-bar-wrap" id="header-pages-bar-wrap"><div class="goal-pages-bar-fill" id="header-pages-bar"></div></div>
       </div>
 
       <div class="goal-celebration-card" id="goal-celebration-card">
-        <div class="goal-celeb-title" id="goal-celeb-title">🎯 Daily Goal Crushed!</div>
+        <div class="goal-celeb-title" id="goal-celeb-title">🏆 Daily Challenge Complete!</div>
         <div class="goal-celeb-body" id="goal-celeb-body"></div>
-        <button type="button" class="goal-celeb-btn" id="btn-raise-goal">+30m Goal Next Week</button>
+        <div class="goal-celeb-actions">
+          <button type="button" class="goal-celeb-btn" id="btn-raise-goal">+30m Time Goal</button>
+          <button type="button" class="goal-celeb-btn" id="btn-raise-pages-goal">+5p Pages Goal</button>
+        </div>
       </div>
 
       <div class="ring-section">
@@ -1176,14 +1219,17 @@
           </div>
           <div class="form-row">
             <div class="form-group"><label class="form-label">Default Timer (min)</label><input type="number" class="form-input" id="set-timer-default" min="1" max="600" /></div>
-            <div class="form-group"><label class="form-label">Daily Goal (minutes)</label><input type="number" class="form-input" id="set-daily-goal" min="10" max="1440" /></div>
+            <div class="form-group"><label class="form-label">Daily Time Goal (min)</label><input type="number" class="form-input" id="set-daily-goal" min="10" max="1440" /></div>
           </div>
-          <div class="form-group" style="margin-top:12px;">
-            <label class="form-label">Day Starts At (for late-night study)</label>
-            <select class="form-select" id="set-day-start">
-              <option value="0">00:00 (Midnight)</option><option value="1">01:00 AM</option><option value="2">02:00 AM</option>
-              <option value="3">03:00 AM</option><option value="4">04:00 AM</option><option value="5">05:00 AM</option><option value="6">06:00 AM</option>
-            </select>
+          <div class="form-row" style="margin-top:10px;">
+            <div class="form-group"><label class="form-label">Daily Pages Goal (pages)</label><input type="number" class="form-input" id="set-daily-pages-goal" min="0" max="2000" placeholder="30" /></div>
+            <div class="form-group">
+              <label class="form-label">Day Starts At</label>
+              <select class="form-select" id="set-day-start">
+                <option value="0">00:00 (Midnight)</option><option value="1">01:00 AM</option><option value="2">02:00 AM</option>
+                <option value="3">03:00 AM</option><option value="4">04:00 AM</option><option value="5">05:00 AM</option><option value="6">06:00 AM</option>
+              </select>
+            </div>
           </div>
         </div>
 
@@ -1196,7 +1242,7 @@
           </div>
         </div>
 
-        <div class="version-footer">Studydoro v4.6 • Streak Rewards, Goal Coach & Sub-Tags</div>
+        <div class="version-footer">Studydoro v4.7 • Dual Goals, Member Profiles & Desk Icons</div>
       </div>
     </div>
   </div>
@@ -1256,6 +1302,57 @@
         Cloud database URL is not set yet. <button id="btn-auth-setup-cloud" style="color:var(--ring-color); font-weight:800; text-decoration:underline;">Configure Free Firebase URL</button>
       </div>
       <button class="btn-primary" id="btn-auth-submit" style="margin-top:4px;">Sign In & Restore Data</button>
+    </div>
+  </div>
+
+  <!-- Study Room Member Summary Modal -->
+  <div class="modal-backdrop" id="modal-member-detail">
+    <div class="modal">
+      <div class="modal-head">
+        <div class="modal-title" id="md-modal-title">Member Summary</div>
+        <button class="icon-btn" data-close="modal-member-detail">✕</button>
+      </div>
+      <div class="member-detail-hero">
+        <div id="md-desk-icon" style="width:52px; height:44px; flex-shrink:0;"></div>
+        <div style="min-width:0; flex:1;">
+          <div style="font-size:16px; font-weight:800; display:flex; align-items:center; gap:6px;" id="md-name">Student</div>
+          <div style="font-size:12px; color:var(--text-muted); margin-top:2px;" id="md-status">Resting</div>
+        </div>
+      </div>
+
+      <div class="member-stat-grid">
+        <div class="member-stat-box">
+          <strong id="md-today-time">00:00:00</strong>
+          <small id="md-today-pages">0 pages</small>
+          <span>Today</span>
+        </div>
+        <div class="member-stat-box">
+          <strong id="md-week-time">0h 00m</strong>
+          <small id="md-week-pages">0 pages</small>
+          <span>This Week</span>
+        </div>
+        <div class="member-stat-box">
+          <strong id="md-streak">🔥 0d</strong>
+          <small id="md-streak-badge">Starter</small>
+          <span>Streak</span>
+        </div>
+      </div>
+
+      <div class="member-goal-block">
+        <div class="member-goal-top">
+          <span>Daily Time Goal</span>
+          <span id="md-time-goal-txt">0h 00m / 7h 00m (0%)</span>
+        </div>
+        <div class="goal-bar-wrap" style="margin-bottom:0;"><div class="goal-bar-fill" id="md-time-goal-bar"></div></div>
+      </div>
+
+      <div class="member-goal-block" id="md-pages-goal-block">
+        <div class="member-goal-top">
+          <span>Daily Pages Goal</span>
+          <span id="md-pages-goal-txt">0 / 30p (0%)</span>
+        </div>
+        <div class="goal-pages-bar-wrap" style="margin-top:0;"><div class="goal-pages-bar-fill" id="md-pages-goal-bar"></div></div>
+      </div>
     </div>
   </div>
 
@@ -1589,7 +1686,7 @@
 
     const DEFAULT_SETTINGS = {
       pomoFocusMin: 25, pomoShortMin: 5, pomoLongMin: 15, pomoCycles: 4,
-      timerDefaultMin: 30, dailyGoalMin: 420, calendar: 'shamsi', theme: 'dark',
+      timerDefaultMin: 30, dailyGoalMin: 420, dailyGoalPages: 30, calendar: 'shamsi', theme: 'dark',
       selectedTagId: 'tag_study', ringColor: '#ff6b1a', dayStartHour: 0,
       overtimeEnabled: false, autoStartBreak: false, chartType: 'line',
       lastBackupAt: 0, backupBannerDismissedAt: 0
@@ -2209,14 +2306,28 @@
       const todayTagSec = todaySessions.filter((s) => s.tagId === tag.id).reduce((a, s) => a + s.durationSec, 0);
       const goalSec = Math.max(60, settings.dailyGoalMin * 60);
       const pct = Math.min(100, Math.round((todayTotalSec / goalSec) * 100));
+      const todayPages = getMyTodayPages();
+      const goalPages = Math.max(0, parseInt(settings.dailyGoalPages, 10) || 0);
+      const pagesPct = goalPages > 0 ? Math.min(100, Math.round((todayPages / goalPages) * 100)) : 0;
 
       const headerTag = document.getElementById('header-tag-name');
       headerTag.textContent = getTagFullLabel(tag); headerTag.style.color = tag.color;
       document.getElementById('header-tag-today').textContent = `${formatDuration(todayTagSec)} today`;
       document.getElementById('header-goal-nums').innerHTML = `Total: ${formatDurationHM(todayTotalSec)} <span>/ ${formatDurationHM(goalSec)}</span>`;
       document.getElementById('header-goal-bar').style.width = `${pct}%`;
-      document.getElementById('header-goal-pct').textContent = `${pct} % of daily goal`;
-      renderGoalCelebration(todayTotalSec, goalSec);
+      document.getElementById('header-goal-pct').textContent = `${pct}% time goal`;
+      const pNumsEl = document.getElementById('header-pages-nums');
+      const pWrapEl = document.getElementById('header-pages-bar-wrap');
+      const pBarEl = document.getElementById('header-pages-bar');
+      if (goalPages > 0) {
+        pNumsEl.textContent = `Pages: ${todayPages} / ${goalPages}p (${pagesPct}%)`;
+        pWrapEl.style.display = 'block';
+        pBarEl.style.width = `${pagesPct}%`;
+      } else {
+        pNumsEl.textContent = `Pages: ${todayPages}p today`;
+        pWrapEl.style.display = 'none';
+      }
+      renderGoalCelebration(todayTotalSec, goalSec, todayPages, goalPages);
 
       const isSW = active.mode === 'stopwatch';
       document.getElementById('ring-wrap').style.display = isSW ? 'none' : 'flex';
@@ -2327,31 +2438,58 @@
 
     function renderDeskSvg(gender, isStudying, accentColor) {
       const c = isStudying ? (accentColor || '#a855f7') : '#94a3b8';
-      const op = isStudying ? '1' : '0.78';
-      const styleA = gender === 'girl'
-        ? `<path d="M15.5 11.5c0-4.2 3.2-7 7.5-7s7.5 2.8 7.5 7v5.5c0 1.8-1.2 2.8-2.6 2.8h-9.8c-1.4 0-2.6-1-2.6-2.8z" fill="none" stroke="${c}" stroke-width="1.7"/>
-           <circle cx="23" cy="11.5" r="4" fill="none" stroke="${c}" stroke-width="1.7"/>`
-        : `<path d="M18.2 8.2c1.2-2.6 3.2-3.7 4.8-3.7s3.6 1.1 4.8 3.7" fill="none" stroke="${c}" stroke-width="1.8" stroke-linecap="round"/>
-           <circle cx="23" cy="11.5" r="4" fill="none" stroke="${c}" stroke-width="1.7"/>`;
-      const bodyOrRest = isStudying
-        ? `${styleA}
-           <path d="M15 24.5c0-3.6 3.5-6.2 8-6.2s8 2.6 8 6.2" fill="none" stroke="${c}" stroke-width="1.8" stroke-linecap="round"/>
-           <line x1="7" y1="26.5" x2="37" y2="26.5" stroke="${c}" stroke-width="2.1" stroke-linecap="round"/>
-           <rect x="27" y="19.5" width="7.5" height="7" rx="1.4" fill="none" stroke="${c}" stroke-width="1.5"/>
-           <path d="M21 6.5l1.2-2.2 1.2 2.2" fill="none" stroke="${c}" stroke-width="1.2" stroke-linecap="round"/>`
-        : `<circle cx="15.5" cy="15.5" r="3.6" fill="none" stroke="${c}" stroke-width="1.7"/>
-           <path d="M12.5 20.5h15.5" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round"/>
-           <line x1="7" y1="25" x2="37" y2="25" stroke="${c}" stroke-width="2.1" stroke-linecap="round"/>
-           <line x1="11.5" y1="25" x2="11.5" y2="31.5" stroke="${c}" stroke-width="1.8" stroke-linecap="round"/>
-           <line x1="32.5" y1="25" x2="32.5" y2="31.5" stroke="${c}" stroke-width="1.8" stroke-linecap="round"/>
-           <text x="31.5" y="12.5" fill="${c}" font-size="8.5" font-weight="800">z</text>`;
-      return `<svg class="ypt-desk-svg" viewBox="0 0 44 36" style="opacity:${op}">${bodyOrRest}</svg>`;
+      const op = isStudying ? '1' : '0.82';
+      const deskBase = `
+        <line x1="6" y1="28" x2="38" y2="28" stroke="${c}" stroke-width="2" stroke-linecap="round"/>
+        <line x1="10" y1="28" x2="10" y2="34" stroke="${c}" stroke-width="1.8" stroke-linecap="round"/>
+        <line x1="34" y1="28" x2="34" y2="34" stroke="${c}" stroke-width="1.8" stroke-linecap="round"/>`;
+      if (isStudying) {
+        const head = gender === 'girl'
+          ? `<path d="M13.5 12c0-4.2 3-7 7-7s7 2.8 7 7v5.5c0 1.6-1.1 2.5-2.4 2.5h-9.2c-1.3 0-2.4-.9-2.4-2.5z" fill="none" stroke="${c}" stroke-width="1.6"/>
+             <circle cx="20.5" cy="12" r="3.8" fill="none" stroke="${c}" stroke-width="1.7"/>`
+          : `<path d="M16.2 9.2c1.1-2.5 2.8-3.6 4.3-3.6s3.2 1.1 4.3 3.6" fill="none" stroke="${c}" stroke-width="1.8" stroke-linecap="round"/>
+             <circle cx="20.5" cy="12" r="3.8" fill="none" stroke="${c}" stroke-width="1.7"/>`;
+        return `<svg class="ypt-desk-svg" viewBox="0 0 44 36" style="opacity:${op}">
+          ${head}
+          <path d="M13 26c0-3.8 3.3-6.5 7.5-6.5s7.5 2.7 7.5 6.5" fill="none" stroke="${c}" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M29 27.5v-8h5.5" fill="none" stroke="${c}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M32.5 19.5l2.5 2.5" stroke="${c}" stroke-width="1.6" stroke-linecap="round"/>
+          ${deskBase}
+        </svg>`;
+      } else {
+        // Resting: head tilted onto folded arms directly on the desk, preserving Desk A / Desk B hair silhouette
+        const restHead = gender === 'girl'
+          ? `<path d="M12 20c0-3.4 2.6-5.8 6-5.8s6 2.4 6 5.8v3.2c0 1.2-.9 2-2 2h-8c-1.1 0-2-.8-2-2z" fill="none" stroke="${c}" stroke-width="1.6"/>
+             <circle cx="18" cy="20.2" r="3.4" fill="none" stroke="${c}" stroke-width="1.6"/>`
+          : `<path d="M14.2 17.8c1-2.1 2.4-3 3.8-3s2.8.9 3.8 3" fill="none" stroke="${c}" stroke-width="1.7" stroke-linecap="round"/>
+             <circle cx="18" cy="20.2" r="3.4" fill="none" stroke="${c}" stroke-width="1.6"/>`;
+        return `<svg class="ypt-desk-svg" viewBox="0 0 44 36" style="opacity:${op}">
+          ${restHead}
+          <path d="M11.5 25.8h13.5" stroke="${c}" stroke-width="2" stroke-linecap="round"/>
+          <rect x="28" y="23.5" width="5.5" height="4.5" rx="1" fill="none" stroke="${c}" stroke-width="1.5"/>
+          <text x="27" y="13" fill="${c}" font-size="8.5" font-weight="800">z</text>
+          <text x="32.5" y="9" fill="${c}" font-size="6.5" font-weight="800">z</text>
+          ${deskBase}
+        </svg>`;
+      }
+    }
+
+    function getMyWeekStats() {
+      const wb = getPeriodBounds('week', getStudyNowDate(), settings.calendar);
+      const sMs = wb.start.getTime(), eMs = wb.end.getTime();
+      const wSessions = sessions.filter((s) => s.startTime >= sMs && s.startTime <= eMs);
+      return {
+        weekKey: getLocalDayKey(wb.baseStart),
+        weekSec: wSessions.reduce((a, s) => a + s.durationSec, 0),
+        weekPages: wSessions.reduce((a, s) => a + (parseInt(s.pages, 10) || 0), 0)
+      };
     }
 
     function buildMyMemberPayload() {
       const tag = getTag(settings.selectedTagId);
       const isStudying = active.running && (active.mode === 'stopwatch' || active.mode === 'timer' || active.phase === 'focus');
       const liveStartedAt = isStudying ? (Date.now() - getElapsedSec() * 1000) : null;
+      const wk = getMyWeekStats();
       return {
         userId: roomState.userId,
         name: roomState.userName || 'Student',
@@ -2359,6 +2497,12 @@
         todayKey: getStudyDayKey(Date.now()),
         todaySec: getMyTodaySec(),
         todayPages: getMyTodayPages(),
+        weekKey: wk.weekKey,
+        weekSec: wk.weekSec,
+        weekPages: wk.weekPages,
+        streak: computeStreak(),
+        goalMin: settings.dailyGoalMin || 420,
+        goalPages: parseInt(settings.dailyGoalPages, 10) || 0,
         isStudying,
         liveStartedAt,
         activeTag: tag.name,
@@ -2548,7 +2692,7 @@
         const pagesText = m.displayPages > 0 ? `📖 ${m.displayPages}p` : '📖 0p';
 
         return `
-          <div class="ypt-tile ${m.liveRunning ? 'studying' : ''}">
+          <div class="ypt-tile ${m.liveRunning ? 'studying' : ''}" data-member-uid="${escapeHtml(m.userId)}" data-member-rank="${idx + 1}">
             <span class="ypt-rank-pill">#${idx + 1}</span>
             ${m.isMe ? '<span class="ypt-you-pill">YOU</span>' : ''}
             ${deskSvg}
@@ -2558,6 +2702,67 @@
             <div class="ypt-pages">${pagesText}</div>
           </div>`;
       }).join('');
+
+      listEl.querySelectorAll('[data-member-uid]').forEach((tile) => {
+        tile.addEventListener('click', () => {
+          openMemberDetailModal(tile.dataset.memberUid, parseInt(tile.dataset.memberRank, 10) || 1);
+        });
+      });
+    }
+
+    function openMemberDetailModal(uid, rank = 1) {
+      const m = (roomState.members || {})[uid];
+      if (!m) return;
+      haptic(8);
+      const now = Date.now();
+      const todayKey = getStudyDayKey(now);
+      const curWeekKey = getLocalDayKey(getPeriodBounds('week', getStudyNowDate(), settings.calendar).baseStart);
+      const isMe = m.userId === roomState.userId;
+      const sameDay = m.todayKey === todayKey;
+      const isFresh = isMe || (now - (m.lastSeen || 0) < 4 * 3600000);
+      const liveRunning = Boolean(m.isStudying && m.liveStartedAt && isFresh);
+      const liveSec = liveRunning ? Math.max(0, Math.floor((now - m.liveStartedAt) / 1000)) : 0;
+
+      const todaySec = (sameDay ? (m.todaySec || 0) : 0) + liveSec;
+      const todayPages = sameDay ? (parseInt(m.todayPages, 10) || 0) : 0;
+      const sameWeek = !m.weekKey || m.weekKey === curWeekKey;
+      const weekSec = (sameWeek ? (m.weekSec || m.todaySec || 0) : todaySec) + liveSec;
+      const weekPages = sameWeek ? (parseInt(m.weekPages, 10) || todayPages) : todayPages;
+      const streak = parseInt(m.streak, 10) || 0;
+      const goalMin = parseInt(m.goalMin, 10) || 420;
+      const goalPages = parseInt(m.goalPages, 10) || 0;
+
+      const g = inferGender(m.name, m.gender);
+      document.getElementById('md-modal-title').textContent = `Rank #${rank} • Study Profile`;
+      document.getElementById('md-desk-icon').innerHTML = renderDeskSvg(g, liveRunning, m.tagColor);
+      document.getElementById('md-name').innerHTML = `${escapeHtml(m.name || 'Student')} ${isMe ? '<span class="you-tag">YOU</span>' : ''}`;
+      document.getElementById('md-status').textContent = liveRunning
+        ? `Focusing on ${m.activeTag || 'Study'} (${formatDurationHMS(liveSec)})`
+        : 'Resting • Available';
+
+      document.getElementById('md-today-time').textContent = formatDurationHMS(todaySec);
+      document.getElementById('md-today-pages').textContent = `${todayPages} pages`;
+      document.getElementById('md-week-time').textContent = formatDurationHM(weekSec);
+      document.getElementById('md-week-pages').textContent = `${weekPages} pages`;
+      document.getElementById('md-streak').textContent = `🔥 ${streak}d`;
+      document.getElementById('md-streak-badge').textContent = streak >= 5 ? 'Gold Crown' : streak >= 3 ? 'Momentum' : streak >= 1 ? 'Spark' : 'New';
+
+      const goalSec = Math.max(60, goalMin * 60);
+      const tPct = Math.min(100, Math.round((todaySec / goalSec) * 100));
+      document.getElementById('md-time-goal-txt').textContent = `${formatDurationHM(todaySec)} / ${formatDurationHM(goalSec)} (${tPct}%)`;
+      document.getElementById('md-time-goal-bar').style.width = `${tPct}%`;
+
+      const pBlock = document.getElementById('md-pages-goal-block');
+      if (goalPages > 0) {
+        pBlock.style.display = 'block';
+        const pPct = Math.min(100, Math.round((todayPages / goalPages) * 100));
+        document.getElementById('md-pages-goal-txt').textContent = `${todayPages} / ${goalPages}p (${pPct}%)`;
+        document.getElementById('md-pages-goal-bar').style.width = `${pPct}%`;
+      } else {
+        pBlock.style.display = 'none';
+      }
+
+      openModal('modal-member-detail');
     }
 
     function openCloudModal() {
@@ -2694,16 +2899,28 @@
       });
     }
 
-    function renderGoalCelebration(todayTotalSec, goalSec) {
+    function renderGoalCelebration(todayTotalSec, goalSec, todayPages = 0, goalPages = 0) {
       const card = document.getElementById('goal-celebration-card');
       if (!card) return;
-      const reached = goalSec > 0 && todayTotalSec >= goalSec;
+      const timeReached = goalSec > 0 && todayTotalSec >= goalSec;
+      const pagesReached = goalPages > 0 && todayPages >= goalPages;
+      const reached = timeReached || pagesReached;
       card.classList.toggle('show', reached);
       if (!reached) return;
       const hrs = (goalSec / 3600).toFixed(1).replace(/\.0$/, '');
-      document.getElementById('goal-celeb-title').textContent = `🏆 ${hrs}h Daily Challenge Complete!`;
-      document.getElementById('goal-celeb-body').textContent =
-        `Amazing discipline today! Hold this ${hrs}h rhythm for 3–5 consistent days before raising your daily target.`;
+      if (timeReached && pagesReached) {
+        document.getElementById('goal-celeb-title').textContent = `🏆 ${hrs}h & ${goalPages}p Double Goal Complete!`;
+        document.getElementById('goal-celeb-body').textContent =
+          `Unstoppable discipline! You crushed both time & page goals. Keep this pace for 3–5 days, then level up!`;
+      } else if (timeReached) {
+        document.getElementById('goal-celeb-title').textContent = `🏆 ${hrs}h Daily Time Goal Complete!`;
+        document.getElementById('goal-celeb-body').textContent =
+          `Great focus today! Hold this ${hrs}h rhythm for 3–5 consistent days before raising your target.`;
+      } else {
+        document.getElementById('goal-celeb-title').textContent = `📖 ${goalPages} Pages Daily Goal Complete!`;
+        document.getElementById('goal-celeb-body').textContent =
+          `Awesome reading pace (${todayPages}p)! Maintain this daily page target for 3–5 days before stepping higher.`;
+      }
     }
 
     function getPeriodBounds(period, anchor, calMode) {
@@ -3196,6 +3413,7 @@
       document.getElementById('set-pomo-cycles').value = settings.pomoCycles;
       document.getElementById('set-timer-default').value = settings.timerDefaultMin;
       document.getElementById('set-daily-goal').value = settings.dailyGoalMin;
+      document.getElementById('set-daily-pages-goal').value = settings.dailyGoalPages || 0;
       document.getElementById('set-day-start').value = String(settings.dayStartHour || 0);
       document.getElementById('set-calendar').value = settings.calendar;
       document.getElementById('set-theme').value = settings.theme;
@@ -3211,6 +3429,7 @@
       settings.pomoCycles = clamp(document.getElementById('set-pomo-cycles').value, 1, 12, 4);
       settings.timerDefaultMin = clamp(document.getElementById('set-timer-default').value, 1, 600, 30);
       settings.dailyGoalMin = clamp(document.getElementById('set-daily-goal').value, 10, 1440, 420);
+      settings.dailyGoalPages = clamp(document.getElementById('set-daily-pages-goal').value, 0, 2000, 30);
       settings.dayStartHour = clamp(document.getElementById('set-day-start').value, 0, 6, 0);
       settings.calendar = document.getElementById('set-calendar').value;
       settings.theme = document.getElementById('set-theme').value;
@@ -3226,7 +3445,7 @@
     }
 
     ['set-overtime', 'set-auto-break', 'set-pomo-focus', 'set-pomo-short', 'set-pomo-long',
-     'set-pomo-cycles', 'set-timer-default', 'set-daily-goal', 'set-day-start', 'set-calendar', 'set-theme']
+     'set-pomo-cycles', 'set-timer-default', 'set-daily-goal', 'set-daily-pages-goal', 'set-day-start', 'set-calendar', 'set-theme']
       .forEach((id) => document.getElementById(id).addEventListener('change', autoSaveSettings));
 
     /* ==================== 10. MODALS ==================== */
@@ -3497,7 +3716,7 @@
       const a = document.createElement('a'); a.href = url; a.download = filename; document.body.appendChild(a); a.click(); a.remove();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
     }
-    const buildBackupPayload = () => JSON.stringify({ app: 'Studydoro', version: 4.6, exportedAt: Date.now(), settings, tags, sessions }, null, 2);
+    const buildBackupPayload = () => JSON.stringify({ app: 'Studydoro', version: 4.7, exportedAt: Date.now(), settings, tags, sessions }, null, 2);
 
     async function shareOrDownloadBackup() {
       const filename = `studydoro-backup-${getLocalDayKey(new Date())}.json`, content = buildBackupPayload();
@@ -4039,6 +4258,14 @@
       if (accountState.username) syncCloudAccount(false);
     });
 
+        document.getElementById('btn-raise-pages-goal').addEventListener('click', () => {
+      haptic(10);
+      settings.dailyGoalPages = Math.min(2000, (parseInt(settings.dailyGoalPages, 10) || 30) + 5);
+      saveSettings();
+      renderTimerView();
+      showToast(`Daily pages goal updated to ${settings.dailyGoalPages} pages`);
+    });
+
     document.getElementById('btn-raise-goal').addEventListener('click', () => {
       haptic(10);
       settings.dailyGoalMin = Math.min(1440, (parseInt(settings.dailyGoalMin, 10) || 420) + 30);
@@ -4088,4 +4315,4 @@
   })();
   </script>
 </body>
-          </html>
+</html>
