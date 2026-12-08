@@ -52,6 +52,65 @@
     .view { display: none; flex-direction: column; flex: 1; }
     .view.active { display: flex; }
 
+    
+    /* ==================== v4.5: YPT GRID, PAGES & 5S RING POPUP ==================== */
+    .gender-picker { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .gender-btn {
+      padding: 9px 8px; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--border);
+      font-size: 12.5px; font-weight: 700; color: var(--text-muted); display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .gender-btn.active { border-color: var(--ring-color); color: var(--text); background: color-mix(in srgb, var(--ring-color) 16%, var(--surface)); }
+
+    .ypt-now-card {
+      background: var(--surface); border: 1px solid color-mix(in srgb, var(--ring-color) 35%, var(--border));
+      border-radius: 18px; padding: 12px 14px; margin-bottom: 12px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .ypt-now-timer { font-size: 20px; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--ring-color); }
+
+    .ypt-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; }
+    .ypt-tile {
+      background: var(--surface); border: 1px solid var(--border); box-shadow: inset 0 1px 0 var(--inner-hl);
+      border-radius: 16px; padding: 10px 6px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px;
+      position: relative; transition: border-color 0.2s, transform 0.12s;
+    }
+    .ypt-tile.studying { border-color: color-mix(in srgb, #22c55e 55%, var(--border)); background: linear-gradient(180deg, color-mix(in srgb, #22c55e 9%, var(--surface)), var(--surface) 75%); }
+    .ypt-rank-pill {
+      position: absolute; top: 6px; left: 7px; font-size: 10px; font-weight: 800; color: var(--text-muted); font-variant-numeric: tabular-nums;
+    }
+    .ypt-you-pill {
+      position: absolute; top: 6px; right: 6px; font-size: 9px; font-weight: 800; padding: 1px 5px; border-radius: 6px;
+      background: color-mix(in srgb, var(--ring-color) 18%, var(--surface-2)); color: var(--ring-color);
+    }
+    .ypt-desk-svg { width: 44px; height: 44px; margin-top: 4px; }
+    .ypt-name { font-size: 12px; font-weight: 700; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .ypt-total { font-size: 13px; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--text); }
+    .ypt-live { font-size: 10.5px; font-weight: 700; font-variant-numeric: tabular-nums; color: #4ade80; min-height: 14px; }
+    [data-theme="light"] .ypt-live { color: #15803d; }
+    .ypt-pages { font-size: 10.5px; font-weight: 700; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+
+    .pages-badge { font-size: 9.5px; padding: 1px 6px; border-radius: 5px; background: color-mix(in srgb, var(--ring-color) 15%, var(--surface-2)); color: var(--ring-color); font-weight: 700; font-variant-numeric: tabular-nums; }
+
+    .pages-popup {
+      position: fixed; left: 50%; bottom: calc(env(safe-area-inset-bottom, 12px) + 132px);
+      transform: translateX(-50%) translateY(24px); opacity: 0; pointer-events: none;
+      background: var(--surface); border: 1px solid color-mix(in srgb, var(--ring-color) 45%, var(--border));
+      color: var(--text); padding: 11px 13px; border-radius: 18px; box-shadow: var(--shadow);
+      z-index: 210; width: min(360px, 92vw); transition: transform 0.22s ease, opacity 0.45s ease;
+    }
+    .pages-popup.show { transform: translateX(-50%) translateY(0); opacity: 1; pointer-events: auto; }
+    .pages-popup.fading { opacity: 0; }
+    .pages-popup-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; font-size: 12.5px; font-weight: 700; }
+    .pages-popup-body { display: flex; align-items: center; gap: 6px; }
+    .pages-mini-input {
+      width: 68px; height: 34px; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--border);
+      color: var(--text); font-size: 14px; font-weight: 800; text-align: center; outline: none; font-variant-numeric: tabular-nums;
+    }
+    .pages-mini-input:focus { border-color: var(--ring-color); }
+    .pages-chip-btn { height: 34px; padding: 0 9px; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--border); font-size: 11.5px; font-weight: 700; color: var(--text); }
+    .pages-save-btn { height: 34px; padding: 0 12px; border-radius: 10px; background: var(--ring-color); color: var(--ring-on-color); font-size: 12px; font-weight: 800; margin-left: auto; }
+    .ring-fade-svg { width: 24px; height: 24px; flex-shrink: 0; }
+
     /* ==================== 4-TAB BOTTOM NAVIGATION ==================== */
     .bottom-nav {
       position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
@@ -919,6 +978,14 @@
             <label class="form-label">Display Name</label>
             <input class="form-input" id="room-user-name" placeholder="e.g. Mohammad, Sara..." maxlength="24" />
           </div>
+          <div class="form-group">
+            <label class="form-label">Desk Avatar Icon (پسر / دختر)</label>
+            <div class="gender-picker" id="room-gender-picker">
+              <button type="button" class="gender-btn" data-g="girl">👧 دختر</button>
+              <button type="button" class="gender-btn" data-g="boy">👦 پسر</button>
+              <button type="button" class="gender-btn" data-g="auto">✨ خودکار</button>
+            </div>
+          </div>
         </div>
 
         <div class="card" style="margin-bottom:12px;">
@@ -947,8 +1014,19 @@
         </div>
       </div>
 
-      <!-- State B: Inside an Active Room -->
+      <!-- State B: Inside an Active Room (YPT Grid) -->
       <div id="room-active" style="display:none;">
+        <div class="ypt-now-card" id="ypt-now-banner">
+          <div>
+            <div style="font-size:10.5px; font-weight:700; letter-spacing:1px; text-transform:uppercase; color:var(--text-muted);" id="ypt-now-status">READY TO FOCUS</div>
+            <div style="font-size:14px; font-weight:800; margin-top:2px;" id="ypt-now-tag">Study • Today: 0h 00m (0p)</div>
+          </div>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <span class="ypt-now-timer" id="ypt-now-timer">00:00</span>
+            <button class="pill-btn" id="btn-ypt-quick-toggle">▶</button>
+          </div>
+        </div>
+
         <div class="room-hero">
           <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
             <div>
@@ -960,21 +1038,23 @@
 
           <div class="room-code-box">
             <div>
-              <span style="color:var(--text-muted); font-size:11px;">INVITE CODE: </span>
+              <span style="color:var(--text-muted); font-size:11px;">CODE: </span>
               <span class="room-code-val" id="active-room-code">MED-000</span>
             </div>
             <div style="display:flex; gap:6px;">
               <button class="today-chip" id="btn-copy-room-code">Copy</button>
+              <button class="today-chip" id="btn-ypt-add-group">+ Group</button>
               <button class="text-link-btn" id="btn-leave-room" style="color:var(--danger); padding:3px 6px;">Leave</button>
             </div>
           </div>
+          <div id="ypt-joined-rooms" style="display:flex; gap:6px; flex-wrap:wrap; margin-top:8px;"></div>
         </div>
 
         <div class="section-title">
-          <span>MEMBERS (TODAY'S RANKING)</span>
+          <span>STUDY GROUP (TODAY'S TOTAL)</span>
           <span id="room-last-sync" style="text-transform:none; letter-spacing:0; font-weight:500;">Local</span>
         </div>
-        <div class="member-list" id="room-member-list"></div>
+        <div class="ypt-grid" id="room-member-list"></div>
       </div>
     </div>
 
@@ -1069,7 +1149,7 @@
           </div>
         </div>
 
-        <div class="version-footer">Studydoro v4.4 • Supabase No-VPN Sync + YPT Rooms</div>
+        <div class="version-footer">Studydoro v4.5 • YPT Grid, Pages & Background Alerts</div>
       </div>
     </div>
   </div>
@@ -1238,7 +1318,10 @@
         <div class="form-group"><label class="form-label">Start Time</label><input type="time" class="form-input" id="edit-session-time" /></div>
       </div>
       <div id="edit-shamsi-preview" style="font-size:12px; color:var(--text-muted); margin:-4px 0 12px;"></div>
-      <div class="form-group"><label class="form-label">Note (optional)</label><input class="form-input" id="edit-session-note" placeholder="Topic, chapter, etc." maxlength="80" /></div>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">Pages Read (optional)</label><input type="number" class="form-input" id="edit-session-pages" min="0" max="2000" placeholder="0" /></div>
+        <div class="form-group"><label class="form-label">Note (optional)</label><input class="form-input" id="edit-session-note" placeholder="Topic, chapter, etc." maxlength="80" /></div>
+      </div>
 
       <div class="split-box" id="split-box">
         <div style="font-size:13px; font-weight:700; margin-bottom:10px;">Split Into Two Sessions</div>
@@ -1304,6 +1387,23 @@
       <button class="toast-q-btn" data-tq="1">Low</button>
       <button class="toast-q-btn" data-tq="2">Good</button>
       <button class="toast-q-btn" data-tq="3">Deep</button>
+    </div>
+  </div>
+
+  <div class="pages-popup" id="pages-popup" role="dialog" aria-label="Pages read">
+    <div class="pages-popup-head">
+      <span>📖 چند صفحه خوندی؟ (اختیاری)</span>
+      <svg class="ring-fade-svg" viewBox="0 0 28 28" id="pages-ring-svg">
+        <circle cx="14" cy="14" r="10" fill="none" stroke="var(--border)" stroke-width="2.5" opacity="0.35"/>
+        <circle id="pages-ring-circle" cx="14" cy="14" r="10" fill="none" stroke="var(--ring-color)" stroke-width="2.8" stroke-linecap="round" transform="rotate(-90 14 14)"/>
+      </svg>
+    </div>
+    <div class="pages-popup-body">
+      <input type="number" class="pages-mini-input" id="pages-popup-input" min="1" max="999" placeholder="صفحه" inputmode="numeric" />
+      <button type="button" class="pages-chip-btn" data-add-pg="1">+1</button>
+      <button type="button" class="pages-chip-btn" data-add-pg="5">+5</button>
+      <button type="button" class="pages-chip-btn" data-add-pg="10">+10</button>
+      <button type="button" class="pages-save-btn" id="btn-pages-popup-save">ثبت</button>
     </div>
   </div>
 
@@ -1486,12 +1586,15 @@
     let roomState = {
       userId: 'u_' + Math.random().toString(36).slice(2, 10),
       userName: '',
+      gender: 'auto', // 'girl' | 'boy' | 'auto'
       dbUrl: '',
       roomCode: '',
       roomName: '',
+      joinedRooms: [],
       members: {},
       ...loadJSON(KEYS.ROOM, {})
     };
+    if (!Array.isArray(roomState.joinedRooms)) roomState.joinedRooms = [];
     const saveRoom = () => saveJSON(KEYS.ROOM, roomState);
 
     let accountState = {
@@ -1517,6 +1620,85 @@
 
     const getStudyNowDate = () => new Date(Date.now() - (settings.dayStartHour || 0) * 3600000);
     const getStudyDayKey = (ts) => getLocalDayKey(new Date(ts - (settings.dayStartHour || 0) * 3600000));
+
+    function getMyTodayPages() {
+      const todayKey = getStudyDayKey(Date.now());
+      return sessions
+        .filter((s) => getStudyDayKey(s.startTime) === todayKey)
+        .reduce((a, s) => a + (parseInt(s.pages, 10) || 0), 0);
+    }
+
+    function requestAlertPermissionIfNeeded() {
+      if ('Notification' in window && Notification.permission === 'default') {
+        Notification.requestPermission().catch(() => {});
+      }
+    }
+
+    function sendBackgroundAlert(title, body) {
+      if (!('Notification' in window) || Notification.permission !== 'granted') return;
+      if (!document.hidden) return;
+      try { new Notification(title, { body, icon: './icon.svg', tag: 'studydoro-alert' }); } catch {}
+    }
+
+    let pagesPopupTimer = null, pagesPopupRaf = null, pagesPopupTargetId = null;
+    const PAGES_RING_C = 2 * Math.PI * 10;
+
+    function openPagesPopup(sessionId) {
+      if (!sessionId) return;
+      pagesPopupTargetId = sessionId;
+      const popup = document.getElementById('pages-popup');
+      const inp = document.getElementById('pages-popup-input');
+      const ring = document.getElementById('pages-ring-circle');
+      inp.value = '';
+      popup.classList.remove('fading');
+      popup.classList.add('show');
+
+      clearTimeout(pagesPopupTimer);
+      cancelAnimationFrame(pagesPopupRaf);
+      const startMs = performance.now();
+      const totalMs = 5000;
+
+      function tickRing(nowMs) {
+        const elapsed = nowMs - startMs;
+        const frac = Math.max(0, 1 - elapsed / totalMs);
+        if (ring) {
+          ring.style.strokeDasharray = PAGES_RING_C.toFixed(2);
+          ring.style.strokeDashoffset = (PAGES_RING_C * (1 - frac)).toFixed(2);
+          ring.style.opacity = String(0.2 + 0.8 * frac);
+        }
+        if (elapsed < totalMs) {
+          pagesPopupRaf = requestAnimationFrame(tickRing);
+        } else {
+          popup.classList.add('fading');
+          pagesPopupTimer = setTimeout(() => {
+            popup.classList.remove('show', 'fading');
+            pagesPopupTargetId = null;
+          }, 420);
+        }
+      }
+      pagesPopupRaf = requestAnimationFrame(tickRing);
+    }
+
+    function closePagesPopupImmediate() {
+      clearTimeout(pagesPopupTimer);
+      cancelAnimationFrame(pagesPopupRaf);
+      const popup = document.getElementById('pages-popup');
+      popup.classList.remove('show', 'fading');
+      pagesPopupTargetId = null;
+    }
+
+    function savePagesForSession(sessionId, pageCount) {
+      const p = Math.max(0, Math.min(999, parseInt(pageCount, 10) || 0));
+      const s = sessions.find((x) => x.id === sessionId);
+      if (s && p > 0) {
+        s.pages = p;
+        s.updatedAt = Date.now();
+        saveSessions();
+        renderAllCurrent();
+        showToast(`ثبت شد: ${p} صفحه`);
+      }
+      closePagesPopupImmediate();
+    }
 
     /* ==================== 3. NAVIGATION & THEME ==================== */
     let currentView = 'timer';
@@ -1660,7 +1842,7 @@
         id: 's_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
         tagId: settings.selectedTagId, mode,
         startTime: startTs, endTime: startTs + durationSec * 1000,
-        durationSec: Math.round(durationSec), quality: 0, note: '', updatedAt: Date.now()
+        durationSec: Math.round(durationSec), quality: 0, pages: 0, note: '', updatedAt: Date.now()
       };
       sessions.push(item); saveSessions(); return item;
     }
@@ -1686,7 +1868,7 @@
         if (sinceEnd < active.targetSec) { active.running = true; active.startedAt = endTs; active.sessionStartTs = endTs; }
       }
       saveActive();
-      if (logged) showToast(`Saved ${formatDuration(logged.durationSec)} to ${getTag(logged.tagId).name}`, { loggedId: logged.id });
+      if (logged) { sendBackgroundAlert('Studydoro', `Completed ${formatDuration(logged.durationSec)} (${getTag(logged.tagId).name})`); showToast(`Saved ${formatDuration(logged.durationSec)} to ${getTag(logged.tagId).name}`, { loggedId: logged.id }); openPagesPopup(logged.id); }
     }
 
     function stepBackPomodoroPhase() {
@@ -1709,13 +1891,13 @@
           const startTs = active.sessionStartTs || (realEndTs - active.targetSec * 1000);
           const logged = logSession(active.targetSec, startTs, 'timer');
           active = createIdleActive('timer'); saveActive();
-          if (logged) showToast(`Saved ${formatDuration(logged.durationSec)} to ${getTag(logged.tagId).name}`, { loggedId: logged.id });
+          if (logged) { sendBackgroundAlert('Studydoro', `Completed ${formatDuration(logged.durationSec)} (${getTag(logged.tagId).name})`); showToast(`Saved ${formatDuration(logged.durationSec)} to ${getTag(logged.tagId).name}`, { loggedId: logged.id }); openPagesPopup(logged.id); }
         }
       }
     }
 
     function togglePlayPause() {
-      haptic(14); const now = Date.now();
+      haptic(14); requestAlertPermissionIfNeeded(); const now = Date.now();
       if (active.running) { active.elapsedBeforePauseSec = getElapsedSec(now); active.running = false; active.startedAt = null; }
       else { if (!active.sessionStartTs) active.sessionStartTs = now; active.startedAt = now; active.running = true; }
       saveActive(); renderTimerView();
@@ -1743,13 +1925,13 @@
         if (elapsed >= 15) {
           const logged = logSession(elapsed, active.sessionStartTs || (now - elapsed * 1000), 'timer');
           active = createIdleActive('timer'); saveActive();
-          if (logged) showToast(`Saved ${formatDuration(logged.durationSec)} to ${getTag(logged.tagId).name}`, { loggedId: logged.id });
+          if (logged) { sendBackgroundAlert('Studydoro', `Completed ${formatDuration(logged.durationSec)} (${getTag(logged.tagId).name})`); showToast(`Saved ${formatDuration(logged.durationSec)} to ${getTag(logged.tagId).name}`, { loggedId: logged.id }); openPagesPopup(logged.id); }
         } else showToast('Run timer first to save');
       } else if (active.mode === 'stopwatch') {
         if (elapsed >= 15) {
           const logged = logSession(elapsed, active.sessionStartTs || (now - elapsed * 1000), 'stopwatch');
           active = createIdleActive('stopwatch'); saveActive();
-          if (logged) showToast(`Saved ${formatDuration(logged.durationSec)} to ${getTag(logged.tagId).name}`, { loggedId: logged.id });
+          if (logged) { sendBackgroundAlert('Studydoro', `Completed ${formatDuration(logged.durationSec)} (${getTag(logged.tagId).name})`); showToast(`Saved ${formatDuration(logged.durationSec)} to ${getTag(logged.tagId).name}`, { loggedId: logged.id }); openPagesPopup(logged.id); }
         } else showToast('Stopwatch needs at least 15s to save');
       }
       renderTimerView();
@@ -2058,6 +2240,31 @@
         .reduce((a, s) => a + s.durationSec, 0);
     }
 
+    function inferGender(name, pref) {
+      if (pref === 'girl' || pref === 'boy') return pref;
+      const clean = String(name || '').trim().toLowerCase();
+      const femaleHints = ['sara', 'zahra', 'fatemeh', 'maryam', 'nazanin', 'parisa', 'mahsa', 'tara', 'hana', 'helia', 'dorsa', 'kimia', 'mahtab', 'سارا', 'زهرا', 'فاطمه', 'مریم', 'نازنین', 'مهسا', 'تارا', 'هانا'];
+      if (femaleHints.some((h) => clean.includes(h)) || clean.endsWith('a') || clean.endsWith('h')) return 'girl';
+      return 'boy';
+    }
+
+    function renderDeskSvg(gender, isStudying, accentColor) {
+      const c = isStudying ? (accentColor || '#a855f7') : 'var(--text-muted)';
+      const op = isStudying ? '1' : '0.45';
+      const hairTop = gender === 'girl'
+        ? `<path d="M16 12c0-4 3-7 7-7s7 3 7 7v5c0 2-1.5 3-3 3h-8c-1.5 0-3-1-3-3z" fill="none" stroke="${c}" stroke-width="1.8"/>`
+        : `<path d="M17 11c0-3.5 2.7-6 6-6s6 2.5 6 6" fill="none" stroke="${c}" stroke-width="1.8" stroke-linecap="round"/>`;
+      const bodyOrRest = isStudying
+        ? `<circle cx="23" cy="12" r="4.2" fill="none" stroke="${c}" stroke-width="1.8"/>
+           ${hairTop}
+           <path d="M15 24c0-3.5 3.5-6 8-6s8 2.5 8 6" fill="none" stroke="${c}" stroke-width="1.8" stroke-linecap="round"/>
+           <line x1="8" y1="26" x2="36" y2="26" stroke="${c}" stroke-width="2" stroke-linecap="round"/>
+           <rect x="27" y="19" width="7" height="7" rx="1.5" fill="none" stroke="${c}" stroke-width="1.5"/>`
+        : `<rect x="16" y="8" width="14" height="22" rx="2.5" fill="none" stroke="${c}" stroke-width="1.8"/>
+           <circle cx="23" cy="26.5" r="1.2" fill="${c}"/>`;
+      return `<svg class="ypt-desk-svg" viewBox="0 0 44 36" style="opacity:${op}">${bodyOrRest}</svg>`;
+    }
+
     function buildMyMemberPayload() {
       const tag = getTag(settings.selectedTagId);
       const isStudying = active.running && (active.mode === 'stopwatch' || active.mode === 'timer' || active.phase === 'focus');
@@ -2065,8 +2272,10 @@
       return {
         userId: roomState.userId,
         name: roomState.userName || 'Student',
+        gender: roomState.gender || 'auto',
         todayKey: getStudyDayKey(Date.now()),
         todaySec: getMyTodaySec(),
+        todayPages: getMyTodayPages(),
         isStudying,
         liveStartedAt,
         activeTag: tag.name,
@@ -2079,6 +2288,9 @@
 
     async function syncRoomPresence(forcePull = false) {
       if (!roomState.roomCode) return;
+      if (!roomState.joinedRooms.includes(roomState.roomCode)) {
+        roomState.joinedRooms.push(roomState.roomCode);
+      }
 
       const me = buildMyMemberPayload();
       roomState.members = roomState.members || {};
@@ -2096,22 +2308,23 @@
       syncStatus = 'syncing';
       if (currentView === 'rooms') updateRoomStatusPill();
 
-      const codeEnc = encodeURIComponent(roomState.roomCode);
+      const targetCodes = [...new Set([roomState.roomCode, ...(roomState.joinedRooms || [])])];
       try {
-        // Upsert my live presence & accumulated study total
-        const upRes = await fetch(`${base}/rest/v1/room_members?on_conflict=room_code,user_id`, {
-          method: 'POST',
-          headers: sbHeaders({ 'Prefer': 'resolution=merge-duplicates,return=minimal' }),
-          body: JSON.stringify({
-            room_code: roomState.roomCode,
-            user_id: roomState.userId,
-            data: me,
-            last_seen: Date.now()
+        // Push my current day's total study time & pages to ALL joined groups
+        await Promise.all(targetCodes.map((rc) =>
+          fetch(`${base}/rest/v1/room_members?on_conflict=room_code,user_id`, {
+            method: 'POST',
+            headers: sbHeaders({ 'Prefer': 'resolution=merge-duplicates,return=minimal' }),
+            body: JSON.stringify({
+              room_code: rc,
+              user_id: roomState.userId,
+              data: me,
+              last_seen: Date.now()
+            })
           })
-        });
-        if (!upRes.ok) throw new Error('Upsert member failed');
+        ));
 
-        // Pull room metadata and all members in parallel
+        const codeEnc = encodeURIComponent(roomState.roomCode);
         const [roomRes, memRes] = await Promise.all([
           fetch(`${base}/rest/v1/rooms?room_code=eq.${codeEnc}&select=name`, { headers: sbHeaders() }),
           fetch(`${base}/rest/v1/room_members?room_code=eq.${codeEnc}&select=user_id,data,last_seen`, { headers: sbHeaders() })
@@ -2135,7 +2348,8 @@
           roomState.members = merged;
           saveRoom();
           syncStatus = 'online';
-          document.getElementById('room-last-sync').textContent = `Synced ${formatClock(Date.now())}`;
+          const lastSyncEl = document.getElementById('room-last-sync');
+          if (lastSyncEl) lastSyncEl.textContent = `Synced ${formatClock(Date.now())}`;
         } else {
           syncStatus = 'offline';
         }
@@ -2171,6 +2385,9 @@
 
       if (!hasRoom) {
         document.getElementById('room-user-name').value = roomState.userName || '';
+        document.querySelectorAll('#room-gender-picker .gender-btn').forEach((b) =>
+          b.classList.toggle('active', b.dataset.g === (roomState.gender || 'auto'))
+        );
         const hasCloud = Boolean(getActiveCloudUrl());
         const promptCard = document.getElementById('cloud-prompt-card');
         if (promptCard) promptCard.style.display = (DEFAULT_CLOUD_URL && !roomState.dbUrl) ? 'none' : 'block';
@@ -2180,7 +2397,27 @@
         return;
       }
 
-      // Ensure self is always fresh in member list
+      // Top YPT live banner
+      const curTag = getTag(settings.selectedTagId);
+      const isMyStudying = active.running && (active.mode === 'stopwatch' || active.mode === 'timer' || active.phase === 'focus');
+      document.getElementById('ypt-now-status').textContent = isMyStudying ? `FOCUSING • ${curTag.name.toUpperCase()}` : 'READY TO FOCUS';
+      document.getElementById('ypt-now-tag').textContent = `Today: ${formatDurationHM(getMyTodaySec())} • ${getMyTodayPages()}p`;
+      document.getElementById('ypt-now-timer').textContent = isMyStudying ? formatTimerText(getElapsedSec()) : formatTimerText(Math.max(0, active.targetSec - getElapsedSec()));
+      document.getElementById('btn-ypt-quick-toggle').textContent = active.running ? '❚❚' : '▶';
+
+      // Multi-group pills
+      const joinedEl = document.getElementById('ypt-joined-rooms');
+      if (joinedEl && roomState.joinedRooms.length > 1) {
+        joinedEl.innerHTML = roomState.joinedRooms.map((rc) =>
+          `<button type="button" class="filter-chip ${rc === roomState.roomCode ? 'active' : ''}" data-switch-rc="${escapeHtml(rc)}">${escapeHtml(rc)}</button>`
+        ).join('');
+        joinedEl.querySelectorAll('[data-switch-rc]').forEach((btn) => btn.addEventListener('click', () => {
+          roomState.roomCode = btn.dataset.switchRc;
+          roomState.roomName = `Room ${roomState.roomCode}`;
+          saveRoom(); syncRoomPresence(true); renderRoomsView();
+        }));
+      } else if (joinedEl) joinedEl.innerHTML = '';
+
       roomState.members = roomState.members || {};
       roomState.members[roomState.userId] = buildMyMemberPayload();
 
@@ -2193,7 +2430,7 @@
         const isMe = m.userId === roomState.userId;
         const sameDay = m.todayKey === todayKey;
         const baseSec = sameDay ? (m.todaySec || 0) : 0;
-        // Live ticking session calculation for online studying members
+        const basePages = sameDay ? (parseInt(m.todayPages, 10) || 0) : 0;
         const isFresh = isMe || (now - (m.lastSeen || 0) < 4 * 3600000);
         const liveRunning = Boolean(m.isStudying && m.liveStartedAt && isFresh);
         const liveSessionSec = liveRunning ? Math.max(0, Math.floor((now - m.liveStartedAt) / 1000)) : 0;
@@ -2204,11 +2441,11 @@
           isOnline,
           liveRunning,
           liveSessionSec,
-          displayTotalSec: baseSec + liveSessionSec
+          displayTotalSec: baseSec + liveSessionSec,
+          displayPages: basePages
         };
       });
 
-      // Rank by highest total study time today
       membersArr.sort((a, b) => b.displayTotalSec - a.displayTotalSec);
 
       const studyingCnt = membersArr.filter((m) => m.liveRunning).length;
@@ -2218,35 +2455,20 @@
 
       const listEl = document.getElementById('room-member-list');
       listEl.innerHTML = membersArr.map((m, idx) => {
-        const initial = escapeHtml((m.name || 'S').trim().charAt(0).toUpperCase());
-        const badgeCls = m.liveRunning ? 'member-online-badge live' : (m.isOnline ? 'member-online-badge idle-on' : 'member-online-badge');
-        const statusHtml = m.liveRunning
-          ? `<div class="member-sub live-txt"><span class="tag-dot" style="background:${m.tagColor || '#22c55e'}; width:7px; height:7px;"></span>Studying ${escapeHtml(m.activeTag || 'Study')}</div>`
-          : `<div class="member-sub">${m.isOnline ? 'Online • Resting' : 'Offline'}</div>`;
-        const liveTimerHtml = m.liveRunning
-          ? `<div class="member-live-sub">● ${formatTimerText(m.liveSessionSec)}</div>`
-          : '';
+        const g = inferGender(m.name, m.gender);
+        const deskSvg = renderDeskSvg(g, m.liveRunning, m.tagColor);
+        const liveText = m.liveRunning ? `● ${formatTimerText(m.liveSessionSec)}` : (m.isOnline ? 'Resting' : 'Offline');
+        const pagesText = m.displayPages > 0 ? `📖 ${m.displayPages}p` : '📖 0p';
 
         return `
-          <div class="member-card ${m.liveRunning ? 'studying' : ''}">
-            <div class="member-left">
-              <div class="member-avatar">
-                ${initial}
-                <span class="${badgeCls}"></span>
-              </div>
-              <div class="member-info">
-                <div class="member-name">
-                  <span style="color:var(--text-muted); font-size:12px;">#${idx + 1}</span>
-                  <span>${escapeHtml(m.name || 'Student')}</span>
-                  ${m.isMe ? '<span class="you-tag">YOU</span>' : ''}
-                </div>
-                ${statusHtml}
-              </div>
-            </div>
-            <div class="member-time">
-              <div class="member-total">${formatDurationHM(m.displayTotalSec)}</div>
-              ${liveTimerHtml}
-            </div>
+          <div class="ypt-tile ${m.liveRunning ? 'studying' : ''}">
+            <span class="ypt-rank-pill">#${idx + 1}</span>
+            ${m.isMe ? '<span class="ypt-you-pill">YOU</span>' : ''}
+            ${deskSvg}
+            <div class="ypt-name">${escapeHtml(m.name || 'Student')}</div>
+            <div class="ypt-total">${formatDurationHM(m.displayTotalSec)}</div>
+            <div class="ypt-live" style="${m.liveRunning ? '' : 'color:var(--text-muted); font-weight:600;'}">${liveText}</div>
+            <div class="ypt-pages">${pagesText}</div>
           </div>`;
       }).join('');
     }
@@ -2817,11 +3039,12 @@
             const t = getTag(s.tagId);
             const timeRange = `${formatClock(s.startTime)} – ${formatClock(s.endTime || (s.startTime + s.durationSec * 1000))}`;
             const qBadge = s.quality ? `<span class="qual-badge qual-${s.quality}">${QUAL_LABELS[s.quality]}</span>` : '';
+            const pBadge = (parseInt(s.pages, 10) > 0) ? `<span class="pages-badge">📖 ${parseInt(s.pages, 10)}p</span>` : '';
             html += `<div class="session-card" data-sid="${s.id}">
               <div class="session-left"><div class="session-stripe" style="background:${t.color}"></div>
                 <div class="session-info">
                   <div class="session-tag" style="color:${t.color};">${escapeHtml(t.name)}</div>
-                  <div class="session-meta"><span>${timeRange}</span><span class="mode-badge">${escapeHtml(s.mode)}</span>${qBadge}</div>
+                  <div class="session-meta"><span>${timeRange}</span><span class="mode-badge">${escapeHtml(s.mode)}</span>${qBadge}${pBadge}</div>
                   ${s.note ? `<div class="session-meta" style="color:var(--text);">${escapeHtml(s.note)}</div>` : ''}
                 </div>
               </div>
@@ -3044,6 +3267,7 @@
         document.getElementById('edit-session-date').value = getLocalDayKey(d);
         document.getElementById('edit-session-time').value = `${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
         document.getElementById('edit-session-note').value = s.note || '';
+        document.getElementById('edit-session-pages').value = s.pages || '';
         editingQuality = s.quality || 0; delBtn.style.display = 'block'; splitBtn.style.display = mins >= 2 ? 'block' : 'none';
         if (mins >= 2) {
           document.getElementById('split-part1-mins').max = mins - 1; document.getElementById('split-part1-mins').value = Math.floor(mins / 2);
@@ -3058,6 +3282,7 @@
         document.getElementById('edit-session-date').value = isPastDay ? getLocalDayKey(periodAnchor) : getLocalDayKey(now);
         document.getElementById('edit-session-time').value = isPastDay ? '12:00' : `${pad2(now.getHours())}:${pad2(now.getMinutes())}`;
         document.getElementById('edit-session-note').value = '';
+        document.getElementById('edit-session-pages').value = '';
         editingQuality = 0; delBtn.style.display = 'none'; splitBtn.style.display = 'none';
       }
       renderEditQualityButtons(); updateEditShamsiPreview(); openModal('modal-session');
@@ -3090,11 +3315,12 @@
       const [hh, mm] = (document.getElementById('edit-session-time').value || '12:00').split(':').map(Number);
       const startTs = new Date(y, m - 1, d, hh, mm, 0, 0).getTime(), durationSec = mins * 60;
       const note = document.getElementById('edit-session-note').value.trim();
+      const pagesVal = Math.max(0, Math.min(999, parseInt(document.getElementById('edit-session-pages').value, 10) || 0));
       if (editingSessionId) {
         const s = sessions.find((x) => x.id === editingSessionId);
-        if (s) { s.tagId = tagId; s.startTime = startTs; s.endTime = startTs + durationSec * 1000; s.durationSec = durationSec; s.quality = editingQuality; s.note = note; s.updatedAt = Date.now(); }
+        if (s) { s.tagId = tagId; s.startTime = startTs; s.endTime = startTs + durationSec * 1000; s.durationSec = durationSec; s.quality = editingQuality; s.pages = pagesVal; s.note = note; s.updatedAt = Date.now(); }
       } else {
-        sessions.push({ id: 's_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6), tagId, mode: 'manual', startTime: startTs, endTime: startTs + durationSec * 1000, durationSec, quality: editingQuality, note, updatedAt: Date.now() });
+        sessions.push({ id: 's_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6), tagId, mode: 'manual', startTime: startTs, endTime: startTs + durationSec * 1000, durationSec, quality: editingQuality, pages: pagesVal, note, updatedAt: Date.now() });
       }
       saveSessions(); closeModal('modal-session'); renderAllCurrent(); showToast(editingSessionId ? 'Session updated' : 'Session added');
     });
@@ -3132,7 +3358,7 @@
       const a = document.createElement('a'); a.href = url; a.download = filename; document.body.appendChild(a); a.click(); a.remove();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
     }
-    const buildBackupPayload = () => JSON.stringify({ app: 'Studydoro', version: 4.4, exportedAt: Date.now(), settings, tags, sessions }, null, 2);
+    const buildBackupPayload = () => JSON.stringify({ app: 'Studydoro', version: 4.5, exportedAt: Date.now(), settings, tags, sessions }, null, 2);
 
     async function shareOrDownloadBackup() {
       const filename = `studydoro-backup-${getLocalDayKey(new Date())}.json`, content = buildBackupPayload();
@@ -3606,6 +3832,55 @@
       if (roomState.roomCode) syncRoomPresence(false);
       if (accountState.username && accountState.dirty && navigator.onLine) syncCloudAccount(false);
     }, 15000);
+
+
+    document.querySelectorAll('#room-gender-picker .gender-btn').forEach((btn) =>
+      btn.addEventListener('click', () => {
+        roomState.gender = btn.dataset.g;
+        saveRoom();
+        renderRoomsView();
+        haptic(6);
+      })
+    );
+
+    document.getElementById('btn-ypt-quick-toggle').addEventListener('click', () => togglePlayPause());
+
+    document.getElementById('btn-ypt-add-group').addEventListener('click', () => {
+      const code = prompt('کد دعوت گروه جدید را وارد کن (مثلاً STD-1234):');
+      if (!code) return;
+      const clean = code.trim().toUpperCase().replace(/[^A-Z0-9-]/g, '');
+      if (clean.length < 3) return;
+      if (!roomState.joinedRooms.includes(clean)) roomState.joinedRooms.push(clean);
+      roomState.roomCode = clean;
+      roomState.roomName = `Room ${clean}`;
+      saveRoom();
+      syncRoomPresence(true);
+      renderRoomsView();
+      showToast(`Switched to ${clean}`);
+    });
+
+    document.querySelectorAll('[data-add-pg]').forEach((b) =>
+      b.addEventListener('click', () => {
+        const inp = document.getElementById('pages-popup-input');
+        inp.value = String((parseInt(inp.value, 10) || 0) + parseInt(b.dataset.addPg, 10));
+        haptic(5);
+      })
+    );
+    document.getElementById('btn-pages-popup-save').addEventListener('click', () => {
+      if (!pagesPopupTargetId) return;
+      savePagesForSession(pagesPopupTargetId, document.getElementById('pages-popup-input').value);
+    });
+    document.getElementById('pages-popup-input').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && pagesPopupTargetId) {
+        savePagesForSession(pagesPopupTargetId, document.getElementById('pages-popup-input').value);
+      }
+    });
+
+    window.addEventListener('pageshow', () => {
+      renderAllCurrent();
+      if (roomState.roomCode) syncRoomPresence(true);
+      if (accountState.username) syncCloudAccount(false);
+    });
 
     if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
 
