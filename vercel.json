@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/db/:path*",
+      "destination": "https://studydoro-5be46-default-rtdb.asia-southeast1.firebasedatabase.app/:path*"
+    }
+  ]
+}
