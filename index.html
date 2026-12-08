@@ -9,6 +9,7 @@
   <title>Studydoro</title>
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
   <style>
     :root {
       --bg: #090a0e; --surface: #12151e; --surface-2: #1b1f2c; --border: #252a39;
@@ -92,7 +93,7 @@
     .pages-badge { font-size: 9.5px; padding: 1px 6px; border-radius: 5px; background: color-mix(in srgb, var(--ring-color) 15%, var(--surface-2)); color: var(--ring-color); font-weight: 700; font-variant-numeric: tabular-nums; }
 
     .pages-popup {
-      position: fixed; left: 50%; bottom: calc(env(safe-area-inset-bottom, 12px) + 132px);
+      position: fixed; left: 50%; bottom: calc(env(safe-area-inset-bottom, 12px) + 154px);
       transform: translateX(-50%) translateY(24px); opacity: 0; pointer-events: none;
       background: var(--surface); border: 1px solid color-mix(in srgb, var(--ring-color) 45%, var(--border));
       color: var(--text); padding: 11px 13px; border-radius: 18px; box-shadow: var(--shadow);
@@ -1242,7 +1243,7 @@
           </div>
         </div>
 
-        <div class="version-footer">Studydoro v4.7 • Dual Goals, Member Profiles & Desk Icons</div>
+        <div class="version-footer">Studydoro v4.8 • Smart Sync, Sub-Tag Rollups & Android Alerts</div>
       </div>
     </div>
   </div>
@@ -1655,6 +1656,10 @@
     function escapeHtml(s) {
       return String(s).replace(/[&<>"']/g, (c) => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
     }
+    function safeColor(c, fb = '#ff6b1a') {
+      const s = String(c || '').trim();
+      return /^#[0-9a-fA-F]{3,8}$/.test(s) ? s : fb;
+    }
 
     /* ==================== 2. DUAL STORAGE & CLOUD STATE ==================== */
     // Supabase Cloud Backend (No-VPN Direct Connection)
@@ -1784,9 +1789,14 @@
       }
       return t.name;
     }
+    function getTagAndChildIds(tagId) {
+      const set = new Set([tagId]);
+      tags.forEach((x) => { if (x.parentId === tagId) set.add(x.id); });
+      return set;
+    }
     function getTagGroupSec(tagId, list) {
-      const childIds = new Set(tags.filter((x) => x.parentId === tagId).map((x) => x.id));
-      return list.filter((s) => s.tagId === tagId || childIds.has(s.tagId)).reduce((a, s) => a + s.durationSec, 0);
+      const ids = getTagAndChildIds(tagId);
+      return list.filter((s) => ids.has(s.tagId)).reduce((a, s) => a + s.durationSec, 0);
     }
 
     const getStudyNowDate = () => new Date(Date.now() - (settings.dayStartHour || 0) * 3600000);
@@ -1808,7 +1818,15 @@
     function sendBackgroundAlert(title, body) {
       if (!('Notification' in window) || Notification.permission !== 'granted') return;
       if (!document.hidden) return;
-      try { new Notification(title, { body, icon: './icon.svg', tag: 'studydoro-alert' }); } catch {}
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.ready
+          .then((reg) => reg.showNotification(title, { body, icon: './icon-192.png', badge: './icon-192.png', tag: 'studydoro-alert' }))
+          .catch(() => {
+            try { new Notification(title, { body, icon: './icon-192.png', tag: 'studydoro-alert' }); } catch {}
+          });
+      } else {
+        try { new Notification(title, { body, icon: './icon-192.png', tag: 'studydoro-alert' }); } catch {}
+      }
     }
 
     let pagesPopupTimer = null, pagesPopupRaf = null, pagesPopupTargetId = null;
@@ -1848,6 +1866,16 @@
         }
       }
       pagesPopupRaf = requestAnimationFrame(tickRing);
+    }
+
+    function pausePagesPopupAutoClose() {
+      clearTimeout(pagesPopupTimer);
+      cancelAnimationFrame(pagesPopupRaf);
+      const ring = document.getElementById('pages-ring-circle');
+      if (ring) {
+        ring.style.strokeDashoffset = '0';
+        ring.style.opacity = '1';
+      }
     }
 
     function closePagesPopupImmediate() {
@@ -2039,7 +2067,7 @@
         if (sinceEnd < active.targetSec) { active.running = true; active.startedAt = endTs; active.sessionStartTs = endTs; }
       }
       saveActive();
-      if (logged) { sendBackgroundAlert('Studydoro', `Completed ${formatDuration(logged.durationSec)} (${getTag(logged.tagId).name})`); showToast(`Saved ${formatDuration(logged.durationSec)} to ${getTag(logged.tagId).name}`, { loggedId: logged.id }); openPagesPopup(logged.id); }
+      if (logged) { sendBackgroundAlert('Studydoro', `Completed ${formatDuration(logged.durationSec)} (${getTag(logged.tagId).name})`); showToast(`Saved ${formatDuration(logged.durationSec)} to ${getTag(logged.tagId).name}`, { loggedId: logged.id }); openPagesPopup(logged.id); } else if (!wasFocus && completedNaturally) { sendBackgroundAlert('Studydoro', 'Break finished — ready for your next focus session!'); }
     }
 
     function stepBackPomodoroPhase() {
@@ -2403,13 +2431,23 @@
         document.querySelectorAll('#timer-presets .preset-chip').forEach((c) => c.classList.toggle('current', parseInt(c.dataset.min, 10) === curMin));
       }
 
-      document.getElementById('btn-play-pause').innerHTML = active.running
-        ? '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>'
-        : '<svg viewBox="0 0 24 24" fill="currentColor" style="margin-left:3px;"><polygon points="6 4 20 12 6 20 6 4"/></svg>';
+      const playBtnEl = document.getElementById('btn-play-pause');
+      const playKey = active.running ? 'pause' : 'play';
+      if (playBtnEl.dataset.iconState !== playKey) {
+        playBtnEl.dataset.iconState = playKey;
+        playBtnEl.innerHTML = active.running
+          ? '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>'
+          : '<svg viewBox="0 0 24 24" fill="currentColor" style="margin-left:3px;"><polygon points="6 4 20 12 6 20 6 4"/></svg>';
+      }
 
-      document.getElementById('btn-finish').innerHTML = (active.mode === 'pomodoro' && !overtime)
-        ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19"/></svg>'
-        : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
+      const finBtnEl = document.getElementById('btn-finish');
+      const finKey = (active.mode === 'pomodoro' && !overtime) ? 'next' : 'done';
+      if (finBtnEl.dataset.iconState !== finKey) {
+        finBtnEl.dataset.iconState = finKey;
+        finBtnEl.innerHTML = finKey === 'next'
+          ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19"/></svg>'
+          : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
+      }
 
       document.getElementById('sub-controls').style.visibility = active.mode === 'pomodoro' ? 'visible' : 'hidden';
       const bBtn = document.getElementById('btn-streak-bonus');
@@ -2431,13 +2469,18 @@
     function inferGender(name, pref) {
       if (pref === 'girl' || pref === 'boy') return pref;
       const clean = String(name || '').trim().toLowerCase();
-      const femaleHints = ['sara', 'zahra', 'fatemeh', 'maryam', 'nazanin', 'parisa', 'mahsa', 'tara', 'hana', 'helia', 'dorsa', 'kimia', 'mahtab', 'سارا', 'زهرا', 'فاطمه', 'مریم', 'نازنین', 'مهسا', 'تارا', 'هانا'];
-      if (femaleHints.some((h) => clean.includes(h)) || clean.endsWith('a') || clean.endsWith('h')) return 'girl';
+      const femaleHints = [
+        'sara', 'zahra', 'fatemeh', 'maryam', 'nazanin', 'parisa', 'mahsa', 'tara',
+        'hana', 'helia', 'dorsa', 'kimia', 'mahtab', 'negar', 'niloofar', 'elham',
+        'shirin', 'leila', 'sanaz', 'bahar', 'setareh', 'yasaman', 'reyhaneh', 'zeinab',
+        'سارا', 'زهرا', 'فاطمه', 'مریم', 'نازنین', 'مهسا', 'تارا', 'هانا', 'نگار', 'نیلوفر', 'الهام', 'لیلا', 'بهار', 'ستاره'
+      ];
+      if (femaleHints.some((h) => clean === h || clean.startsWith(h + ' '))) return 'girl';
       return 'boy';
     }
 
     function renderDeskSvg(gender, isStudying, accentColor) {
-      const c = isStudying ? (accentColor || '#a855f7') : '#94a3b8';
+      const c = isStudying ? safeColor(accentColor, '#a855f7') : '#94a3b8';
       const op = isStudying ? '1' : '0.82';
       const deskBase = `
         <line x1="6" y1="28" x2="38" y2="28" stroke="${c}" stroke-width="2" stroke-linecap="round"/>
@@ -2626,10 +2669,15 @@
 
       // Top YPT live banner
       const curTag = getTag(settings.selectedTagId);
+      const elapsedNow = getElapsedSec();
       const isMyStudying = active.running && (active.mode === 'stopwatch' || active.mode === 'timer' || active.phase === 'focus');
-      document.getElementById('ypt-now-status').textContent = isMyStudying ? `FOCUSING • ${curTag.name.toUpperCase()}` : 'READY TO FOCUS';
+      document.getElementById('ypt-now-status').textContent = isMyStudying
+        ? `FOCUSING • ${getTagFullLabel(curTag).toUpperCase()}`
+        : (elapsedNow > 0 ? 'PAUSED' : 'READY TO FOCUS');
       document.getElementById('ypt-now-tag').textContent = `Today: ${formatDurationHMS(getMyTodaySec())} • ${getMyTodayPages()}p`;
-      document.getElementById('ypt-now-timer').textContent = isMyStudying ? formatTimerText(getElapsedSec()) : formatTimerText(Math.max(0, active.targetSec - getElapsedSec()));
+      document.getElementById('ypt-now-timer').textContent = active.mode === 'stopwatch'
+        ? formatTimerText(elapsedNow)
+        : formatTimerText(Math.max(0, active.targetSec - elapsedNow));
       document.getElementById('btn-ypt-quick-toggle').textContent = active.running ? '❚❚' : '▶';
 
       // Multi-group pills
@@ -2662,7 +2710,7 @@
         const sameDay = m.todayKey === todayKey;
         const baseSec = sameDay ? (m.todaySec || 0) : 0;
         const basePages = sameDay ? (parseInt(m.todayPages, 10) || 0) : 0;
-        const isFresh = isMe || (now - (m.lastSeen || 0) < 4 * 3600000);
+        const isFresh = isMe || (now - (m.lastSeen || 0) < 3 * 60000);
         const liveRunning = Boolean(m.isStudying && m.liveStartedAt && isFresh);
         const liveSessionSec = liveRunning ? Math.max(0, Math.floor((now - m.liveStartedAt) / 1000)) : 0;
         const isOnline = isMe ? navigator.onLine : (now - (m.lastSeen || 0) < 120000);
@@ -2719,7 +2767,7 @@
       const curWeekKey = getLocalDayKey(getPeriodBounds('week', getStudyNowDate(), settings.calendar).baseStart);
       const isMe = m.userId === roomState.userId;
       const sameDay = m.todayKey === todayKey;
-      const isFresh = isMe || (now - (m.lastSeen || 0) < 4 * 3600000);
+      const isFresh = isMe || (now - (m.lastSeen || 0) < 3 * 60000);
       const liveRunning = Boolean(m.isStudying && m.liveStartedAt && isFresh);
       const liveSec = liveRunning ? Math.max(0, Math.floor((now - m.liveStartedAt) / 1000)) : 0;
 
@@ -2799,15 +2847,38 @@
       showToast('Cloud URL cleared');
     });
 
+    async function verifyRoomExists(code) {
+      const base = getActiveCloudUrl();
+      if (!base || !navigator.onLine) return true;
+      try {
+        const res = await fetch(`${base}/rest/v1/rooms?room_code=eq.${encodeURIComponent(code)}&select=room_code,name`, { headers: sbHeaders() });
+        if (!res.ok) return true;
+        const rows = await res.json();
+        return Array.isArray(rows) && rows.length > 0 ? (rows[0].name || `Room ${code}`) : false;
+      } catch {
+        return true;
+      }
+    }
+
     document.getElementById('btn-join-room').addEventListener('click', async () => {
       const name = document.getElementById('room-user-name').value.trim();
       const code = document.getElementById('room-join-code').value.trim().toUpperCase().replace(/[^A-Z0-9-]/g, '');
       if (!name) { alert('Please enter your display name first.'); return; }
       if (!code || code.length < 3) { alert('Please enter a valid room invite code.'); return; }
 
+      const btn = document.getElementById('btn-join-room');
+      btn.disabled = true;
+      const roomTitle = await verifyRoomExists(code);
+      btn.disabled = false;
+      if (roomTitle === false) {
+        alert(`Room code "${code}" was not found. Check the invite code or create a new room.`);
+        return;
+      }
+
       roomState.userName = name;
       roomState.roomCode = code;
-      roomState.roomName = `Room ${code}`;
+      roomState.roomName = typeof roomTitle === 'string' ? roomTitle : `Room ${code}`;
+      if (!roomState.joinedRooms.includes(code)) roomState.joinedRooms.push(code);
       saveRoom();
       await syncRoomPresence(true);
       renderRoomsView();
@@ -2849,11 +2920,22 @@
 
     document.getElementById('btn-leave-room').addEventListener('click', () => {
       if (!confirm('Leave this study room? Your personal study logs will remain safe.')) return;
-      roomState.roomCode = '';
-      roomState.roomName = '';
-      roomState.members = {};
-      saveRoom();
+      const leftCode = roomState.roomCode;
+      roomState.joinedRooms = (roomState.joinedRooms || []).filter((rc) => rc !== leftCode);
+      if (roomState.joinedRooms.length > 0) {
+        roomState.roomCode = roomState.joinedRooms[0];
+        roomState.roomName = `Room ${roomState.roomCode}`;
+        roomState.members = {};
+        saveRoom();
+        syncRoomPresence(true);
+      } else {
+        roomState.roomCode = '';
+        roomState.roomName = '';
+        roomState.members = {};
+        saveRoom();
+      }
       renderRoomsView();
+      showToast(`Left ${leftCode}`);
     });
 
     document.getElementById('btn-sync-room-now').addEventListener('click', () => {
@@ -3009,7 +3091,7 @@
         }
         periodSessions.forEach((s) => { const b = buckets.find((x) => x.key === getStudyDayKey(s.startTime)); if (b) b.sec += s.durationSec; });
       } else if (statsPeriod === 'month') {
-        const totalDays = Math.round((bounds.baseEnd - bounds.baseStart) / 86400000) + 1;
+        const totalDays = Math.round((bounds.baseEnd - bounds.baseStart) / 86400000);
         for (let i = 0; i < totalDays; i++) {
           const d = new Date(bounds.baseStart); d.setDate(bounds.baseStart.getDate() + i);
           const num = i + 1;
@@ -3067,9 +3149,9 @@
 
       const W = 340, H = 158, padL = 34, padR = 10, padT = 14, padB = 24;
       const plotW = W - padL - padR, plotH = H - padT - padB;
-      const useHours = rawMax >= 3600;
-      const niceMax = useHours ? Math.ceil(rawMax / 3600) * 3600 : Math.ceil(rawMax / 600) * 600;
-      const maxVal = Math.max(600, niceMax);
+      const useHours = rawMax >= 10800; // Use whole hours only at >= 3h so 3 steps never repeat 0h/1h
+      const niceMax = useHours ? Math.ceil(rawMax / 10800) * 10800 : Math.ceil(rawMax / 900) * 900;
+      const maxVal = Math.max(900, niceMax);
       const accent = getEffectiveRingHex();
 
       let svg = `<svg class="line-chart-svg" viewBox="0 0 ${W} ${H}">
@@ -3174,7 +3256,7 @@
 
       const dayTotals = new Map(), dayCounts = new Map();
       sessions.forEach((s) => {
-        if (heatmapTagFilter !== 'all' && s.tagId !== heatmapTagFilter) return;
+        if (heatmapTagFilter !== 'all' && !getTagAndChildIds(heatmapTagFilter).has(s.tagId)) return;
         const k = getStudyDayKey(s.startTime);
         dayTotals.set(k, (dayTotals.get(k) || 0) + s.durationSec);
         dayCounts.set(k, (dayCounts.get(k) || 0) + 1);
@@ -3353,7 +3435,7 @@
 
       const q = logsSearchQuery.trim().toLowerCase();
       const filtered = baseLogs.filter((s) => {
-        if (historyTagFilter !== 'all' && s.tagId !== historyTagFilter) return false;
+        if (historyTagFilter !== 'all' && !getTagAndChildIds(historyTagFilter).has(s.tagId)) return false;
         if (q && !getTag(s.tagId).name.toLowerCase().includes(q) && !(s.note || '').toLowerCase().includes(q)) return false;
         return true;
       });
@@ -3581,10 +3663,10 @@
       const parentId = document.getElementById('new-tag-parent') ? document.getElementById('new-tag-parent').value : '';
       if (editingTagId) {
         const t = tags.find((x) => x.id === editingTagId);
-        if (t) { t.name = name; t.color = selectedNewColor; t.parentId = parentId === t.id ? '' : parentId; }
+        if (t) { t.name = name; t.color = safeColor(selectedNewColor); t.parentId = parentId === t.id ? '' : parentId; t.updatedAt = Date.now(); }
         saveTags(); renderAllCurrent(); closeModal('modal-tags'); showToast(`Tag "${name}" updated`);
       } else {
-        const newTag = { id: 'tag_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5), name, color: selectedNewColor, parentId };
+        const newTag = { id: 'tag_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5), name, color: safeColor(selectedNewColor), parentId, updatedAt: Date.now() };
         tags.push(newTag); settings.selectedTagId = newTag.id;
         saveTags(); saveSettings(); renderAllCurrent(); closeModal('modal-tags'); showToast(`Tag "${name}" created`);
       }
@@ -3716,7 +3798,7 @@
       const a = document.createElement('a'); a.href = url; a.download = filename; document.body.appendChild(a); a.click(); a.remove();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
     }
-    const buildBackupPayload = () => JSON.stringify({ app: 'Studydoro', version: 4.7, exportedAt: Date.now(), settings, tags, sessions }, null, 2);
+    const buildBackupPayload = () => JSON.stringify({ app: 'Studydoro', version: 4.8, exportedAt: Date.now(), settings, tags, sessions }, null, 2);
 
     async function shareOrDownloadBackup() {
       const filename = `studydoro-backup-${getLocalDayKey(new Date())}.json`, content = buildBackupPayload();
@@ -3752,8 +3834,9 @@
 
       const logRows = list.length ? list.map((s) => {
         const d = new Date(s.startTime), end = new Date(s.endTime || (s.startTime + s.durationSec * 1000));
-        return `<tr><td>${formatDate(d, calMode)}</td><td>${formatClock(d.getTime())} – ${formatClock(end.getTime())}</td><td>${escapeHtml(getTag(s.tagId).name)}</td><td>${escapeHtml(s.mode)}</td><td>${QUAL_LABELS[s.quality || 0] || '—'}</td><td>${formatDuration(s.durationSec)}</td><td>${escapeHtml(s.note || '')}</td></tr>`;
-      }).join('') : '<tr><td colspan="7">No sessions logged</td></tr>';
+        const pg = parseInt(s.pages, 10) || 0;
+        return `<tr><td>${formatDate(d, calMode)}</td><td>${formatClock(d.getTime())} – ${formatClock(end.getTime())}</td><td>${escapeHtml(getTagFullLabel(getTag(s.tagId)))}</td><td>${escapeHtml(s.mode)}</td><td>${QUAL_LABELS[s.quality || 0] || '—'}</td><td>${formatDuration(s.durationSec)}</td><td>${pg > 0 ? pg + 'p' : '—'}</td><td>${escapeHtml(s.note || '')}</td></tr>`;
+      }).join('') : '<tr><td colspan="8">No sessions logged</td></tr>';
 
       const now = new Date();
       document.getElementById('print-report').innerHTML = `
@@ -3768,16 +3851,16 @@
         <div class="pr-h2">Breakdown by Tag</div>
         <table class="pr-table"><thead><tr><th>Tag</th><th>Sessions</th><th>Total Time</th><th>Share</th></tr></thead><tbody>${tagRows}</tbody></table>
         <div class="pr-h2">Detailed Session Log</div>
-        <table class="pr-table"><thead><tr><th>Date</th><th>Time</th><th>Tag</th><th>Mode</th><th>Quality</th><th>Duration</th><th>Note</th></tr></thead><tbody>${logRows}</tbody></table>`;
+        <table class="pr-table"><thead><tr><th>Date</th><th>Time</th><th>Tag</th><th>Mode</th><th>Quality</th><th>Duration</th><th>Pages</th><th>Note</th></tr></thead><tbody>${logRows}</tbody></table>`;
       closeModal('modal-export'); setTimeout(() => window.print(), 180);
     });
 
     document.getElementById('btn-export-csv').addEventListener('click', () => {
-      const rows = [['Date (Gregorian)', 'Date (Shamsi)', 'Start', 'End', 'Duration (min)', 'Tag', 'Mode', 'Quality', 'Note']];
+      const rows = [['Date (Gregorian)', 'Date (Shamsi)', 'Start', 'End', 'Duration (min)', 'Pages', 'Tag', 'Mode', 'Quality', 'Note']];
       [...sessions].sort((a, b) => a.startTime - b.startTime).forEach((s) => {
         const d = new Date(s.startTime), end = new Date(s.endTime || (s.startTime + s.durationSec * 1000));
         const esc = (v) => `"${String(v).replace(/"/g, '""')}"`;
-        rows.push([getLocalDayKey(d), formatDate(d, 'shamsi'), formatClock(d.getTime()), formatClock(end.getTime()), (s.durationSec / 60).toFixed(1), esc(getTag(s.tagId).name), s.mode, QUAL_LABELS[s.quality || 0] || '', esc(s.note || '')]);
+        rows.push([getLocalDayKey(d), formatDate(d, 'shamsi'), formatClock(d.getTime()), formatClock(end.getTime()), (s.durationSec / 60).toFixed(1), parseInt(s.pages, 10) || 0, esc(getTagFullLabel(getTag(s.tagId))), s.mode, QUAL_LABELS[s.quality || 0] || '', esc(s.note || '')]);
       });
       downloadFile('\uFEFF' + rows.map((r) => r.join(',')).join('\n'), `studydoro-export-${getLocalDayKey(new Date())}.csv`, 'text/csv;charset=utf-8;');
       closeModal('modal-export'); showToast('CSV exported');
@@ -3876,10 +3959,18 @@
       accountState.deletedTagIds = [...mergedDelTags].slice(-200);
 
       const tagMap = new Map();
-      if (Array.isArray(cloudData.tags)) cloudData.tags.forEach((t) => { if (t && t.id && !mergedDelTags.has(t.id)) tagMap.set(t.id, t); });
-      tags.forEach((t) => { if (t && t.id && !mergedDelTags.has(t.id) && !tagMap.has(t.id)) tagMap.set(t.id, t); });
+      const ingestTag = (t) => {
+        if (!t || !t.id || mergedDelTags.has(t.id)) return;
+        const cleanT = { ...t, color: safeColor(t.color, '#ff6b1a') };
+        const prev = tagMap.get(cleanT.id);
+        if (!prev || (cleanT.updatedAt || 0) >= (prev.updatedAt || 0)) {
+          tagMap.set(cleanT.id, cleanT);
+        }
+      };
+      if (Array.isArray(cloudData.tags)) cloudData.tags.forEach(ingestTag);
+      tags.forEach(ingestTag);
       if (tagMap.size > 0) tags = [...tagMap.values()];
-      else if (tags.length === 0) tags = [{ id: 'tag_custom_1', name: 'General', color: '#ff6b1a' }];
+      else if (tags.length === 0) tags = [{ id: 'tag_custom_1', name: 'General', color: '#ff6b1a', updatedAt: Date.now() }];
 
       // Merge sessions by ID (prefer newer updatedAt, respect deletedIds)
       const sessMap = new Map();
@@ -4060,7 +4151,7 @@
     document.getElementById('btn-acc-sync-now').addEventListener('click', () => { haptic(8); syncCloudAccount(true); });
     document.getElementById('btn-acc-logout').addEventListener('click', () => {
       if (!confirm('Sign out of your cloud account? Your local data on this phone will stay intact.')) return;
-      accountState = { username: '', passHash: '', lastSyncAt: 0, dirty: false, deletedIds: [] };
+      accountState = { username: '', passHash: '', lastSyncAt: 0, dirty: false, deletedIds: [], deletedTagIds: [] };
       accSyncStatus = 'idle';
       saveAccount();
       updateAccountUI();
@@ -4235,8 +4326,11 @@
       showToast(`Switched to ${clean}`);
     });
 
+    document.getElementById('pages-popup-input').addEventListener('focus', pausePagesPopupAutoClose);
+    document.getElementById('pages-popup-input').addEventListener('input', pausePagesPopupAutoClose);
     document.querySelectorAll('[data-add-pg]').forEach((b) =>
       b.addEventListener('click', () => {
+        pausePagesPopupAutoClose();
         const inp = document.getElementById('pages-popup-input');
         inp.value = String((parseInt(inp.value, 10) || 0) + parseInt(b.dataset.addPg, 10));
         haptic(5);
