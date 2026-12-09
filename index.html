@@ -2854,7 +2854,7 @@
         const res = await fetch(`${base}/rest/v1/rooms?room_code=eq.${encodeURIComponent(code)}&select=room_code,name`, { headers: sbHeaders() });
         if (!res.ok) return true;
         const rows = await res.json();
-        return Array.isArray(rows) && rows.length > 0 ? (rows[0].name || `Room ${code}`) : false;
+        return Array.isArray(rows) && rows.length > 0 ? (rows[0].name || `Room ${code}`) : 'unverified';
       } catch {
         return true;
       }
@@ -2870,14 +2870,9 @@
       btn.disabled = true;
       const roomTitle = await verifyRoomExists(code);
       btn.disabled = false;
-      if (roomTitle === false) {
-        alert(`Room code "${code}" was not found. Check the invite code or create a new room.`);
-        return;
-      }
-
       roomState.userName = name;
       roomState.roomCode = code;
-      roomState.roomName = typeof roomTitle === 'string' ? roomTitle : `Room ${code}`;
+      roomState.roomName = (typeof roomTitle === 'string' && roomTitle !== 'unverified') ? roomTitle : `Room ${code}`;
       if (!roomState.joinedRooms.includes(code)) roomState.joinedRooms.push(code);
       saveRoom();
       await syncRoomPresence(true);
@@ -4409,4 +4404,4 @@
   })();
   </script>
 </body>
-</html>
+  </html>
