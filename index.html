@@ -1253,7 +1253,7 @@
           </div>
         </div>
 
-        <div class="version-footer">Studydoro V5 • Completion Beep-Beep, Live Status Alert & Room Sync Fix</div>
+        <div class="version-footer">Studydoro V5.2 • Audio Unlock Beep-Beep, Real-Time Live Top Notification & Session Integrity</div>
       </div>
     </div>
   </div>
@@ -1372,7 +1372,7 @@
     </div>
   </div>
 
-  <!-- Cloud Sync Setup Modal (Firebase Realtime Database REST) -->
+  <!-- Cloud Sync Setup Modal -->
   <div class="modal-backdrop" id="modal-cloud">
     <div class="modal">
       <div class="modal-head">
@@ -1486,7 +1486,7 @@
       <div id="edit-shamsi-preview" style="font-size:12px; color:var(--text-muted); margin:-4px 0 12px;"></div>
       <div class="form-row">
         <div class="form-group"><label class="form-label">Pages Read (optional)</label><input type="number" class="form-input" id="edit-session-pages" min="0" max="2000" placeholder="0" /></div>
-        <div class="form-group"><label class="form-label">Note (optional)</label><input class="form-input" id="edit-session-note" placeholder="Topic, chapter, etc." maxlength="80" /></div>
+        <div class="form-group"><label class="form-label">Note (optional)</label><input type="input" class="form-input" id="edit-session-note" placeholder="Topic, chapter, etc." maxlength="80" /></div>
       </div>
 
       <div class="split-box" id="split-box">
@@ -1920,44 +1920,65 @@
       }
     }
 
-    function playCompletionBeepBeep() {
+    let sharedAudioCtx = null;
+    function unlockSharedAudio() {
       try {
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        if (!AudioCtx) return;
-        const ctx = new AudioCtx();
-        if (ctx.state === 'suspended') ctx.resume().catch(() => {});
-        const now = ctx.currentTime;
-        const notes = [
-          { start: 0.00, dur: 0.34, freq: 880 },
-          { start: 0.48, dur: 0.36, freq: 1046.5 }
-        ];
-        notes.forEach((n) => {
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-          osc.type = 'sine';
-          osc.frequency.setValueAtTime(n.freq, now + n.start);
-          gain.gain.setValueAtTime(0.0001, now + n.start);
-          gain.gain.exponentialRampToValueAtTime(0.22, now + n.start + 0.025);
-          gain.gain.exponentialRampToValueAtTime(0.0001, now + n.start + n.dur);
-          osc.connect(gain);
-          gain.connect(ctx.destination);
-          osc.start(now + n.start);
-          osc.stop(now + n.start + n.dur + 0.02);
-        });
-        setTimeout(() => { try { ctx.close(); } catch {} }, 1300);
+        if (!AudioCtx) return null;
+        if (!sharedAudioCtx) sharedAudioCtx = new AudioCtx();
+        if (sharedAudioCtx.state === 'suspended') sharedAudioCtx.resume().catch(() => {});
+        return sharedAudioCtx;
+      } catch {
+        return null;
+      }
+    }
+
+    function playCompletionBeepBeep() {
+      try {
+        const ctx = unlockSharedAudio();
+        if (!ctx) return;
+        const scheduleNotes = () => {
+          const now = ctx.currentTime + 0.02;
+          // ~1.0s crisp two-tone "beep-beep": beep 1 (0.00-0.36s), pause (0.14s), beep 2 (0.50-0.92s)
+          const notes = [
+            { start: 0.00, dur: 0.36, freq: 880 },
+            { start: 0.50, dur: 0.42, freq: 1046.5 }
+          ];
+          notes.forEach((n) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(n.freq, now + n.start);
+            gain.gain.setValueAtTime(0.0001, now + n.start);
+            gain.gain.exponentialRampToValueAtTime(0.32, now + n.start + 0.025);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + n.start + n.dur);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now + n.start);
+            osc.stop(now + n.start + n.dur + 0.02);
+          });
+        };
+        if (ctx.state === 'suspended') ctx.resume().then(scheduleNotes).catch(() => {});
+        else scheduleNotes();
       } catch {}
     }
 
+    let stickyNotifInFlight = false;
+    let stickyNotifPending = false;
     function updateStickyTopNotification() {
       if (!('Notification' in window) || Notification.permission !== 'granted') return;
       if (!('serviceWorker' in navigator)) return;
+      if (stickyNotifInFlight) {
+        stickyNotifPending = true;
+        return;
+      }
+      stickyNotifInFlight = true;
       const elapsed = getElapsedSec();
       const isIdle = !active.running && elapsed === 0;
-      navigator.serviceWorker.ready.then((reg) => {
+      navigator.serviceWorker.ready.then(async (reg) => {
         if (isIdle) {
-          reg.getNotifications({ tag: 'studydoro-top-live' }).then((list) => {
-            list.forEach((n) => n.close());
-          }).catch(() => {});
+          const list = await reg.getNotifications({ tag: 'studydoro-top-live' });
+          list.forEach((n) => n.close());
           return;
         }
         const tagObj = getTag(settings.selectedTagId);
@@ -1982,15 +2003,22 @@
           title = active.running ? `⏱ Stopwatch • ${formatTimerText(elapsed)}` : `⏸ Stopwatch Paused • ${formatTimerText(elapsed)}`;
           body = `${tagLabel} • Counting up`;
         }
-        reg.showNotification(title, {
+        await reg.showNotification(title, {
           body,
           icon: './icon-192.png',
           badge: './icon-192.png',
           tag: 'studydoro-top-live',
           renotify: false,
-          silent: true
-        }).catch(() => {});
-      }).catch(() => {});
+          silent: true,
+          requireInteraction: active.running
+        });
+      }).catch(() => {}).finally(() => {
+        stickyNotifInFlight = false;
+        if (stickyNotifPending) {
+          stickyNotifPending = false;
+          updateStickyTopNotification();
+        }
+      });
     }
 
     function sendBackgroundAlert(title, body) {
@@ -2310,7 +2338,7 @@
     }
 
     function togglePlayPause() {
-      haptic(14); requestAlertPermissionIfNeeded(); const now = Date.now();
+      haptic(14); unlockSharedAudio(); requestAlertPermissionIfNeeded(); const now = Date.now();
       if (active.running) { active.elapsedBeforePauseSec = getElapsedSec(now); active.running = false; active.startedAt = null; }
       else { if (!active.sessionStartTs) active.sessionStartTs = now; active.startedAt = now; active.running = true; }
       saveActive(); renderTimerView();
@@ -2328,7 +2356,7 @@
     }
 
     function finishAndSave() {
-      haptic(12); const now = Date.now(), elapsed = getElapsedSec(now);
+      haptic(12); unlockSharedAudio(); const now = Date.now(), elapsed = getElapsedSec(now);
       if (active.mode === 'pomodoro') {
         if (active.phase === 'focus') {
           if (elapsed < 15) { advancePomodoroPhase(false, 0, now, false); showToast('Skipped to break'); }
@@ -2338,7 +2366,7 @@
         if (elapsed >= 15) {
           const logged = logSession(elapsed, active.sessionStartTs || (now - elapsed * 1000), 'timer');
           active = createIdleActive('timer'); saveActive();
-          if (logged) { sendBackgroundAlert('Studydoro', `Completed ${formatDuration(logged.durationSec)} (${getTag(logged.tagId).name})`); showToast(`Saved ${formatDuration(logged.durationSec)} to ${getTag(logged.tagId).name}`, { loggedId: logged.id }); openPagesPopup(logged.id); }
+          if (logged) { playCompletionBeepBeep(); sendBackgroundAlert('Studydoro', `Completed ${formatDuration(logged.durationSec)} (${getTag(logged.tagId).name})`); showToast(`Saved ${formatDuration(logged.durationSec)} to ${getTag(logged.tagId).name}`, { loggedId: logged.id }); openPagesPopup(logged.id); }
         } else showToast('Run timer first to save');
       } else if (active.mode === 'stopwatch') {
         if (elapsed >= 15) {
@@ -4126,7 +4154,7 @@
       const a = document.createElement('a'); a.href = url; a.download = filename; document.body.appendChild(a); a.click(); a.remove();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
     }
-    const buildBackupPayload = () => JSON.stringify({ app: 'Studydoro', version: 5.0, exportedAt: Date.now(), settings, tags, sessions }, null, 2);
+    const buildBackupPayload = () => JSON.stringify({ app: 'Studydoro', version: 5.2, exportedAt: Date.now(), settings, tags, sessions }, null, 2);
 
     async function shareOrDownloadBackup() {
       const filename = `studydoro-backup-${getLocalDayKey(new Date())}.json`, content = buildBackupPayload();
@@ -4591,6 +4619,7 @@
     document.getElementById('btn-logs-today').addEventListener('click', () => { periodAnchor = getStudyNowDate(); renderStatsView(); });
 
     document.addEventListener('visibilitychange', () => {
+      updateStickyTopNotification();
       if (!document.hidden) {
         syncWakeLock();
         renderAllCurrent();
@@ -4600,16 +4629,18 @@
       }
     });
 
-    let lastStickyNotifAt = 0;
+    let lastStickyNotifSec = -1;
     setInterval(() => {
       if (active.running) {
         if (currentView === 'timer') renderTimerView();
         else checkCompletion();
-        const nowTick = Date.now();
-        if (nowTick - lastStickyNotifAt >= 5000) {
-          lastStickyNotifAt = nowTick;
+        const curSec = getElapsedSec();
+        if (curSec !== lastStickyNotifSec) {
+          lastStickyNotifSec = curSec;
           updateStickyTopNotification();
         }
+      } else {
+        lastStickyNotifSec = -1;
       }
       if (currentView === 'rooms' && roomState.roomCode) renderRoomsView();
     }, 200);
@@ -4739,4 +4770,4 @@
   })();
   </script>
 </body>
-  </html>
+                                                                                                                    </html>
