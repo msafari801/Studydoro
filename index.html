@@ -1228,27 +1228,29 @@
         </div>
 
         <div class="room-hero">
-          <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
-            <div>
-              <div style="font-size:18px; font-weight:800;" id="active-room-title">Study Room</div>
-              <div style="font-size:12px; color:var(--text-muted); margin-top:2px;" id="active-room-stats">0 online • 0 studying now</div>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+            <div style="min-width:0; flex:1;">
+              <div style="font-size:17px; font-weight:800; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" id="active-room-title">Study Room</div>
+              <div style="font-size:11.5px; color:var(--text-muted); margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" id="active-room-stats">0 online • 0 studying now</div>
             </div>
-            <div style="display:flex; gap:6px; align-items:center;">
-              <button class="pill-btn" id="btn-enable-webpush" title="Enable Lock-Screen Push Alerts">🔔 Alerts</button>
-              <button class="pill-btn" id="btn-sync-room-now" title="Force Sync Now">↻ Sync</button>
+            <div style="display:flex; gap:5px; align-items:center; flex-shrink:0;">
+              <button class="pill-btn" id="btn-enable-webpush" title="Enable Lock-Screen Push Alerts" style="height:32px; padding:0 10px; font-size:11.5px;">🔔 Alerts</button>
+              <button class="pill-btn" id="btn-sync-room-now" title="Force Sync Now" style="height:32px; padding:0 10px; font-size:11.5px;">↻ Sync</button>
             </div>
           </div>
 
-          <div class="room-code-box">
-            <div>
-              <span style="color:var(--text-muted); font-size:11px;">CODE: </span>
-              <span class="room-code-val" id="active-room-code">MED-000</span>
+          <div class="room-code-box" style="flex-direction:column; align-items:stretch; gap:8px;">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+              <div style="display:inline-flex; align-items:center; gap:6px; white-space:nowrap;">
+                <span style="color:var(--text-muted); font-size:11px; font-weight:700;">CODE:</span>
+                <span class="room-code-val" id="active-room-code" style="font-size:14.5px; white-space:nowrap;">MED-000</span>
+              </div>
+              <button type="button" class="today-chip" id="btn-copy-room-code" style="white-space:nowrap;">Copy Code</button>
             </div>
-            <div style="display:flex; gap:6px; flex-wrap:wrap; justify-content:flex-end;">
-              <button type="button" class="today-chip" id="btn-ypt-toggle-gender" title="Switch Desk Style">Desk B</button>
-              <button type="button" class="today-chip" id="btn-copy-room-code">Copy</button>
-              <button type="button" class="today-chip" id="btn-ypt-add-group">+ Group</button>
-              <button type="button" class="text-link-btn" id="btn-leave-room" style="color:var(--danger); padding:3px 6px;">Leave</button>
+            <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:6px; border-top:1px solid color-mix(in srgb, var(--border) 65%, transparent); padding-top:8px;">
+              <button type="button" class="today-chip" id="btn-ypt-toggle-gender" title="Switch Desk Style" style="text-align:center; padding:5px 6px;">Desk B</button>
+              <button type="button" class="today-chip" id="btn-ypt-add-group" style="text-align:center; padding:5px 6px;">+ Group</button>
+              <button type="button" class="today-chip" id="btn-leave-room" style="color:var(--danger); background:rgba(239,68,68,0.12); text-align:center; padding:5px 6px;">Leave</button>
             </div>
           </div>
           <div id="ypt-joined-rooms" style="display:flex; gap:6px; flex-wrap:wrap; margin-top:8px;"></div>
@@ -1356,7 +1358,7 @@
           </div>
         </div>
 
-        <div class="version-footer">Studydoro V5.3 • Paused Room Sync, Save & Reset Cycle & 1s Live Alert</div>
+        <div class="version-footer">Studydoro V5.4 • Responsive Study Room Layout & Clean Mobile Action Grid</div>
       </div>
     </div>
   </div>
@@ -4288,7 +4290,7 @@
       const a = document.createElement('a'); a.href = url; a.download = filename; document.body.appendChild(a); a.click(); a.remove();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
     }
-    const buildBackupPayload = () => JSON.stringify({ app: 'Studydoro', version: 5.3, exportedAt: Date.now(), settings, tags, sessions }, null, 2);
+    const buildBackupPayload = () => JSON.stringify({ app: 'Studydoro', version: 5.4, exportedAt: Date.now(), settings, tags, sessions }, null, 2);
 
     async function shareOrDownloadBackup() {
       const filename = `studydoro-backup-${getLocalDayKey(new Date())}.json`, content = buildBackupPayload();
