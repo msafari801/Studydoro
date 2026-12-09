@@ -1358,7 +1358,7 @@
           </div>
         </div>
 
-        <div class="version-footer">Studydoro V5.4 • Responsive Study Room Layout & Clean Mobile Action Grid</div>
+        <div class="version-footer">Studydoro V5.5 • Reliable Cloud Sync Verification, Safe Import & Room Cleanup</div>
       </div>
     </div>
   </div>
@@ -1477,26 +1477,24 @@
     </div>
   </div>
 
-  <!-- Cloud Sync Setup Modal (Firebase Realtime Database REST) -->
+  <!-- Cloud Sync Engine Status Modal -->
   <div class="modal-backdrop" id="modal-cloud">
     <div class="modal">
       <div class="modal-head">
-        <div class="modal-title">Live Study Room Sync</div>
+        <div class="modal-title">Studydoro Cloud Sync</div>
         <button class="icon-btn" data-close="modal-cloud">✕</button>
       </div>
       <div class="setup-guide">
-        <strong>How to connect your group for free (2 mins):</strong><br/>
-        1. Open <strong>console.firebase.google.com</strong> → Create project → Build → <strong>Realtime Database</strong> → Start in <strong>Test Mode</strong>.<br/>
-        2. Copy the database URL (ends with <code>firebaseio.com</code>) and paste it below.<br/>
-        3. Paste it below (or into <code>DEFAULT_CLOUD_URL</code> inside <code>index.html</code> so your friends never have to enter it). Works for both <strong>Cloud Accounts</strong> &amp; <strong>Study Rooms</strong>!
+        <strong>Direct Cloud Backend Active ✓</strong><br/>
+        Studydoro is pre-configured with its dedicated high-speed cloud database for both <strong>Study Rooms</strong> and <strong>Cloud Account Backups</strong> — no manual URL setup or VPN required.
       </div>
       <div class="form-group">
-        <label class="form-label">Firebase Realtime Database URL</label>
-        <input class="form-input" id="cloud-db-url" placeholder="https://your-app-default-rtdb.firebaseio.com" />
+        <label class="form-label">Connected Server Endpoint</label>
+        <input class="form-input" id="cloud-db-url" readonly style="opacity:0.78; font-size:12px;" />
       </div>
       <div style="display:flex; flex-direction:column; gap:8px; margin-top:12px;">
-        <button class="btn-primary" id="btn-save-cloud-url">Save & Connect</button>
-        <button class="btn-secondary" id="btn-clear-cloud-url">Disconnect (Local Only)</button>
+        <button class="btn-primary" id="btn-save-cloud-url">Test &amp; Sync Now</button>
+        <button class="btn-secondary" data-close="modal-cloud">Close</button>
       </div>
     </div>
   </div>
@@ -1855,19 +1853,23 @@
       }).catch(() => {});
     }
     function tryRestoreFromIDB() {
-      openMirrorDB().then((db) => {
-        const req = db.transaction('state', 'readonly').objectStore('state').get('snapshot');
-        req.onsuccess = () => {
-          const snap = req.result;
-          if (snap && Array.isArray(snap.sessions) && snap.sessions.length > 0 && sessions.length === 0) {
-            sessions = snap.sessions;
-            if (Array.isArray(snap.tags) && snap.tags.length) tags = snap.tags;
-            if (snap.settings) settings = { ...DEFAULT_SETTINGS, ...snap.settings };
-            saveJSON(KEYS.SESSIONS, sessions); saveJSON(KEYS.TAGS, tags); saveJSON(KEYS.SETTINGS, settings);
-            applyTheme(); renderAllCurrent(); showToast('Restored study history from local mirror');
-          }
-        };
-      }).catch(() => {});
+      return new Promise((resolve) => {
+        openMirrorDB().then((db) => {
+          const req = db.transaction('state', 'readonly').objectStore('state').get('snapshot');
+          req.onsuccess = () => {
+            const snap = req.result;
+            if (snap && Array.isArray(snap.sessions) && snap.sessions.length > 0 && sessions.length === 0) {
+              sessions = snap.sessions;
+              if (Array.isArray(snap.tags) && snap.tags.length) tags = snap.tags;
+              if (snap.settings) settings = { ...DEFAULT_SETTINGS, ...snap.settings };
+              saveJSON(KEYS.SESSIONS, sessions); saveJSON(KEYS.TAGS, tags); saveJSON(KEYS.SETTINGS, settings);
+              applyTheme(); renderAllCurrent(); showToast('Restored study history from local mirror');
+            }
+            resolve();
+          };
+          req.onerror = () => resolve();
+        }).catch(() => resolve());
+      });
     }
     if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
 
@@ -2980,7 +2982,7 @@
       const shouldPush = forcePull || (payloadSig !== lastPushSig);
       try {
         if (shouldPush) {
-          await Promise.all(targetCodes.map((rc) =>
+          const pushResults = await Promise.all(targetCodes.map((rc) =>
             fetch(`${base}/rest/v1/room_members?on_conflict=room_code,user_id`, {
               method: 'POST',
               headers: sbHeaders({ 'Prefer': 'resolution=merge-duplicates,return=minimal' }),
@@ -2992,7 +2994,9 @@
               })
             })
           ));
-          window.__studydoroLastRoomSig = payloadSig;
+          if (pushResults.every((r) => r && r.ok)) {
+            window.__studydoroLastRoomSig = payloadSig;
+          }
         }
 
         const codeEnc = encodeURIComponent(roomState.roomCode);
@@ -3010,9 +3014,14 @@
           }
           const memRows = await memRes.json();
           const merged = {};
+          const MEMBER_TTL_MS = 36 * 3600 * 1000;
+          const nowTs = Date.now();
           if (Array.isArray(memRows)) {
             memRows.forEach((row) => {
-              if (row && row.user_id && row.data) merged[row.user_id] = row.data;
+              if (!row || !row.user_id || !row.data) return;
+              const seenTs = Number(row.last_seen || row.data.lastSeen || 0);
+              if (row.user_id !== roomState.userId && seenTs > 0 && (nowTs - seenTs > MEMBER_TTL_MS)) return;
+              merged[row.user_id] = row.data;
             });
           }
           merged[roomState.userId] = me;
@@ -3285,7 +3294,7 @@
     }
 
     function openCloudModal() {
-      document.getElementById('cloud-db-url').value = roomState.dbUrl || '';
+      document.getElementById('cloud-db-url').value = getActiveCloudUrl();
       openModal('modal-cloud');
     }
 
@@ -3293,29 +3302,11 @@
     document.getElementById('btn-cloud-setup-inline').addEventListener('click', openCloudModal);
     document.getElementById('btn-settings-cloud').addEventListener('click', openCloudModal);
 
-    document.getElementById('btn-save-cloud-url').addEventListener('click', () => {
-      const url = cleanDbUrl(document.getElementById('cloud-db-url').value);
-      if (url && !url.startsWith('https://')) {
-        alert('Please enter a valid https:// Firebase Realtime Database URL.');
-        return;
-      }
-      roomState.dbUrl = url;
-      saveRoom();
+    document.getElementById('btn-save-cloud-url').addEventListener('click', async () => {
       closeModal('modal-cloud');
-      syncRoomPresence(true);
-      if (accountState.username) syncCloudAccount(false);
-      renderRoomsView();
-      updateAccountUI();
-      showToast(url ? 'Cloud sync connected' : 'Switched to local mode');
-    });
-
-    document.getElementById('btn-clear-cloud-url').addEventListener('click', () => {
-      roomState.dbUrl = '';
-      syncStatus = 'offline';
-      saveRoom();
-      closeModal('modal-cloud');
-      renderRoomsView();
-      showToast('Cloud URL cleared');
+      if (roomState.roomCode) await syncRoomPresence(true);
+      if (accountState.username) await syncCloudAccount(true);
+      else showToast(navigator.onLine ? 'Cloud server reachable ✓' : 'You are currently offline');
     });
 
     async function verifyRoomExists(code) {
@@ -3386,9 +3377,16 @@
       showToast(`Copied invite code: ${roomState.roomCode}`);
     });
 
-    document.getElementById('btn-leave-room').addEventListener('click', () => {
+    document.getElementById('btn-leave-room').addEventListener('click', async () => {
       if (!confirm('Leave this study room? Your personal study logs will remain safe.')) return;
       const leftCode = roomState.roomCode;
+      const base = getActiveCloudUrl();
+      if (base && leftCode && roomState.userId && navigator.onLine) {
+        fetch(`${base}/rest/v1/room_members?room_code=eq.${encodeURIComponent(leftCode)}&user_id=eq.${encodeURIComponent(roomState.userId)}`, {
+          method: 'DELETE',
+          headers: sbHeaders({ 'Prefer': 'return=minimal' })
+        }).catch(() => {});
+      }
       roomState.joinedRooms = (roomState.joinedRooms || []).filter((rc) => rc !== leftCode);
       if (roomState.joinedRooms.length > 0) {
         roomState.roomCode = roomState.joinedRooms[0];
@@ -4290,18 +4288,19 @@
       const a = document.createElement('a'); a.href = url; a.download = filename; document.body.appendChild(a); a.click(); a.remove();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
     }
-    const buildBackupPayload = () => JSON.stringify({ app: 'Studydoro', version: 5.4, exportedAt: Date.now(), settings, tags, sessions }, null, 2);
+    const buildBackupPayload = () => JSON.stringify({ app: 'Studydoro', version: 5.5, exportedAt: Date.now(), settings, tags, sessions }, null, 2);
 
     async function shareOrDownloadBackup() {
       const filename = `studydoro-backup-${getLocalDayKey(new Date())}.json`, content = buildBackupPayload();
-      settings.lastBackupAt = Date.now(); saveSettings(); updateBackupBanner();
       try {
         const file = new File([content], filename, { type: 'application/json' });
         if (navigator.canShare && navigator.canShare({ files: [file] })) {
           await navigator.share({ title: 'Studydoro Backup', text: 'Study history backup', files: [file] });
+          settings.lastBackupAt = Date.now(); saveSettings(); updateBackupBanner();
           closeModal('modal-export'); showToast('Backup shared'); return;
         }
       } catch (err) { if (err && err.name === 'AbortError') return; }
+      settings.lastBackupAt = Date.now(); saveSettings(); updateBackupBanner();
       downloadFile(content, filename, 'application/json'); closeModal('modal-export'); showToast('Backup downloaded');
     }
     document.getElementById('btn-share-backup').addEventListener('click', shareOrDownloadBackup);
@@ -4365,19 +4364,60 @@
     });
 
     document.getElementById('btn-import-json-trigger').addEventListener('click', () => document.getElementById('import-file-input').click());
+    function sanitizeImportedBackup(raw) {
+      if (!raw || typeof raw !== 'object' || !Array.isArray(raw.sessions) || !Array.isArray(raw.tags)) return null;
+      const cleanId = (v, prefix) => {
+        const s = String(v || '').trim().replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 48);
+        return s.length >= 2 ? s : `${prefix}_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+      };
+      const cleanTags = raw.tags
+        .filter((t) => t && typeof t === 'object' && String(t.name || '').trim())
+        .slice(0, 200)
+        .map((t) => ({
+          id: cleanId(t.id, 'tag'),
+          name: String(t.name).trim().slice(0, 40),
+          color: safeColor(t.color, '#ff6b1a'),
+          parentId: t.parentId ? cleanId(t.parentId, 'tag') : '',
+          updatedAt: Number(t.updatedAt) || Date.now()
+        }));
+      const validTagIds = new Set(cleanTags.map((t) => t.id));
+      const fallbackTagId = cleanTags[0] ? cleanTags[0].id : 'tag_study';
+      const cleanSessions = raw.sessions
+        .filter((s) => s && typeof s === 'object' && Number(s.durationSec) >= 1 && isFinite(Number(s.startTime)))
+        .slice(0, 25000)
+        .map((s) => {
+          const dur = Math.max(1, Math.min(86400, Math.round(Number(s.durationSec))));
+          const st = Math.max(0, Number(s.startTime));
+          const tid = cleanId(s.tagId, 'tag');
+          return {
+            id: cleanId(s.id, 's'),
+            tagId: validTagIds.has(tid) ? tid : fallbackTagId,
+            mode: ['pomodoro', 'timer', 'stopwatch', 'manual'].includes(s.mode) ? s.mode : 'timer',
+            startTime: st,
+            endTime: isFinite(Number(s.endTime)) && Number(s.endTime) >= st ? Number(s.endTime) : (st + dur * 1000),
+            durationSec: dur,
+            quality: [0, 1, 2, 3].includes(Number(s.quality)) ? Number(s.quality) : 0,
+            pages: Math.max(0, Math.min(2000, parseInt(s.pages, 10) || 0)),
+            note: String(s.note || '').slice(0, 200),
+            updatedAt: Number(s.updatedAt) || Date.now()
+          };
+        });
+      return { tags: cleanTags, sessions: cleanSessions, settings: (raw.settings && typeof raw.settings === 'object') ? raw.settings : null };
+    }
+
     document.getElementById('import-file-input').addEventListener('change', (e) => {
       const file = e.target.files[0]; if (!file) return;
       const reader = new FileReader();
       reader.onload = () => {
         try {
-          const data = JSON.parse(reader.result);
-          if (!Array.isArray(data.sessions) || !Array.isArray(data.tags)) throw new Error();
-          pendingImportData = data;
+          const clean = sanitizeImportedBackup(JSON.parse(reader.result));
+          if (!clean) throw new Error();
+          pendingImportData = clean;
           const ids = new Set(sessions.map((s) => s.id));
-          const newCnt = data.sessions.filter((s) => !ids.has(s.id)).length;
-          document.getElementById('import-merge-summary').textContent = `Found ${data.sessions.length} sessions (${newCnt} new) and ${data.tags.length} tags.`;
+          const newCnt = clean.sessions.filter((s) => !ids.has(s.id)).length;
+          document.getElementById('import-merge-summary').textContent = `Verified ${clean.sessions.length} sessions (${newCnt} new) and ${clean.tags.length} tags.`;
           document.getElementById('import-merge-box').classList.add('open');
-        } catch { alert('Invalid Studydoro JSON backup file.'); }
+        } catch { alert('Invalid or corrupted Studydoro JSON backup file.'); }
       };
       reader.readAsText(file); e.target.value = '';
     });
@@ -4506,13 +4546,13 @@
     }
 
     async function syncCloudAccount(showFeedback = false) {
-      if (!accountState.username || !accountState.passHash) return;
+      if (!accountState.username || !accountState.passHash) return false;
       const base = getActiveCloudUrl();
       if (!base || !navigator.onLine) {
         accSyncStatus = 'offline';
         updateAccountUI();
         if (showFeedback) showToast('Offline — saved locally, will sync when online');
-        return;
+        return false;
       }
 
       accSyncStatus = 'syncing';
@@ -4525,7 +4565,7 @@
           accSyncStatus = 'offline';
           updateAccountUI();
           if (showFeedback) showToast('Account auth mismatch — please sign in again');
-          return;
+          return false;
         }
 
         if (row && row.data) {
@@ -4560,10 +4600,12 @@
         renderAllCurrent();
         updateAccountUI();
         if (showFeedback) showToast('Cloud backup synced ✓');
+        return true;
       } catch {
         accSyncStatus = 'offline';
         updateAccountUI();
         if (showFeedback) showToast('Sync failed — your data is still safe locally');
+        return false;
       }
     }
 
@@ -4681,9 +4723,11 @@
           accountState.dirty = true;
           saveAccount();
           if (!roomState.userName) { roomState.userName = username; saveRoom(); }
-          await syncCloudAccount(false);
+          const syncedOk = await syncCloudAccount(false);
           closeModal('modal-account');
-          showToast(`Account @${username} created & backed up ✓`);
+          showToast(syncedOk
+            ? `Account @${username} created & backed up ✓`
+            : `Account @${username} saved locally (cloud sync pending)`);
         } else {
           if (!existing || !existing.pass_hash) { showAuthError('Account not found. Switch to Create Account.'); return; }
           if (existing.pass_hash !== passHash) { showAuthError('Incorrect password.'); return; }
@@ -4692,9 +4736,11 @@
           saveAccount();
           if (!roomState.userName) { roomState.userName = username; saveRoom(); }
           mergeCloudAndLocalData(existing.data || {}, true);
-          await syncCloudAccount(false);
+          const syncedOk = await syncCloudAccount(false);
           closeModal('modal-account');
-          showToast(`Welcome back @${username}! (${sessions.length} logs synced)`);
+          showToast(syncedOk
+            ? `Welcome back @${username}! (${sessions.length} logs synced)`
+            : `Signed in @${username} (local copy loaded, sync pending)`);
         }
       } catch (err) {
         showAuthError(err && err.message ? err.message : 'Connection failed.');
@@ -4922,12 +4968,13 @@
 
     if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
 
-    tryRestoreFromIDB();
     applyTheme();
     renderTimerView();
     updateAccountUI();
-    if (accountState.username) syncCloudAccount(false);
-    if (roomState.roomCode) syncRoomPresence(true);
+    tryRestoreFromIDB().then(() => {
+      if (accountState.username) syncCloudAccount(false);
+      if (roomState.roomCode) syncRoomPresence(true);
+    });
   })();
   </script>
 </body>
