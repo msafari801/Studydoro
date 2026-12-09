@@ -12,30 +12,34 @@
   <link rel="apple-touch-icon" href="./icon-192.png" />
   <style>
     :root {
-      --bg: #090a0e; --surface: #12151e; --surface-2: #1b1f2c; --border: #252a39;
-      --inner-hl: rgba(255, 255, 255, 0.045); --text: #f5f7fc; --text-muted: #8a92a6;
-      --ring-color: #ff6b1a; --ring-on-color: #ffffff; --done-color: #22c55e;
-      --break: #22c55e; --overtime: #f59e0b; --danger: #ef4444; --ring-track: #202433;
-      --tick-color: rgba(255, 255, 255, 0.13); --tick-major: rgba(255, 255, 255, 0.34);
-      --play-bg: #f5f7fc; --play-fg: #090a0e; --heat-tint: var(--ring-color);
-      --heat-0: #1f2331;
-      --heat-1: color-mix(in srgb, var(--heat-tint) 32%, #1f2331);
-      --heat-2: color-mix(in srgb, var(--heat-tint) 56%, #1f2331);
-      --heat-3: color-mix(in srgb, var(--heat-tint) 78%, #1f2331);
+      --bg: #080b12; --surface: #111623; --surface-2: #192133; --border: #2a344a;
+      --inner-hl: rgba(255, 255, 255, 0.075); --text: #f8fafc; --text-muted: #98a4be;
+      --ring-color: #ff7a45; --ring-end: #56b4e9; --ring-mid: #d6988f;
+      --ring-grad: linear-gradient(135deg, var(--ring-color) 0%, var(--ring-mid) 48%, var(--ring-end) 100%);
+      --ring-on-color: #ffffff; --done-color: #22c55e;
+      --break: #22c55e; --overtime: #f59e0b; --danger: #ef4444; --ring-track: #1d2538;
+      --tick-color: rgba(255, 255, 255, 0.16); --tick-major: rgba(255, 255, 255, 0.42);
+      --play-bg: #f8fafc; --play-fg: #080b12; --heat-tint: var(--ring-color);
+      --heat-0: #1b2234;
+      --heat-1: color-mix(in srgb, var(--heat-tint) 34%, #1b2234);
+      --heat-2: color-mix(in srgb, var(--heat-tint) 58%, #1b2234);
+      --heat-3: color-mix(in srgb, var(--heat-tint) 80%, #1b2234);
       --heat-4: var(--heat-tint);
-      --shadow: 0 14px 36px rgba(0, 0, 0, 0.52);
+      --shadow: 0 16px 40px rgba(0, 0, 0, 0.62);
     }
     [data-theme="light"] {
-      --bg: #f2f4f9; --surface: #ffffff; --surface-2: #eaedf5; --border: #dce2ee;
-      --inner-hl: rgba(255, 255, 255, 0.85); --text: #121520; --text-muted: #646d82;
+      --bg: #eef2f8; --surface: #ffffff; --surface-2: #e4eaf4; --border: #cbd5e6;
+      --inner-hl: rgba(255, 255, 255, 0.95); --text: #0f172a; --text-muted: #525f78;
+      --ring-color: #f96d3a; --ring-end: #3898ec; --ring-mid: #c78b88;
+      --ring-grad: linear-gradient(135deg, var(--ring-color) 0%, var(--ring-mid) 48%, var(--ring-end) 100%);
       --done-color: #16a34a; --break: #16a34a; --overtime: #d97706; --danger: #dc2626;
-      --ring-track: #dfe5f0; --tick-color: rgba(18, 21, 32, 0.14); --tick-major: rgba(18, 21, 32, 0.32);
-      --play-bg: #121520; --play-fg: #ffffff; --heat-0: #e2e7f0;
-      --heat-1: color-mix(in srgb, var(--heat-tint) 28%, #ffffff);
-      --heat-2: color-mix(in srgb, var(--heat-tint) 52%, #ffffff);
-      --heat-3: color-mix(in srgb, var(--heat-tint) 76%, #ffffff);
+      --ring-track: #d6dfee; --tick-color: rgba(15, 23, 42, 0.16); --tick-major: rgba(15, 23, 42, 0.36);
+      --play-bg: #0f172a; --play-fg: #ffffff; --heat-0: #dce4f0;
+      --heat-1: color-mix(in srgb, var(--heat-tint) 30%, #ffffff);
+      --heat-2: color-mix(in srgb, var(--heat-tint) 54%, #ffffff);
+      --heat-3: color-mix(in srgb, var(--heat-tint) 78%, #ffffff);
       --heat-4: var(--heat-tint);
-      --shadow: 0 10px 26px rgba(15, 23, 42, 0.08);
+      --shadow: 0 12px 30px rgba(15, 23, 42, 0.11);
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; }
     input, select, textarea { user-select: text; font-family: inherit; }
@@ -179,6 +183,111 @@
       padding: 10px 12px; margin-bottom: 8px;
     }
     .member-goal-top { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; margin-bottom: 6px; font-variant-numeric: tabular-nums; }
+
+    
+    /* ==================== v4.9: SUNSET-SKY GRADIENT & HIGH-CONTRAST UI ==================== */
+    body {
+      background-image:
+        radial-gradient(circle at 18% -6%, color-mix(in srgb, var(--ring-color) 14%, transparent), transparent 44%),
+        radial-gradient(circle at 86% 12%, color-mix(in srgb, var(--ring-end) 12%, transparent), transparent 46%);
+      background-attachment: fixed;
+    }
+    .card, .period-summary-card, .ypt-tile, .session-card, .member-card {
+      background: linear-gradient(180deg, color-mix(in srgb, var(--surface-2) 32%, var(--surface)), var(--surface));
+      border: 1px solid var(--border);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.24), inset 0 1px 0 var(--inner-hl);
+    }
+    [data-theme="light"] .card,
+    [data-theme="light"] .period-summary-card,
+    [data-theme="light"] .ypt-tile,
+    [data-theme="light"] .session-card {
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06), inset 0 1px 0 #ffffff;
+    }
+
+    .bottom-nav {
+      background: color-mix(in srgb, var(--surface) 84%, transparent);
+      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      border-top: 1px solid color-mix(in srgb, var(--border) 85%, var(--ring-end));
+      box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.28);
+    }
+    .nav-item.active {
+      background: var(--ring-grad);
+      color: #ffffff;
+      box-shadow: 0 4px 16px color-mix(in srgb, var(--ring-color) 36%, transparent);
+    }
+
+    .mode-switch {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 4px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.22), inset 0 1px 0 var(--inner-hl);
+    }
+    .mode-btn { font-weight: 700; letter-spacing: 0.2px; }
+    .mode-btn.active {
+      background: var(--ring-grad);
+      color: #ffffff;
+      box-shadow: 0 3px 12px color-mix(in srgb, var(--ring-color) 35%, transparent);
+    }
+
+    .goal-header {
+      max-width: 320px;
+      padding: 9px 15px;
+      border-radius: 18px;
+      background: color-mix(in srgb, var(--surface) 85%, transparent);
+      border: 1px solid var(--border);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2), inset 0 1px 0 var(--inner-hl);
+    }
+    .goal-bar-wrap { height: 7px; background: var(--ring-track); }
+    .goal-bar-fill {
+      background: var(--ring-grad);
+      box-shadow: 0 0 10px color-mix(in srgb, var(--ring-color) 45%, transparent);
+    }
+    .goal-pages-bar-wrap { height: 5px; background: var(--ring-track); }
+    .goal-pages-bar-fill {
+      background: linear-gradient(90deg, var(--ring-end), #22c55e);
+    }
+
+    .ring-ambient {
+      background: conic-gradient(from 210deg, var(--ring-color), var(--ring-mid), var(--ring-end), var(--ring-color));
+      opacity: 0.18;
+      filter: blur(36px);
+    }
+    .ring-ambient.running { opacity: 0.28; transform: scale(1.05); }
+
+    .ctrl-play {
+      background: var(--ring-grad);
+      color: #ffffff;
+      box-shadow: 0 10px 28px color-mix(in srgb, var(--ring-color) 42%, transparent), inset 0 1.5px 1px rgba(255,255,255,0.45);
+    }
+    .ctrl-side {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.24), inset 0 1px 0 var(--inner-hl);
+    }
+    .adj-btn.primary {
+      background: linear-gradient(135deg, color-mix(in srgb, var(--ring-color) 18%, var(--surface)), color-mix(in srgb, var(--ring-end) 18%, var(--surface)));
+      border-color: color-mix(in srgb, var(--ring-color) 48%, var(--ring-end));
+      color: var(--text);
+    }
+    .preset-chip.current {
+      background: var(--ring-grad);
+      border-color: transparent;
+      color: #ffffff;
+      box-shadow: 0 3px 10px color-mix(in srgb, var(--ring-color) 32%, transparent);
+    }
+    .btn-primary {
+      background: var(--ring-grad);
+      color: #ffffff;
+      box-shadow: 0 6px 18px color-mix(in srgb, var(--ring-color) 34%, transparent);
+    }
+    .stats-subtab.active, .ct-btn.active {
+      background: var(--ring-grad);
+      color: #ffffff;
+    }
+    .period-tab.active {
+      background: var(--ring-grad);
+      color: #ffffff;
+    }
 
     /* ==================== 4-TAB BOTTOM NAVIGATION ==================== */
     .bottom-nav {
@@ -1243,7 +1352,7 @@
           </div>
         </div>
 
-        <div class="version-footer">Studydoro v4.8 • Smart Sync, Sub-Tag Rollups & Android Alerts</div>
+        <div class="version-footer">Studydoro v4.9 • Sunset-Sky Gradient UI & High-Contrast Design</div>
       </div>
     </div>
   </div>
@@ -1680,7 +1789,18 @@
     };
 
     const SWATCHES = ['#ff6b1a', '#22c55e', '#3b82f6', '#a855f7', '#ec4899', '#eab308', '#06b6d4', '#ef4444'];
-    const RING_SWATCHES = ['#ff6b1a', '#3b82f6', '#22c55e', '#a855f7', '#ec4899', '#06b6d4', '#eab308', '#e5e7eb'];
+    const RING_SWATCHES = ['#ff7a45', '#3b82f6', '#22c55e', '#a855f7', '#ec4899', '#06b6d4', '#eab308', '#e5e7eb'];
+    const RING_GRAD_PAIRS = {
+      '#ff7a45': { start: '#ff7a45', mid: '#d6988f', end: '#56b4e9' },
+      '#ff6b1a': { start: '#ff7a45', mid: '#d6988f', end: '#56b4e9' },
+      '#3b82f6': { start: '#3b82f6', mid: '#6366f1', end: '#38bdf8' },
+      '#22c55e': { start: '#22c55e', mid: '#10b981', end: '#38bdf8' },
+      '#a855f7': { start: '#a855f7', mid: '#ec4899', end: '#6366f1' },
+      '#ec4899': { start: '#ec4899', mid: '#f43f5e', end: '#fb923c' },
+      '#06b6d4': { start: '#06b6d4', mid: '#3b82f6', end: '#34d399' },
+      '#eab308': { start: '#f59e0b', mid: '#fb923c', end: '#fde047' },
+      '#e5e7eb': { start: '#e2e8f0', mid: '#94a3b8', end: '#cbd5e1' }
+    };
 
     const DEFAULT_TAGS = [
       { id: 'tag_study', name: 'Study', color: '#ff6b1a' },
@@ -1692,7 +1812,7 @@
     const DEFAULT_SETTINGS = {
       pomoFocusMin: 25, pomoShortMin: 5, pomoLongMin: 15, pomoCycles: 4,
       timerDefaultMin: 30, dailyGoalMin: 420, dailyGoalPages: 30, calendar: 'shamsi', theme: 'dark',
-      selectedTagId: 'tag_study', ringColor: '#ff6b1a', dayStartHour: 0,
+      selectedTagId: 'tag_study', ringColor: '#ff7a45', dayStartHour: 0,
       overtimeEnabled: false, autoStartBreak: false, chartType: 'line',
       lastBackupAt: 0, backupBannerDismissedAt: 0
     };
@@ -1943,13 +2063,33 @@
       applyRingColor();
     }
 
+    function getRingGradientColors() {
+      const isBreak = active.mode === 'pomodoro' && active.phase !== 'focus';
+      if (isBreak) {
+        return settings.theme === 'dark'
+          ? { start: '#22c55e', mid: '#10b981', end: '#38bdf8' }
+          : { start: '#16a34a', mid: '#059669', end: '#0284c7' };
+      }
+      const key = (settings.ringColor || '#ff7a45').toLowerCase();
+      if (settings.theme === 'light' && key === '#e5e7eb') {
+        return { start: '#1e293b', mid: '#475569', end: '#64748b' };
+      }
+      const pair = RING_GRAD_PAIRS[key];
+      if (pair) return pair;
+      const c = getEffectiveRingHex();
+      return { start: c, mid: c, end: '#56b4e9' };
+    }
+
     function applyRingColor() {
       const color = getEffectiveRingHex();
-      const baseRing = (settings.ringColor || '#ff6b1a').toLowerCase();
+      const pair = getRingGradientColors();
+      const baseRing = (settings.ringColor || '#ff7a45').toLowerCase();
       const doneColor = baseRing === '#22c55e' ? '#38bdf8' : (settings.theme === 'dark' ? '#22c55e' : '#16a34a');
       document.documentElement.style.setProperty('--done-color', doneColor);
-      document.documentElement.style.setProperty('--ring-color', color);
-      const needsDarkText = ['#e5e7eb', '#eab308', '#06b6d4'].includes(color.toLowerCase());
+      document.documentElement.style.setProperty('--ring-color', pair.start);
+      document.documentElement.style.setProperty('--ring-mid', pair.mid);
+      document.documentElement.style.setProperty('--ring-end', pair.end);
+      const needsDarkText = ['#e5e7eb', '#eab308'].includes(color.toLowerCase());
       document.documentElement.style.setProperty('--ring-on-color', needsDarkText ? '#090a0e' : '#ffffff');
     }
 
@@ -2229,7 +2369,9 @@
       const svg = document.getElementById('ring-svg');
       const cx = 140, cy = 140, r = 122;
       const overtime = isInOvertime(Math.floor(exactElapsed));
-      const ringHex = overtime ? (settings.theme === 'dark' ? '#f59e0b' : '#d97706') : getEffectiveRingHex();
+      const pair = getRingGradientColors();
+      const ringHex = overtime ? (settings.theme === 'dark' ? '#f59e0b' : '#d97706') : pair.start;
+      const gradStroke = overtime ? ringHex : 'url(#studydoroRingGrad)';
       const isBreak = active.mode === 'pomodoro' && active.phase !== 'focus';
       const exactRem = Math.max(0, active.targetSec - exactElapsed);
       // Strictly linear fraction 1.0 -> 0.0 from the very first second
@@ -2241,33 +2383,38 @@
       amb.classList.toggle('overtime', overtime);
       amb.classList.toggle('running', active.running && !isDraggingRing);
 
-      let html = DIAL_TICKS_SVG;
+      let html = `<defs>
+        <linearGradient id="studydoroRingGrad" gradientUnits="userSpaceOnUse" x1="140" y1="18" x2="140" y2="262">
+          <stop offset="0%" stop-color="${pair.start}"/>
+          <stop offset="50%" stop-color="${pair.mid}"/>
+          <stop offset="100%" stop-color="${pair.end}"/>
+        </linearGradient>
+      </defs>` + DIAL_TICKS_SVG;
       if (canDragRing()) html += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="transparent" stroke-width="44"/>`;
 
       const knobR = isDraggingRing ? 12 : 8.5;
 
       if (isDraggingRing) {
-        html += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="var(--ring-track)" stroke-width="11"/>`;
+        html += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="var(--ring-track)" stroke-width="12"/>`;
         if (exactRem > 0) {
           const laps = Math.floor((Math.round(exactRem) - 1) / 3600);
           const remInLap = Math.round(exactRem) - laps * 3600;
           const deg = Math.min(359.8, (remInLap / 3600) * 360);
-          if (laps >= 1) html += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${ringHex}" stroke-width="11" opacity="0.32"/>`;
-          if (deg > 0.3) html += `<path d="${describeArc(cx, cy, r, 0, deg)}" fill="none" stroke="${ringHex}" stroke-width="12" stroke-linecap="round"/>`;
+          if (laps >= 1) html += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${gradStroke}" stroke-width="12" opacity="0.32"/>`;
+          if (deg > 0.3) html += `<path d="${describeArc(cx, cy, r, 0, deg)}" fill="none" stroke="${gradStroke}" stroke-width="13" stroke-linecap="round"/>`;
           const dot = polar(cx, cy, r, deg >= 359.7 ? 0 : deg);
-          html += `<circle cx="${dot.x.toFixed(2)}" cy="${dot.y.toFixed(2)}" r="19" fill="${ringHex}" opacity="0.22"/>`;
-          html += `<circle cx="${dot.x.toFixed(2)}" cy="${dot.y.toFixed(2)}" r="${knobR}" fill="${ringHex}" stroke="#ffffff" stroke-width="3"/>`;
+          html += `<circle cx="${dot.x.toFixed(2)}" cy="${dot.y.toFixed(2)}" r="19" fill="${pair.start}" opacity="0.25"/>`;
+          html += `<circle cx="${dot.x.toFixed(2)}" cy="${dot.y.toFixed(2)}" r="${knobR}" fill="${pair.start}" stroke="#ffffff" stroke-width="3"/>`;
         }
       } else if (overtime) {
         const extraLap = ((exactElapsed - active.targetSec) % 60) / 60;
         const deg = extraLap === 0 ? 359.8 : extraLap * 360;
-        html += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${ringHex}" stroke-width="11" opacity="0.28"/>`;
-        if (deg > 0.3) html += `<path d="${describeArc(cx, cy, r, 0, deg)}" fill="none" stroke="${ringHex}" stroke-width="11" stroke-linecap="round"/>`;
+        html += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${ringHex}" stroke-width="12" opacity="0.28"/>`;
+        if (deg > 0.3) html += `<path d="${describeArc(cx, cy, r, 0, deg)}" fill="none" stroke="${ringHex}" stroke-width="12" stroke-linecap="round"/>`;
         const dot = polar(cx, cy, r, deg >= 359.7 ? 0 : deg);
         html += `<circle cx="${dot.x.toFixed(2)}" cy="${dot.y.toFixed(2)}" r="9" fill="${ringHex}" stroke="#ffffff" stroke-width="3"/>`;
       } else if (active.mode === 'pomodoro' && !isBreak && settings.pomoCycles > 1) {
         // Multi-cycle Pomodoro: Cycles arranged CCW starting from 12 o'clock (360° -> 0°)
-        // Flat butt caps while running so even a 1-minute decrease on a 90-min session is immediately visible!
         const N = settings.pomoCycles;
         const sector = 360 / N;
         const gap = Math.max(5, Math.min(12, 44 / N));
@@ -2278,34 +2425,34 @@
         for (let i = 0; i < N; i++) {
           const end = 360 - i * sector - gap / 2;
           const start = end - segSpan;
-          html += `<path d="${describeArc(cx, cy, r, start, end)}" fill="none" stroke="var(--ring-track)" stroke-width="11" stroke-linecap="round"/>`;
+          html += `<path d="${describeArc(cx, cy, r, start, end)}" fill="none" stroke="var(--ring-track)" stroke-width="12" stroke-linecap="round"/>`;
 
           if (i < active.cycle - 1) {
-            html += `<path d="${describeArc(cx, cy, r, start, end)}" fill="none" stroke="var(--done-color)" stroke-width="11" stroke-linecap="round" opacity="0.62"/>`;
+            html += `<path d="${describeArc(cx, cy, r, start, end)}" fill="none" stroke="var(--done-color)" stroke-width="12" stroke-linecap="round" opacity="0.68"/>`;
           } else if (i === active.cycle - 1) {
             const activeEnd = start + segSpan * remFrac;
             if (remFrac > 0.001) {
-              html += `<path d="${describeArc(cx, cy, r, start, activeEnd)}" fill="none" stroke="${ringHex}" stroke-width="11" stroke-linecap="${cap}"/>`;
+              html += `<path d="${describeArc(cx, cy, r, start, activeEnd)}" fill="none" stroke="${gradStroke}" stroke-width="12" stroke-linecap="${cap}"/>`;
             }
             knobPos = polar(cx, cy, r, activeEnd);
           } else {
-            html += `<path d="${describeArc(cx, cy, r, start, end)}" fill="none" stroke="${ringHex}" stroke-width="11" stroke-linecap="round" opacity="0.9"/>`;
+            html += `<path d="${describeArc(cx, cy, r, start, end)}" fill="none" stroke="${gradStroke}" stroke-width="12" stroke-linecap="round" opacity="0.92"/>`;
           }
         }
         if (knobPos) {
-          html += `<circle cx="${knobPos.x.toFixed(2)}" cy="${knobPos.y.toFixed(2)}" r="${knobR}" fill="${ringHex}" stroke="#ffffff" stroke-width="3"/>`;
+          html += `<circle cx="${knobPos.x.toFixed(2)}" cy="${knobPos.y.toFixed(2)}" r="${knobR}" fill="${pair.start}" stroke="#ffffff" stroke-width="3"/>`;
         }
       } else {
-        // TIMER, BREAK & 1-CYCLE POMODORO: Full 360° ring, knob starts at 12 o'clock and moves linearly CCW back to 12 o'clock
+        // TIMER, BREAK & 1-CYCLE POMODORO: Full 360° ring with Sunset Coral -> Sky Blue gradient
         const span = 359.7 * remFrac;
         const cap = hasStarted ? 'butt' : 'round';
-        html += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="var(--ring-track)" stroke-width="11"/>`;
+        html += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="var(--ring-track)" stroke-width="12"/>`;
         if (span > 0.2) {
-          html += `<path d="${describeArc(cx, cy, r, 0, span)}" fill="none" stroke="${ringHex}" stroke-width="11" stroke-linecap="${cap}"/>`;
+          html += `<path d="${describeArc(cx, cy, r, 0, span)}" fill="none" stroke="${gradStroke}" stroke-width="12" stroke-linecap="${cap}"/>`;
         }
         const knobDeg = remFrac >= 0.9995 ? 0 : remFrac <= 0.0005 ? 0 : span;
         const dot = polar(cx, cy, r, knobDeg);
-        html += `<circle cx="${dot.x.toFixed(2)}" cy="${dot.y.toFixed(2)}" r="${knobR}" fill="${ringHex}" stroke="#ffffff" stroke-width="3"/>`;
+        html += `<circle cx="${dot.x.toFixed(2)}" cy="${dot.y.toFixed(2)}" r="${knobR}" fill="${pair.start}" stroke="#ffffff" stroke-width="3"/>`;
       }
 
       svg.innerHTML = html;
@@ -3152,8 +3299,14 @@
       let svg = `<svg class="line-chart-svg" viewBox="0 0 ${W} ${H}">
         <defs>
           <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="${accent}" stop-opacity="0.34"/>
-            <stop offset="100%" stop-color="${accent}" stop-opacity="0.01"/>
+            <stop offset="0%" stop-color="var(--ring-color)" stop-opacity="0.38"/>
+            <stop offset="55%" stop-color="var(--ring-end)" stop-opacity="0.14"/>
+            <stop offset="100%" stop-color="var(--ring-end)" stop-opacity="0.01"/>
+          </linearGradient>
+          <linearGradient id="lineStrokeGrad" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="var(--ring-color)"/>
+            <stop offset="50%" stop-color="var(--ring-mid)"/>
+            <stop offset="100%" stop-color="var(--ring-end)"/>
           </linearGradient>
         </defs>`;
 
@@ -3174,7 +3327,7 @@
       const linePts = pts.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
       const baseY = (padT + plotH).toFixed(1);
       svg += `<polygon points="${pts[0].x.toFixed(1)},${baseY} ${linePts} ${pts[pts.length - 1].x.toFixed(1)},${baseY}" fill="url(#areaGrad)"/>`;
-      svg += `<polyline points="${linePts}" fill="none" stroke="${accent}" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>`;
+      svg += `<polyline points="${linePts}" fill="none" stroke="url(#lineStrokeGrad)" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/>`;
 
       pts.forEach((p) => {
         if (p.b.label) svg += `<text x="${p.x.toFixed(1)}" y="${H - 6}" text-anchor="middle" fill="var(--text-muted)" font-size="9.5" font-weight="600">${p.b.label}</text>`;
@@ -3471,9 +3624,12 @@
     /* ==================== 9. AUTO-SAVING SETTINGS ==================== */
     function renderRingColorSwatches() {
       const el = document.getElementById('set-ring-colors');
-      el.innerHTML = RING_SWATCHES.map((c) =>
-        `<div class="color-swatch ${c === settings.ringColor ? 'selected' : ''}" style="background:${c}; ${c === '#e5e7eb' ? 'border:1px solid var(--border);' : ''}" data-rc="${c}"></div>`
-      ).join('');
+      el.innerHTML = RING_SWATCHES.map((c) => {
+        const p = RING_GRAD_PAIRS[c.toLowerCase()] || { start: c, end: c };
+        const bg = `linear-gradient(135deg, ${p.start}, ${p.end})`;
+        const isSel = c.toLowerCase() === (settings.ringColor || '#ff7a45').toLowerCase() || (c === '#ff7a45' && settings.ringColor === '#ff6b1a');
+        return `<div class="color-swatch ${isSel ? 'selected' : ''}" style="background:${bg}; ${c === '#e5e7eb' ? 'border:1px solid var(--border);' : ''}" data-rc="${c}" title="${c === '#ff7a45' ? 'Sunset Coral → Sky Blue' : c}"></div>`;
+      }).join('');
       el.querySelectorAll('.color-swatch').forEach((s) => s.addEventListener('click', () => {
         settings.ringColor = s.dataset.rc; saveSettings(); applyRingColor(); renderRingColorSwatches(); haptic(6);
       }));
@@ -3793,7 +3949,7 @@
       const a = document.createElement('a'); a.href = url; a.download = filename; document.body.appendChild(a); a.click(); a.remove();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
     }
-    const buildBackupPayload = () => JSON.stringify({ app: 'Studydoro', version: 4.8, exportedAt: Date.now(), settings, tags, sessions }, null, 2);
+    const buildBackupPayload = () => JSON.stringify({ app: 'Studydoro', version: 4.9, exportedAt: Date.now(), settings, tags, sessions }, null, 2);
 
     async function shareOrDownloadBackup() {
       const filename = `studydoro-backup-${getLocalDayKey(new Date())}.json`, content = buildBackupPayload();
@@ -4404,4 +4560,4 @@
   })();
   </script>
 </body>
-  </html>
+</html>
