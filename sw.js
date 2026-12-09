@@ -1,4 +1,4 @@
-const CACHE_NAME = 'studydoro-v4.92';
+const CACHE_NAME = 'studydoro-v5.5';
 const CORE_ASSETS = ['./', './index.html', './manifest.json', './icon.svg', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', (e) => {
