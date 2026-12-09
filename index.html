@@ -57,7 +57,8 @@
     .view { display: none; flex-direction: column; flex: 1; }
     .view.active { display: flex; }
 
-    /* ==================== YPT GRID, PAGES & 5S RING POPUP ==================== */
+    
+    /* ==================== v4.5: YPT GRID, PAGES & 5S RING POPUP ==================== */
     .gender-picker { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
     .gender-btn {
       padding: 9px 8px; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--border);
@@ -76,9 +77,8 @@
     .ypt-tile {
       background: var(--surface); border: 1px solid var(--border); box-shadow: inset 0 1px 0 var(--inner-hl);
       border-radius: 16px; padding: 10px 6px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px;
-      position: relative; transition: border-color 0.2s, transform 0.12s; cursor: pointer;
+      position: relative; transition: border-color 0.2s, transform 0.12s;
     }
-    .ypt-tile:active { transform: scale(0.96); }
     .ypt-tile.studying { border-color: color-mix(in srgb, #22c55e 55%, var(--border)); background: linear-gradient(180deg, color-mix(in srgb, #22c55e 9%, var(--surface)), var(--surface) 75%); }
     .ypt-rank-pill {
       position: absolute; top: 6px; left: 7px; font-size: 10px; font-weight: 800; color: var(--text-muted); font-variant-numeric: tabular-nums;
@@ -116,7 +116,8 @@
     .pages-save-btn { height: 34px; padding: 0 12px; border-radius: 10px; background: var(--ring-color); color: var(--ring-on-color); font-size: 12px; font-weight: 800; margin-left: auto; }
     .ring-fade-svg { width: 24px; height: 24px; flex-shrink: 0; }
 
-    /* ==================== STREAK REWARDS & GOAL MILESTONE ==================== */
+    
+    /* ==================== v4.6: STREAK REWARDS, GOAL MILESTONE & CLEAN EN AVATARS ==================== */
     .streak-reward-strip {
       display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 10px; padding-top: 10px;
       border-top: 1px solid color-mix(in srgb, var(--border) 70%, transparent);
@@ -147,6 +148,8 @@
       background: var(--ring-color); color: var(--ring-on-color); font-size: 11px; font-weight: 800;
     }
 
+    
+    /* ==================== v4.7: DUAL GOALS, MEMBER SUMMARY MODAL & FIXED REST ICON ==================== */
     .goal-sub-row {
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
       font-size: 11px; font-weight: 600; color: var(--text-muted); font-variant-numeric: tabular-nums;
@@ -159,6 +162,9 @@
       transition: width 0.35s ease;
     }
     .goal-celeb-actions { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-top: 7px; }
+
+    .ypt-tile { cursor: pointer; }
+    .ypt-tile:active { transform: scale(0.96); }
 
     .member-detail-hero {
       display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 16px;
@@ -178,7 +184,8 @@
     }
     .member-goal-top { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; margin-bottom: 6px; font-variant-numeric: tabular-nums; }
 
-    /* ==================== CHROMATIC GRADIENT & HIGH-CONTRAST UI ==================== */
+    
+    /* ==================== v4.9: SUNSET-SKY GRADIENT & HIGH-CONTRAST UI ==================== */
     body {
       background-image:
         radial-gradient(circle at 18% -6%, color-mix(in srgb, var(--ring-color) 14%, transparent), transparent 44%),
@@ -198,11 +205,96 @@
     }
 
     .bottom-nav {
-      position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
       background: color-mix(in srgb, var(--surface) 84%, transparent);
       backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
       border-top: 1px solid color-mix(in srgb, var(--border) 85%, var(--ring-end));
       box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.28);
+    }
+    .nav-item.active {
+      background: var(--ring-grad);
+      color: #ffffff;
+      box-shadow: 0 4px 16px color-mix(in srgb, var(--ring-color) 36%, transparent);
+    }
+
+    .mode-switch {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 4px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.22), inset 0 1px 0 var(--inner-hl);
+    }
+    .mode-btn { font-weight: 700; letter-spacing: 0.2px; }
+    .mode-btn.active {
+      background: var(--ring-grad);
+      color: #ffffff;
+      box-shadow: 0 3px 12px color-mix(in srgb, var(--ring-color) 35%, transparent);
+    }
+
+    .goal-header {
+      max-width: 320px;
+      padding: 9px 15px;
+      border-radius: 18px;
+      background: color-mix(in srgb, var(--surface) 85%, transparent);
+      border: 1px solid var(--border);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2), inset 0 1px 0 var(--inner-hl);
+    }
+    .goal-bar-wrap { height: 7px; background: var(--ring-track); }
+    .goal-bar-fill {
+      background: var(--ring-grad);
+      box-shadow: 0 0 10px color-mix(in srgb, var(--ring-color) 45%, transparent);
+    }
+    .goal-pages-bar-wrap { height: 5px; background: var(--ring-track); }
+    .goal-pages-bar-fill {
+      background: linear-gradient(90deg, var(--ring-end), #22c55e);
+    }
+
+    .ring-ambient {
+      background: conic-gradient(from 210deg, var(--ring-color), var(--ring-mid), var(--ring-end), var(--ring-color));
+      opacity: 0.18;
+      filter: blur(36px);
+    }
+    .ring-ambient.running { opacity: 0.28; transform: scale(1.05); }
+
+    .ctrl-play {
+      background: var(--ring-grad);
+      color: #ffffff;
+      box-shadow: 0 10px 28px color-mix(in srgb, var(--ring-color) 42%, transparent), inset 0 1.5px 1px rgba(255,255,255,0.45);
+    }
+    .ctrl-side {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.24), inset 0 1px 0 var(--inner-hl);
+    }
+    .adj-btn.primary {
+      background: linear-gradient(135deg, color-mix(in srgb, var(--ring-color) 18%, var(--surface)), color-mix(in srgb, var(--ring-end) 18%, var(--surface)));
+      border-color: color-mix(in srgb, var(--ring-color) 48%, var(--ring-end));
+      color: var(--text);
+    }
+    .preset-chip.current {
+      background: var(--ring-grad);
+      border-color: transparent;
+      color: #ffffff;
+      box-shadow: 0 3px 10px color-mix(in srgb, var(--ring-color) 32%, transparent);
+    }
+    .btn-primary {
+      background: var(--ring-grad);
+      color: #ffffff;
+      box-shadow: 0 6px 18px color-mix(in srgb, var(--ring-color) 34%, transparent);
+    }
+    .stats-subtab.active, .ct-btn.active {
+      background: var(--ring-grad);
+      color: #ffffff;
+    }
+    .period-tab.active {
+      background: var(--ring-grad);
+      color: #ffffff;
+    }
+
+    /* ==================== 4-TAB BOTTOM NAVIGATION ==================== */
+    .bottom-nav {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border);
       padding: 8px 12px calc(env(safe-area-inset-bottom, 8px) + 8px);
     }
     .bottom-nav-inner { max-width: 460px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
@@ -213,11 +305,7 @@
     .nav-item:active { transform: scale(0.95); }
     .nav-item svg { width: 19px; height: 19px; stroke-width: 2; flex-shrink: 0; }
     .nav-item .nav-lbl { display: none; }
-    .nav-item.active {
-      background: var(--ring-grad);
-      color: #ffffff;
-      box-shadow: 0 4px 16px color-mix(in srgb, var(--ring-color) 36%, transparent);
-    }
+    .nav-item.active { background: color-mix(in srgb, var(--ring-color) 18%, var(--surface)); color: var(--ring-color); }
     .nav-item.active .nav-lbl { display: inline; }
 
     /* ==================== ZEN MODE ==================== */
@@ -268,47 +356,36 @@
     .mode-row { display: flex; justify-content: center; margin: 2px 0 6px; z-index: 2; }
     .mode-switch {
       display: grid; grid-template-columns: repeat(3, 1fr); width: 100%; max-width: 304px;
-      background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 4px; gap: 2px;
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.22), inset 0 1px 0 var(--inner-hl);
+      background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 3px; gap: 2px;
+      box-shadow: inset 0 1px 0 var(--inner-hl);
     }
-    .mode-btn { padding: 7px 8px; border-radius: 999px; font-size: 12.5px; font-weight: 700; letter-spacing: 0.2px; color: var(--text-muted); transition: all 0.18s; text-align: center; }
-    .mode-btn.active {
-      background: var(--ring-grad);
-      color: #ffffff;
-      box-shadow: 0 3px 12px color-mix(in srgb, var(--ring-color) 35%, transparent);
-    }
+    .mode-btn { padding: 7px 8px; border-radius: 999px; font-size: 12.5px; font-weight: 600; color: var(--text-muted); transition: all 0.18s; text-align: center; }
+    .mode-btn.active { background: var(--surface-2); color: var(--text); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22), inset 0 1px 0 var(--inner-hl); }
 
     /* Daily Goal Header */
-    .goal-header {
-      text-align: center; margin: 0 auto 4px; width: 100%; max-width: 320px; padding: 9px 15px; border-radius: 18px;
-      background: color-mix(in srgb, var(--surface) 85%, transparent); border: 1px solid var(--border);
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2), inset 0 1px 0 var(--inner-hl); transition: background 0.15s; z-index: 2;
-    }
+    .goal-header { text-align: center; margin: 0 auto 4px; width: 100%; max-width: 290px; padding: 6px 14px; border-radius: 16px; transition: background 0.15s; z-index: 2; }
     .goal-header:active { background: var(--surface); }
     .goal-tag-row { display: flex; align-items: baseline; justify-content: center; gap: 8px; margin-bottom: 3px; }
     .goal-tag-title { font-size: 18px; font-weight: 700; letter-spacing: -0.3px; }
     .goal-tag-sub { font-size: 12px; font-weight: 600; color: var(--text-muted); font-variant-numeric: tabular-nums; }
     .goal-nums { font-size: 13px; font-weight: 600; color: var(--text); font-variant-numeric: tabular-nums; margin-bottom: 6px; }
     .goal-nums span { color: var(--text-muted); font-weight: 500; }
-    .goal-bar-wrap { height: 7px; border-radius: 999px; background: var(--ring-track); overflow: hidden; margin-bottom: 4px; }
+    .goal-bar-wrap { height: 5px; border-radius: 999px; background: var(--surface-2); overflow: hidden; margin-bottom: 4px; }
     .goal-bar-fill {
       height: 100%; width: 0%; border-radius: 999px;
-      background: var(--ring-grad);
-      box-shadow: 0 0 10px color-mix(in srgb, var(--ring-color) 45%, transparent);
+      background: linear-gradient(90deg, color-mix(in srgb, var(--ring-color) 75%, #ffffff), var(--ring-color));
       transition: width 0.35s ease, background 0.25s ease;
     }
-    .goal-pages-bar-wrap { height: 5px; background: var(--ring-track); }
-    .goal-pages-bar-fill { background: linear-gradient(90deg, var(--ring-end), #22c55e); }
     .goal-pct { font-size: 11px; color: var(--text-muted); font-weight: 600; font-variant-numeric: tabular-nums; }
 
     /* Ring & Digital Stopwatch Area */
     .ring-section { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; margin: 2px 0 6px; position: relative; min-height: 260px; }
     .ring-ambient {
       position: absolute; width: min(275px, 74vw); height: min(275px, 74vw); border-radius: 50%;
-      background: conic-gradient(from 210deg, var(--ring-color), var(--ring-mid), var(--ring-end), var(--ring-color));
-      opacity: 0.18; filter: blur(36px); pointer-events: none; transition: background 0.3s ease, opacity 0.25s ease, transform 0.25s ease;
+      background: radial-gradient(circle, var(--ring-color) 0%, transparent 68%);
+      opacity: 0.12; filter: blur(30px); pointer-events: none; transition: background 0.3s ease, opacity 0.25s ease, transform 0.25s ease;
     }
-    .ring-ambient.running { opacity: 0.28; transform: scale(1.05); }
+    .ring-ambient.running { opacity: 0.19; transform: scale(1.03); }
     .ring-ambient.dragging { opacity: 0.25; transform: scale(1.07); }
     .ring-ambient.overtime { background: radial-gradient(circle, var(--overtime) 0%, transparent 68%); animation: pulseGlow 2.2s ease-in-out infinite; }
     @keyframes pulseGlow { 0%, 100% { opacity: 0.15; transform: scale(1); } 50% { opacity: 0.3; transform: scale(1.08); } }
@@ -363,12 +440,7 @@
     .preset-row { display: none; align-items: center; justify-content: center; gap: 6px; margin: 2px 0 8px; flex-wrap: wrap; }
     .preset-row.show { display: flex; }
     .preset-chip { padding: 5px 11px; border-radius: 999px; background: var(--surface); border: 1px solid var(--border); font-size: 12px; font-weight: 600; color: var(--text-muted); transition: all 0.15s; }
-    .preset-chip.current {
-      background: var(--ring-grad);
-      border-color: transparent;
-      color: #ffffff;
-      box-shadow: 0 3px 10px color-mix(in srgb, var(--ring-color) 32%, transparent);
-    }
+    .preset-chip.current { border-color: var(--ring-color); color: var(--text); background: color-mix(in srgb, var(--ring-color) 15%, var(--surface)); }
     .preset-chip:active { transform: scale(0.94); }
 
     .adjust-row { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 4px 0 14px; }
@@ -376,25 +448,20 @@
       height: 36px; min-width: 56px; padding: 0 12px; border-radius: 13px; background: var(--surface); border: 1px solid var(--border);
       box-shadow: inset 0 1px 0 var(--inner-hl); font-size: 13px; font-weight: 700; color: var(--text-muted); font-variant-numeric: tabular-nums;
     }
-    .adj-btn.primary {
-      background: linear-gradient(135deg, color-mix(in srgb, var(--ring-color) 18%, var(--surface)), color-mix(in srgb, var(--ring-end) 18%, var(--surface)));
-      border-color: color-mix(in srgb, var(--ring-color) 48%, var(--ring-end));
-      color: var(--text);
-    }
+    .adj-btn.primary { color: var(--text); border-color: color-mix(in srgb, var(--ring-color) 60%, var(--border)); background: color-mix(in srgb, var(--ring-color) 14%, var(--surface)); }
     .adj-btn:active { transform: scale(0.92); }
 
     .controls { display: flex; align-items: center; justify-content: center; gap: 24px; margin-bottom: 6px; }
     .ctrl-side {
       width: 50px; height: 50px; border-radius: 50%; background: var(--surface); border: 1px solid var(--border);
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.24), inset 0 1px 0 var(--inner-hl); display: flex; align-items: center; justify-content: center; color: var(--text);
+      box-shadow: inset 0 1px 0 var(--inner-hl); display: flex; align-items: center; justify-content: center; color: var(--text);
     }
     .ctrl-side:active { transform: scale(0.91); background: var(--surface-2); }
     .ctrl-side svg { width: 20px; height: 20px; }
 
     .ctrl-play {
-      width: 72px; height: 72px; border-radius: 50%; background: var(--ring-grad); color: #ffffff;
-      display: flex; align-items: center; justify-content: center;
-      box-shadow: 0 10px 28px color-mix(in srgb, var(--ring-color) 42%, transparent), inset 0 1.5px 1px rgba(255,255,255,0.45);
+      width: 72px; height: 72px; border-radius: 50%; background: var(--play-bg); color: var(--play-fg);
+      display: flex; align-items: center; justify-content: center; box-shadow: var(--shadow);
     }
     .ctrl-play:active { transform: scale(0.92); }
     .ctrl-play svg { width: 28px; height: 28px; }
@@ -424,7 +491,35 @@
     }
     .room-code-val { font-family: monospace; font-size: 15px; font-weight: 800; letter-spacing: 1.5px; color: var(--ring-color); }
 
+    .member-list { display: flex; flex-direction: column; gap: 9px; margin-top: 8px; }
+    .member-card {
+      background: var(--surface); border: 1px solid var(--border); box-shadow: inset 0 1px 0 var(--inner-hl);
+      border-radius: 16px; padding: 12px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .member-card.studying { border-color: color-mix(in srgb, #22c55e 45%, var(--border)); }
+    .member-left { display: flex; align-items: center; gap: 11px; min-width: 0; }
+    .member-avatar {
+      position: relative; width: 42px; height: 42px; border-radius: 50%; background: var(--surface-2);
+      border: 1.5px solid var(--border); display: flex; align-items: center; justify-content: center;
+      font-size: 16px; font-weight: 800; flex-shrink: 0; color: var(--text);
+    }
+    .member-card.studying .member-avatar { border-color: #22c55e; }
+    .member-online-badge {
+      position: absolute; right: -1px; bottom: -1px; width: 12px; height: 12px; border-radius: 50%;
+      background: #64748b; border: 2px solid var(--surface);
+    }
+    .member-online-badge.live { background: #22c55e; animation: liveBlink 1.5s infinite; }
+    .member-online-badge.idle-on { background: #3b82f6; }
+    .member-info { min-width: 0; }
+    .member-name { font-size: 14.5px; font-weight: 700; display: flex; align-items: center; gap: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .you-tag { font-size: 10px; padding: 1px 6px; border-radius: 6px; background: color-mix(in srgb, var(--ring-color) 18%, var(--surface-2)); color: var(--ring-color); font-weight: 800; }
+    .member-sub { font-size: 11.5px; color: var(--text-muted); margin-top: 2px; display: flex; align-items: center; gap: 5px; }
+    .member-sub.live-txt { color: #4ade80; font-weight: 600; }
+    [data-theme="light"] .member-sub.live-txt { color: #15803d; }
+    .member-time { text-align: right; flex-shrink: 0; }
+    .member-total { font-size: 15.5px; font-weight: 800; font-variant-numeric: tabular-nums; }
+    .member-live-sub { font-size: 11px; font-weight: 700; color: #4ade80; font-variant-numeric: tabular-nums; margin-top: 2px; }
+    [data-theme="light"] .member-live-sub { color: #15803d; }
 
     .setup-guide {
       font-size: 12px; color: var(--text-muted); line-height: 1.6;
@@ -440,7 +535,7 @@
       padding: 9px 10px; border-radius: 10px; font-size: 13px; font-weight: 700; color: var(--text-muted);
       display: inline-flex; align-items: center; justify-content: center; gap: 6px; transition: all 0.18s;
     }
-    .stats-subtab.active { background: var(--ring-grad); color: #ffffff; box-shadow: 0 4px 14px color-mix(in srgb, var(--ring-color) 32%, transparent); }
+    .stats-subtab.active { background: var(--ring-color); color: var(--ring-on-color); box-shadow: 0 4px 14px color-mix(in srgb, var(--ring-color) 32%, transparent); }
     .subtab-badge { font-size: 11px; padding: 1px 7px; border-radius: 999px; background: rgba(128, 128, 128, 0.2); font-variant-numeric: tabular-nums; }
     .stats-subtab.active .subtab-badge { background: rgba(0, 0, 0, 0.22); }
 
@@ -456,12 +551,18 @@
     .backup-banner-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
 
     .section-title { font-size: 11px; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase; color: var(--text-muted); margin: 16px 0 8px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-    .card { border-radius: 18px; padding: 14px; }
+    .card { background: var(--surface); border: 1px solid var(--border); box-shadow: inset 0 1px 0 var(--inner-hl); border-radius: 18px; padding: 14px; }
 
     .quick-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 12px 6px; margin-bottom: 12px; text-align: center; }
     .qs-val { font-size: 14px; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--text); }
     .qs-lbl { font-size: 10.5px; color: var(--text-muted); font-weight: 600; margin-top: 3px; }
 
+    .streak-banner {
+      background: linear-gradient(145deg, color-mix(in srgb, var(--ring-color) 18%, var(--surface)), var(--surface) 68%);
+      border: 1px solid color-mix(in srgb, var(--ring-color) 30%, var(--border));
+      border-radius: 18px; padding: 13px 14px; margin-bottom: 12px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
     .streak-left { display: flex; align-items: center; gap: 10px; }
     .streak-fire { font-size: 22px; line-height: 1; }
     .streak-title { font-size: 14px; font-weight: 800; }
@@ -475,14 +576,14 @@
 
     .period-tabs { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--border); border-radius: 13px; overflow: hidden; padding: 3px; gap: 3px; background: var(--surface); }
     .period-tab { padding: 8px 4px; border-radius: 9px; font-size: 12px; font-weight: 700; letter-spacing: 0.4px; color: var(--text-muted); }
-    .period-tab.active { background: var(--ring-grad); color: #ffffff; }
+    .period-tab.active { background: var(--play-bg); color: var(--play-fg); }
 
     .period-nav { display: flex; align-items: center; justify-content: space-between; margin: 10px 0 10px; gap: 8px; }
     .period-nav-btn { width: 34px; height: 34px; border-radius: 11px; background: var(--surface); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 700; }
     .period-title-wrap { display: flex; align-items: center; gap: 8px; font-size: 14.5px; font-weight: 700; }
     .today-chip { font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: color-mix(in srgb, var(--ring-color) 16%, var(--surface)); color: var(--ring-color); }
 
-    .period-summary-card { border-radius: 18px; padding: 14px; margin-bottom: 12px; }
+    .period-summary-card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 14px; margin-bottom: 12px; }
     .ps-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
     .ps-big { font-size: 28px; font-weight: 800; letter-spacing: -0.8px; line-height: 1; font-variant-numeric: tabular-nums; }
     .trend-pill { display: inline-flex; align-items: center; gap: 4px; margin-top: 6px; padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; font-variant-numeric: tabular-nums; background: var(--surface-2); color: var(--text-muted); }
@@ -493,7 +594,7 @@
 
     .chart-type-toggle { display: inline-flex; background: var(--surface-2); border-radius: 999px; padding: 2px; gap: 2px; }
     .ct-btn { padding: 4px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; color: var(--text-muted); }
-    .ct-btn.active { background: var(--ring-grad); color: #ffffff; }
+    .ct-btn.active { background: var(--ring-color); color: var(--ring-on-color); }
 
     .line-chart-wrap { width: 100%; position: relative; }
     .line-chart-svg { width: 100%; height: 165px; display: block; overflow: visible; }
@@ -569,7 +670,7 @@
     .log-day-header { display: flex; align-items: center; justify-content: space-between; padding: 10px 4px 4px; font-size: 11.5px; font-weight: 700; color: var(--text-muted); }
     .log-day-header:first-child { padding-top: 2px; }
     .log-day-sum { font-variant-numeric: tabular-nums; color: var(--text); background: var(--surface-2); padding: 2px 8px; border-radius: 999px; font-size: 11px; }
-    .session-card { border-radius: 15px; padding: 12px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; cursor: pointer; }
+    .session-card { background: var(--surface); border: 1px solid var(--border); box-shadow: inset 0 1px 0 var(--inner-hl); border-radius: 15px; padding: 12px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; cursor: pointer; }
     .session-card:active { transform: scale(0.985); }
     .session-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
     .session-stripe { width: 4px; height: 36px; border-radius: 4px; flex-shrink: 0; }
@@ -587,6 +688,7 @@
     .session-dur { font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
     .empty-state { text-align: center; padding: 24px 14px; color: var(--text-muted); font-size: 13px; }
 
+    
     /* ==================== CLOUD ACCOUNT CARD ==================== */
     .acc-card {
       background: linear-gradient(145deg, color-mix(in srgb, var(--ring-color) 14%, var(--surface)), var(--surface) 68%);
@@ -658,7 +760,7 @@
     .switch input:checked + .slider { background: var(--ring-color); }
     .switch input:checked + .slider:before { transform: translateX(20px); }
 
-    .btn-primary { width: 100%; padding: 12px; border-radius: 13px; background: var(--ring-grad); color: #ffffff; font-size: 14px; font-weight: 700; box-shadow: 0 6px 18px color-mix(in srgb, var(--ring-color) 34%, transparent); }
+    .btn-primary { width: 100%; padding: 12px; border-radius: 13px; background: var(--ring-color); color: var(--ring-on-color); font-size: 14px; font-weight: 700; }
     .btn-secondary { width: 100%; padding: 11px; border-radius: 13px; background: var(--surface-2); border: 1px solid var(--border); color: var(--text); font-size: 14px; font-weight: 600; }
     .btn-danger { width: 100%; padding: 11px; border-radius: 13px; background: rgba(239, 68, 68, 0.14); border: 1px solid rgba(239, 68, 68, 0.35); color: var(--danger); font-size: 14px; font-weight: 700; }
 
@@ -856,6 +958,7 @@
 
       <div class="sub-controls" id="sub-controls">
         <button class="text-link-btn" id="btn-prev-phase">← Prev Phase</button>
+        <button class="text-link-btn" id="btn-save-reset-pomo" style="display:none; color:#4ade80; font-weight:700;">✓ Save &amp; Reset Cycle</button>
         <button class="text-link-btn" id="btn-skip-nosave">Skip without saving →</button>
       </div>
     </div>
@@ -1253,7 +1356,7 @@
           </div>
         </div>
 
-        <div class="version-footer">Studydoro V5.2 • Audio Unlock Beep-Beep, Real-Time Live Top Notification & Session Integrity</div>
+        <div class="version-footer">Studydoro V5.3 • Paused Room Sync, Save & Reset Cycle & 1s Live Alert</div>
       </div>
     </div>
   </div>
@@ -1372,7 +1475,7 @@
     </div>
   </div>
 
-  <!-- Cloud Sync Setup Modal -->
+  <!-- Cloud Sync Setup Modal (Firebase Realtime Database REST) -->
   <div class="modal-backdrop" id="modal-cloud">
     <div class="modal">
       <div class="modal-head">
@@ -1486,7 +1589,7 @@
       <div id="edit-shamsi-preview" style="font-size:12px; color:var(--text-muted); margin:-4px 0 12px;"></div>
       <div class="form-row">
         <div class="form-group"><label class="form-label">Pages Read (optional)</label><input type="number" class="form-input" id="edit-session-pages" min="0" max="2000" placeholder="0" /></div>
-        <div class="form-group"><label class="form-label">Note (optional)</label><input type="input" class="form-input" id="edit-session-note" placeholder="Topic, chapter, etc." maxlength="80" /></div>
+        <div class="form-group"><label class="form-label">Note (optional)</label><input class="form-input" id="edit-session-note" placeholder="Topic, chapter, etc." maxlength="80" /></div>
       </div>
 
       <div class="split-box" id="split-box">
@@ -1677,6 +1780,7 @@
     }
 
     /* ==================== 2. DUAL STORAGE & CLOUD STATE ==================== */
+    // Supabase Cloud Backend (No-VPN Direct Connection)
     const SUPABASE_URL = 'https://ijcisghtteqcqltrygxd.supabase.co';
     const SUPABASE_KEY = 'sb_publishable_d1iHz3QQbqLR-MTSkGxmOw_pDhYflAP';
     const VAPID_PUBLIC_KEY = 'BExQdmQgMmYWNFq32aHH9bjz05W_ei4HwyGjfh_gSRAz4swfnQijMjqu9mv4KrQD_Uv4Mi7mS6yxO2nmYDW6GaU';
@@ -1782,7 +1886,7 @@
     let roomState = {
       userId: 'u_' + Math.random().toString(36).slice(2, 10),
       userName: '',
-      gender: 'boy',
+      gender: 'boy', // 'girl' | 'boy' | 'auto'
       dbUrl: '',
       roomCode: '',
       roomName: '',
@@ -1925,8 +2029,12 @@
       try {
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
         if (!AudioCtx) return null;
-        if (!sharedAudioCtx) sharedAudioCtx = new AudioCtx();
-        if (sharedAudioCtx.state === 'suspended') sharedAudioCtx.resume().catch(() => {});
+        if (!sharedAudioCtx || sharedAudioCtx.state === 'closed') {
+          sharedAudioCtx = new AudioCtx();
+        }
+        if (sharedAudioCtx.state === 'suspended') {
+          sharedAudioCtx.resume().catch(() => {});
+        }
         return sharedAudioCtx;
       } catch {
         return null;
@@ -1937,12 +2045,12 @@
       try {
         const ctx = unlockSharedAudio();
         if (!ctx) return;
-        const scheduleNotes = () => {
+        const triggerNotes = () => {
           const now = ctx.currentTime + 0.02;
-          // ~1.0s crisp two-tone "beep-beep": beep 1 (0.00-0.36s), pause (0.14s), beep 2 (0.50-0.92s)
+          // ~1s crisp two-tone "beep-beep": 0.0s-0.36s beep 1, 0.50s-0.88s beep 2
           const notes = [
             { start: 0.00, dur: 0.36, freq: 880 },
-            { start: 0.50, dur: 0.42, freq: 1046.5 }
+            { start: 0.50, dur: 0.38, freq: 1046.5 }
           ];
           notes.forEach((n) => {
             const osc = ctx.createOscillator();
@@ -1950,7 +2058,7 @@
             osc.type = 'sine';
             osc.frequency.setValueAtTime(n.freq, now + n.start);
             gain.gain.setValueAtTime(0.0001, now + n.start);
-            gain.gain.exponentialRampToValueAtTime(0.32, now + n.start + 0.025);
+            gain.gain.exponentialRampToValueAtTime(0.26, now + n.start + 0.025);
             gain.gain.exponentialRampToValueAtTime(0.0001, now + n.start + n.dur);
             osc.connect(gain);
             gain.connect(ctx.destination);
@@ -1958,28 +2066,38 @@
             osc.stop(now + n.start + n.dur + 0.02);
           });
         };
-        if (ctx.state === 'suspended') ctx.resume().then(scheduleNotes).catch(() => {});
-        else scheduleNotes();
+        if (ctx.state === 'suspended') {
+          ctx.resume().then(triggerNotes).catch(() => {});
+        } else {
+          triggerNotes();
+        }
       } catch {}
     }
 
     let stickyNotifInFlight = false;
     let stickyNotifPending = false;
-    function updateStickyTopNotification() {
+    let lastStickyRenderedKey = '';
+
+    function updateStickyTopNotification(force = false) {
       if (!('Notification' in window) || Notification.permission !== 'granted') return;
       if (!('serviceWorker' in navigator)) return;
+      const elapsed = getElapsedSec();
+      const isIdle = !active.running && elapsed === 0;
+      const stateKey = isIdle ? 'idle' : `${active.mode}|${active.phase}|${active.cycle}|${active.running}|${elapsed}|${settings.selectedTagId}`;
+      if (!force && stateKey === lastStickyRenderedKey) return;
+
       if (stickyNotifInFlight) {
         stickyNotifPending = true;
         return;
       }
       stickyNotifInFlight = true;
-      const elapsed = getElapsedSec();
-      const isIdle = !active.running && elapsed === 0;
-      navigator.serviceWorker.ready.then(async (reg) => {
+      lastStickyRenderedKey = stateKey;
+
+      navigator.serviceWorker.ready.then((reg) => {
         if (isIdle) {
-          const list = await reg.getNotifications({ tag: 'studydoro-top-live' });
-          list.forEach((n) => n.close());
-          return;
+          return reg.getNotifications({ tag: 'studydoro-top-live' }).then((list) => {
+            list.forEach((n) => n.close());
+          });
         }
         const tagObj = getTag(settings.selectedTagId);
         const tagLabel = getTagFullLabel(tagObj);
@@ -1988,8 +2106,8 @@
         if (active.mode === 'pomodoro') {
           if (active.phase === 'focus') {
             const rem = Math.max(0, active.targetSec - elapsed);
-            title = active.running ? `🍅 Pomodoro Focus • ${formatTimerText(rem)}` : `⏸ Pomodoro Paused • ${formatTimerText(rem)}`;
-            body = `${tagLabel} (Cycle ${active.cycle}/${settings.pomoCycles})`;
+            title = active.running ? `🍅 Focus • ${formatTimerText(rem)}` : `⏸ Focus Paused • ${formatTimerText(rem)}`;
+            body = `${tagLabel} • Cycle ${active.cycle}/${settings.pomoCycles}`;
           } else {
             const rem = Math.max(0, active.targetSec - elapsed);
             title = active.running ? `☕ Break • ${formatTimerText(rem)}` : `⏸ Break Paused • ${formatTimerText(rem)}`;
@@ -2003,20 +2121,20 @@
           title = active.running ? `⏱ Stopwatch • ${formatTimerText(elapsed)}` : `⏸ Stopwatch Paused • ${formatTimerText(elapsed)}`;
           body = `${tagLabel} • Counting up`;
         }
-        await reg.showNotification(title, {
+        return reg.showNotification(title, {
           body,
           icon: './icon-192.png',
           badge: './icon-192.png',
           tag: 'studydoro-top-live',
           renotify: false,
           silent: true,
-          requireInteraction: active.running
+          requireInteraction: Boolean(active.running)
         });
       }).catch(() => {}).finally(() => {
         stickyNotifInFlight = false;
         if (stickyNotifPending) {
           stickyNotifPending = false;
-          updateStickyTopNotification();
+          updateStickyTopNotification(true);
         }
       });
     }
@@ -2356,7 +2474,7 @@
     }
 
     function finishAndSave() {
-      haptic(12); unlockSharedAudio(); const now = Date.now(), elapsed = getElapsedSec(now);
+      haptic(12); const now = Date.now(), elapsed = getElapsedSec(now);
       if (active.mode === 'pomodoro') {
         if (active.phase === 'focus') {
           if (elapsed < 15) { advancePomodoroPhase(false, 0, now, false); showToast('Skipped to break'); }
@@ -2476,6 +2594,7 @@
       const gradStroke = overtime ? ringHex : 'url(#studydoroRingGrad)';
       const isBreak = active.mode === 'pomodoro' && active.phase !== 'focus';
       const exactRem = Math.max(0, active.targetSec - exactElapsed);
+      // Strictly linear fraction 1.0 -> 0.0 from the very first second
       const remFrac = Math.max(0, Math.min(1, exactRem / Math.max(1, active.targetSec)));
       const hasStarted = exactElapsed > 0.2;
 
@@ -2520,6 +2639,7 @@
         const dot = polar(cx, cy, r, deg >= 359.7 ? 0 : deg);
         html += `<circle cx="${dot.x.toFixed(2)}" cy="${dot.y.toFixed(2)}" r="9" fill="${ringHex}" stroke="#ffffff" stroke-width="3"/>`;
       } else if (active.mode === 'pomodoro' && !isBreak && settings.pomoCycles > 1) {
+        // Multi-cycle Pomodoro: Cycles arranged CCW starting from 12 o'clock (360° -> 0°)
         const N = settings.pomoCycles;
         const sector = 360 / N;
         const gap = Math.max(5, Math.min(12, 44 / N));
@@ -2553,6 +2673,7 @@
           html += `<circle cx="${knobPos.x.toFixed(2)}" cy="${knobPos.y.toFixed(2)}" r="${knobR}" fill="${pair.start}" stroke="#ffffff" stroke-width="3"/>`;
         }
       } else {
+        // TIMER, BREAK & 1-CYCLE POMODORO: Full 360° dual-layer chromatic gradient ring with glowing head orb
         const span = 359.7 * remFrac;
         const cap = hasStarted ? 'butt' : 'round';
         html += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="var(--ring-track)" stroke-width="12"/>`;
@@ -2710,6 +2831,11 @@
       }
 
       document.getElementById('sub-controls').style.visibility = active.mode === 'pomodoro' ? 'visible' : 'hidden';
+      const saveResetBtn = document.getElementById('btn-save-reset-pomo');
+      if (saveResetBtn) {
+        const showSaveReset = active.mode === 'pomodoro' && active.phase === 'focus' && !active.running && elapsed >= 15;
+        saveResetBtn.style.display = showSaveReset ? 'inline-block' : 'none';
+      }
       const bBtn = document.getElementById('btn-streak-bonus');
       if (bBtn) bBtn.style.display = computeStreak() >= 3 ? 'inline-block' : 'none';
     }
@@ -2760,6 +2886,7 @@
           ${deskBase}
         </svg>`;
       } else {
+        // Resting: head tilted onto folded arms directly on the desk, preserving Desk A / Desk B hair silhouette
         const restHead = gender === 'girl'
           ? `<path d="M12 20c0-3.4 2.6-5.8 6-5.8s6 2.4 6 5.8v3.2c0 1.2-.9 2-2 2h-8c-1.1 0-2-.8-2-2z" fill="none" stroke="${c}" stroke-width="1.6"/>
              <circle cx="18" cy="20.2" r="3.4" fill="none" stroke="${c}" stroke-width="1.6"/>`
@@ -2789,18 +2916,21 @@
 
     function buildMyMemberPayload() {
       const tag = getTag(settings.selectedTagId);
-      const isStudying = active.running && (active.mode === 'stopwatch' || active.mode === 'timer' || active.phase === 'focus');
-      const liveStartedAt = isStudying ? (Date.now() - getElapsedSec() * 1000) : null;
+      const isFocusPhase = (active.mode === 'stopwatch' || active.mode === 'timer' || active.phase === 'focus');
+      const isStudying = active.running && isFocusPhase;
+      const elapsedNow = getElapsedSec();
+      const liveStartedAt = isStudying ? (Date.now() - elapsedNow * 1000) : null;
+      const pausedUnsavedSec = (!active.running && isFocusPhase && elapsedNow > 0) ? elapsedNow : 0;
       const wk = getMyWeekStats();
       return {
         userId: roomState.userId,
         name: roomState.userName || 'Student',
         gender: roomState.gender || 'auto',
         todayKey: getStudyDayKey(Date.now()),
-        todaySec: getMyTodaySec(),
+        todaySec: getMyTodaySec() + pausedUnsavedSec,
         todayPages: getMyTodayPages(),
         weekKey: wk.weekKey,
-        weekSec: wk.weekSec,
+        weekSec: wk.weekSec + pausedUnsavedSec,
         weekPages: wk.weekPages,
         streak: computeStreak(),
         goalMin: settings.dailyGoalMin || 420,
@@ -2814,7 +2944,7 @@
       };
     }
 
-    let syncStatus = 'offline';
+    let syncStatus = 'offline'; // 'offline' | 'syncing' | 'online'
 
     async function syncRoomPresence(forcePull = false) {
       if (!roomState.roomCode) return;
@@ -2885,6 +3015,7 @@
           }
           merged[roomState.userId] = me;
           roomState.members = merged;
+          // Check incoming YPT Wake Up / Let's Study nudges addressed to me
           Object.values(merged).forEach((mem) => {
             if (!mem || mem.userId === roomState.userId || !mem.nudge) return;
             const n = mem.nudge;
@@ -2958,6 +3089,7 @@
         return;
       }
 
+      // Top YPT live banner
       const curTag = getTag(settings.selectedTagId);
       const elapsedNow = getElapsedSec();
       const isMyStudying = active.running && (active.mode === 'stopwatch' || active.mode === 'timer' || active.phase === 'focus');
@@ -2970,6 +3102,7 @@
         : formatTimerText(Math.max(0, active.targetSec - elapsedNow));
       document.getElementById('btn-ypt-quick-toggle').textContent = active.running ? '❚❚' : '▶';
 
+      // Multi-group pills
       const joinedEl = document.getElementById('ypt-joined-rooms');
       if (joinedEl && roomState.joinedRooms.length > 1) {
         joinedEl.innerHTML = roomState.joinedRooms.map((rc) =>
@@ -3491,7 +3624,7 @@
 
       const W = 340, H = 158, padL = 34, padR = 10, padT = 14, padB = 24;
       const plotW = W - padL - padR, plotH = H - padT - padB;
-      const useHours = rawMax >= 10800;
+      const useHours = rawMax >= 10800; // Use whole hours only at >= 3h so 3 steps never repeat 0h/1h
       const niceMax = useHours ? Math.ceil(rawMax / 10800) * 10800 : Math.ceil(rawMax / 900) * 900;
       const maxVal = Math.max(900, niceMax);
       const accent = getEffectiveRingHex();
@@ -4002,6 +4135,7 @@
         if (!confirm('Delete this tag permanently? Existing sessions will move to another tag.')) return;
         const remaining = tags.filter((t) => t.id !== delId && t.parentId !== delId);
         const fb = (remaining[0] || tags.find((t) => t.id !== delId)).id;
+        // Also detach any children of delId
         tags.forEach((t) => { if (t.parentId === delId) t.parentId = ''; });
         tags = tags.filter((t) => t.id !== delId);
         if (!accountState.deletedTagIds.includes(delId)) accountState.deletedTagIds.push(delId);
@@ -4154,7 +4288,7 @@
       const a = document.createElement('a'); a.href = url; a.download = filename; document.body.appendChild(a); a.click(); a.remove();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
     }
-    const buildBackupPayload = () => JSON.stringify({ app: 'Studydoro', version: 5.2, exportedAt: Date.now(), settings, tags, sessions }, null, 2);
+    const buildBackupPayload = () => JSON.stringify({ app: 'Studydoro', version: 5.3, exportedAt: Date.now(), settings, tags, sessions }, null, 2);
 
     async function shareOrDownloadBackup() {
       const filename = `studydoro-backup-${getLocalDayKey(new Date())}.json`, content = buildBackupPayload();
@@ -4263,7 +4397,7 @@
     });
 
     /* ==================== 10.5 CLOUD ACCOUNT & AUTO-SYNC ENGINE ==================== */
-    let accSyncStatus = 'idle';
+    let accSyncStatus = 'idle'; // 'idle' | 'syncing' | 'ok' | 'offline'
     let cloudSyncDebounce = null;
     let authMode = 'login';
 
@@ -4294,6 +4428,7 @@
         const hashBuf = await crypto.subtle.digest('SHA-256', data);
         return Array.from(new Uint8Array(hashBuf)).map((b) => b.toString(16).padStart(2, '0')).join('');
       }
+      // Fallback non-HTTPS hash
       let h = 2166136261;
       for (let i = 0; i < msg.length; i++) { h ^= msg.charCodeAt(i); h = Math.imul(h, 16777619); }
       return 'fb_' + (h >>> 0).toString(16);
@@ -4308,6 +4443,7 @@
       const mergedDeletedSet = new Set([...(accountState.deletedIds || []), ...cDeleted]);
       accountState.deletedIds = [...mergedDeletedSet].slice(-500);
 
+      // Merge tags by ID (respect deletedTagIds so deleted tags never come back)
       const cDeletedTags = Array.isArray(cloudData.deletedTagIds) ? cloudData.deletedTagIds : [];
       const mergedDelTags = new Set([...(accountState.deletedTagIds || []), ...cDeletedTags]);
       accountState.deletedTagIds = [...mergedDelTags].slice(-200);
@@ -4326,6 +4462,7 @@
       if (tagMap.size > 0) tags = [...tagMap.values()];
       else if (tags.length === 0) tags = [{ id: 'tag_custom_1', name: 'General', color: '#ff6b1a', updatedAt: Date.now() }];
 
+      // Merge sessions by ID (prefer newer updatedAt, respect deletedIds)
       const sessMap = new Map();
       const ingest = (arr) => {
         if (!Array.isArray(arr)) return;
@@ -4342,6 +4479,7 @@
       ingest(sessions);
       sessions = [...sessMap.values()].sort((a, b) => a.startTime - b.startTime);
 
+      // Restore settings from cloud on fresh device / cleared browser
       if (cloudData.settings && (isInitialLogin && localWasEmpty)) {
         settings = { ...DEFAULT_SETTINGS, ...cloudData.settings };
       }
@@ -4578,6 +4716,29 @@
     document.getElementById('btn-discard').addEventListener('click', discardCurrent);
     document.getElementById('btn-finish').addEventListener('click', finishAndSave);
     document.getElementById('btn-prev-phase').addEventListener('click', stepBackPomodoroPhase);
+    function savePausedPomodoroAndResetCycle() {
+      if (active.mode !== 'pomodoro' || active.phase !== 'focus') return;
+      const now = Date.now();
+      const elapsed = getElapsedSec(now);
+      if (elapsed < 15) {
+        showToast('At least 15s needed to save');
+        return;
+      }
+      haptic(14);
+      const startTs = active.sessionStartTs || (now - elapsed * 1000);
+      const logged = logSession(elapsed, startTs, 'pomodoro');
+      active = createIdleActive('pomodoro');
+      saveActive();
+      renderAllCurrent();
+      if (logged) {
+        playCompletionBeepBeep();
+        showToast(`Saved ${formatDuration(logged.durationSec)} & reset cycle to 1/${settings.pomoCycles}`, { loggedId: logged.id });
+        openPagesPopup(logged.id);
+      }
+    }
+
+    document.getElementById('btn-save-reset-pomo').addEventListener('click', savePausedPomodoroAndResetCycle);
+
     document.getElementById('btn-skip-nosave').addEventListener('click', () => {
       if (active.mode !== 'pomodoro') return;
       advancePomodoroPhase(false, 0, Date.now(), false); renderTimerView(); showToast('Skipped phase without saving');
@@ -4619,7 +4780,7 @@
     document.getElementById('btn-logs-today').addEventListener('click', () => { periodAnchor = getStudyNowDate(); renderStatsView(); });
 
     document.addEventListener('visibilitychange', () => {
-      updateStickyTopNotification();
+      updateStickyTopNotification(true);
       if (!document.hidden) {
         syncWakeLock();
         renderAllCurrent();
@@ -4629,22 +4790,17 @@
       }
     });
 
-    let lastStickyNotifSec = -1;
+    // Fast 200ms UI tick for Timer completion & live Room members
     setInterval(() => {
       if (active.running) {
         if (currentView === 'timer') renderTimerView();
         else checkCompletion();
-        const curSec = getElapsedSec();
-        if (curSec !== lastStickyNotifSec) {
-          lastStickyNotifSec = curSec;
-          updateStickyTopNotification();
-        }
-      } else {
-        lastStickyNotifSec = -1;
+        updateStickyTopNotification(false);
       }
       if (currentView === 'rooms' && roomState.roomCode) renderRoomsView();
     }, 200);
 
+    // Adaptive heartbeat: 15s while active, 45s while tab is hidden (saves battery & bandwidth)
     let lastHeartbeatAt = 0;
     setInterval(() => {
       const nowMs = Date.now();
@@ -4654,6 +4810,7 @@
       if (roomState.roomCode) syncRoomPresence(false);
       if (accountState.username && accountState.dirty && navigator.onLine) syncCloudAccount(false);
     }, 5000);
+
 
     document.querySelectorAll('#room-gender-picker .gender-btn').forEach((btn) =>
       btn.addEventListener('click', () => {
@@ -4673,6 +4830,7 @@
       renderRoomsView();
       haptic(6);
     });
+
 
     document.getElementById('btn-ypt-add-group').addEventListener('click', () => {
       const code = prompt('کد دعوت گروه جدید را وارد کن (مثلاً STD-1234):');
@@ -4714,7 +4872,7 @@
       if (accountState.username) syncCloudAccount(false);
     });
 
-    document.getElementById('btn-raise-pages-goal').addEventListener('click', () => {
+        document.getElementById('btn-raise-pages-goal').addEventListener('click', () => {
       haptic(10);
       settings.dailyGoalPages = Math.min(2000, (parseInt(settings.dailyGoalPages, 10) || 30) + 5);
       saveSettings();
@@ -4729,6 +4887,7 @@
       renderTimerView();
       showToast(`Daily goal updated to ${formatDurationHM(settings.dailyGoalMin * 60)}`);
     });
+
 
     window.studydoroApplyTagList = function(items) {
       if (!Array.isArray(items) || items.length === 0) return;
@@ -4770,4 +4929,4 @@
   })();
   </script>
 </body>
-                                                                                                                    </html>
+</html>
