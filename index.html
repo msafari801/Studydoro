@@ -1232,7 +1232,10 @@
               <div style="font-size:18px; font-weight:800;" id="active-room-title">Study Room</div>
               <div style="font-size:12px; color:var(--text-muted); margin-top:2px;" id="active-room-stats">0 online • 0 studying now</div>
             </div>
-            <button class="pill-btn" id="btn-sync-room-now" title="Force Sync Now">↻ Sync</button>
+            <div style="display:flex; gap:6px; align-items:center;">
+              <button class="pill-btn" id="btn-enable-webpush" title="Enable Lock-Screen Push Alerts">🔔 Alerts</button>
+              <button class="pill-btn" id="btn-sync-room-now" title="Force Sync Now">↻ Sync</button>
+            </div>
           </div>
 
           <div class="room-code-box">
@@ -1352,7 +1355,7 @@
           </div>
         </div>
 
-        <div class="version-footer">Studydoro v4.91 • Multi-Tone Ring Gradients & YPT Wake-Up Nudges</div>
+        <div class="version-footer">Studydoro v4.92 • True Background Web Push & Lock-Screen Wake-Up</div>
       </div>
     </div>
   </div>
@@ -1779,6 +1782,7 @@
     // Supabase Cloud Backend (No-VPN Direct Connection)
     const SUPABASE_URL = 'https://ijcisghtteqcqltrygxd.supabase.co';
     const SUPABASE_KEY = 'sb_publishable_d1iHz3QQbqLR-MTSkGxmOw_pDhYflAP';
+    const VAPID_PUBLIC_KEY = 'BExQdmQgMmYWNFq32aHH9bjz05W_ei4HwyGjfh_gSRAz4swfnQijMjqu9mv4KrQD_Uv4Mi7mS6yxO2nmYDW6GaU';
     const DEFAULT_CLOUD_URL = SUPABASE_URL;
     function sbHeaders(extra = {}) {
       return { 'apikey': SUPABASE_KEY, 'Content-Type': 'application/json', ...extra };
@@ -1945,9 +1949,77 @@
         .reduce((a, s) => a + (parseInt(s.pages, 10) || 0), 0);
     }
 
+    function urlBase64ToUint8Array(base64String) {
+      const padding = '='.repeat((4 - (base64String.length % 4)) % 4);
+      const base64 = (base64String + padding).replace(/-/g, '+').replace(/_/g, '/');
+      const rawData = atob(base64);
+      const outputArray = new Uint8Array(rawData.length);
+      for (let i = 0; i < rawData.length; ++i) outputArray[i] = rawData.charCodeAt(i);
+      return outputArray;
+    }
+
+    async function registerWebPushSubscription(askPermission = false) {
+      try {
+        if (!('serviceWorker' in navigator) || !('PushManager' in window) || !('Notification' in window)) return null;
+        if (!roomState || !roomState.userId) return null;
+        if (Notification.permission === 'denied') return null;
+        if (Notification.permission === 'default') {
+          if (!askPermission) return null;
+          const perm = await Notification.requestPermission();
+          if (perm !== 'granted') return null;
+        }
+        const reg = await navigator.serviceWorker.ready;
+        let sub = await reg.pushManager.getSubscription();
+        if (!sub) {
+          sub = await reg.pushManager.subscribe({
+            userVisibleOnly: true,
+            applicationServerKey: urlBase64ToUint8Array(VAPID_PUBLIC_KEY)
+          });
+        }
+        if (sub && navigator.onLine) {
+          await fetch(`${SUPABASE_URL}/rest/v1/push_subscriptions?on_conflict=user_id`, {
+            method: 'POST',
+            headers: sbHeaders({ 'Prefer': 'resolution=merge-duplicates,return=minimal' }),
+            body: JSON.stringify({
+              user_id: roomState.userId,
+              subscription: sub.toJSON(),
+              updated_at: Date.now()
+            })
+          });
+        }
+        return sub;
+      } catch {
+        return null;
+      }
+    }
+
+    async function triggerRemoteWebPush(toUserId, fromName, type, roomTitle) {
+      if (!navigator.onLine || !toUserId) return;
+      try {
+        await fetch(`${SUPABASE_URL}/functions/v1/send-push`, {
+          method: 'POST',
+          headers: {
+            'Authorization': `Bearer ${SUPABASE_KEY}`,
+            'apikey': SUPABASE_KEY,
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            to_user_id: toUserId,
+            from_name: fromName || 'Friend',
+            type: type || 'wakeup',
+            room_name: roomTitle || 'Study Room'
+          })
+        });
+      } catch {}
+    }
+
     function requestAlertPermissionIfNeeded() {
       if ('Notification' in window && Notification.permission === 'default') {
-        Notification.requestPermission().catch(() => {});
+        Notification.requestPermission().then((p) => {
+          if (p === 'granted') registerWebPushSubscription(false);
+        }).catch(() => {});
+      } else if ('Notification' in window && Notification.permission === 'granted') {
+        registerWebPushSubscription(false);
       }
     }
 
@@ -3029,6 +3101,7 @@
             saveRoom();
             closeModal('modal-member-detail');
             showToast(type === 'wakeup' ? `⏰ Sent Wake Up alert to ${m.name}!` : `🔥 Sent Let's Study alert to ${m.name}!`);
+            triggerRemoteWebPush(m.userId, roomState.userName || 'Friend', type, roomState.roomName || roomState.roomCode);
             await syncRoomPresence(false);
           };
           document.getElementById('btn-nudge-wakeup').onclick = () => sendNudge('wakeup');
@@ -3101,6 +3174,7 @@
       roomState.roomName = (typeof roomTitle === 'string' && roomTitle !== 'unverified') ? roomTitle : `Room ${code}`;
       if (!roomState.joinedRooms.includes(code)) roomState.joinedRooms.push(code);
       saveRoom();
+      registerWebPushSubscription(true);
       await syncRoomPresence(true);
       renderRoomsView();
       showToast(`Joined ${code}`);
@@ -3127,6 +3201,7 @@
           });
         } catch {}
       }
+      registerWebPushSubscription(true);
       await syncRoomPresence(true);
       renderRoomsView();
       showToast(`Created room ${code}`);
@@ -3159,8 +3234,17 @@
       showToast(`Left ${leftCode}`);
     });
 
+    document.getElementById('btn-enable-webpush').addEventListener('click', async () => {
+      haptic(8);
+      const sub = await registerWebPushSubscription(true);
+      if (sub) showToast('🔔 Background Lock-Screen Alerts Active!');
+      else if (Notification.permission === 'denied') showToast('Notifications blocked in browser settings');
+      else showToast('Allow notifications when prompted');
+    });
+
     document.getElementById('btn-sync-room-now').addEventListener('click', () => {
       haptic(8);
+      registerWebPushSubscription(false);
       syncRoomPresence(true);
       showToast('Syncing study room...');
     });
@@ -3168,7 +3252,7 @@
     window.addEventListener('online', () => {
       updateAccountUI();
       if (accountState.username) syncCloudAccount(false);
-      if (roomState.roomCode) syncRoomPresence(true);
+      if (roomState.roomCode) { registerWebPushSubscription(false); syncRoomPresence(true); }
       if (accountState.username || roomState.roomCode) showToast('Back online — data synced');
     });
 
@@ -4030,7 +4114,7 @@
       const a = document.createElement('a'); a.href = url; a.download = filename; document.body.appendChild(a); a.click(); a.remove();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
     }
-    const buildBackupPayload = () => JSON.stringify({ app: 'Studydoro', version: 4.91, exportedAt: Date.now(), settings, tags, sessions }, null, 2);
+    const buildBackupPayload = () => JSON.stringify({ app: 'Studydoro', version: 4.92, exportedAt: Date.now(), settings, tags, sessions }, null, 2);
 
     async function shareOrDownloadBackup() {
       const filename = `studydoro-backup-${getLocalDayKey(new Date())}.json`, content = buildBackupPayload();
