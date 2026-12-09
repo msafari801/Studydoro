@@ -2829,20 +2829,29 @@
       if (currentView === 'rooms') updateRoomStatusPill();
 
       const targetCodes = [...new Set([roomState.roomCode, ...(roomState.joinedRooms || [])])];
+      const payloadSig = JSON.stringify({
+        s: me.todaySec, p: me.todayPages, st: me.isStudying,
+        t: me.activeTag, c: me.tagColor, n: me.name, g: me.gender,
+        ndg: me.nudge ? me.nudge.id : null
+      });
+      const lastPushSig = window.__studydoroLastRoomSig || '';
+      const shouldPush = forcePull || (payloadSig !== lastPushSig);
       try {
-        // Push my current day's total study time & pages to ALL joined groups
-        await Promise.all(targetCodes.map((rc) =>
-          fetch(`${base}/rest/v1/room_members?on_conflict=room_code,user_id`, {
-            method: 'POST',
-            headers: sbHeaders({ 'Prefer': 'resolution=merge-duplicates,return=minimal' }),
-            body: JSON.stringify({
-              room_code: rc,
-              user_id: roomState.userId,
-              data: me,
-              last_seen: Date.now()
+        if (shouldPush) {
+          await Promise.all(targetCodes.map((rc) =>
+            fetch(`${base}/rest/v1/room_members?on_conflict=room_code,user_id`, {
+              method: 'POST',
+              headers: sbHeaders({ 'Prefer': 'resolution=merge-duplicates,return=minimal' }),
+              body: JSON.stringify({
+                room_code: rc,
+                user_id: roomState.userId,
+                data: me,
+                last_seen: Date.now()
+              })
             })
-          })
-        ));
+          ));
+          window.__studydoroLastRoomSig = payloadSig;
+        }
 
         const codeEnc = encodeURIComponent(roomState.roomCode);
         const [roomRes, memRes] = await Promise.all([
@@ -3089,14 +3098,35 @@
           nudgeBox.style.display = 'none';
         } else {
           nudgeBox.style.display = 'grid';
+          const WAKEUP_COOLDOWN_MS = 24 * 3600 * 1000;
+          const STUDY_COOLDOWN_MS = 6 * 3600 * 1000;
+          roomState.lastNudgeSentAt = roomState.lastNudgeSentAt || {};
+          roomState.lastWakeupSentAt = roomState.lastWakeupSentAt || {};
           const sendNudge = async (type) => {
+            const nowTs = Date.now();
+            const isWakeup = type === 'wakeup';
+            const cooldownMs = isWakeup ? WAKEUP_COOLDOWN_MS : STUDY_COOLDOWN_MS;
+            const mapObj = isWakeup ? roomState.lastWakeupSentAt : roomState.lastNudgeSentAt;
+            const lastSent = mapObj[m.userId] || 0;
+            const remainingMs = cooldownMs - (nowTs - lastSent);
+            if (remainingMs > 0) {
+              const remMin = Math.ceil(remainingMs / 60000);
+              const remH = Math.floor(remMin / 60);
+              const remM = remMin % 60;
+              const waitTxt = remH > 0 ? `${remH}h ${remM}m` : `${remM}m`;
+              const limitLabel = isWakeup ? '24h / once a day limit' : '6h limit';
+              haptic(8);
+              showToast(`⏳ You can send ${isWakeup ? 'Wake Up' : "Let's Study"} to ${m.name} again in ${waitTxt} (${limitLabel})`);
+              return;
+            }
             requestAlertPermissionIfNeeded();
             haptic(12);
+            mapObj[m.userId] = nowTs;
             roomState.outgoingNudge = {
-              id: 'ndg_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
+              id: 'ndg_' + nowTs + '_' + Math.random().toString(36).slice(2, 5),
               toUserId: m.userId,
               type,
-              ts: Date.now()
+              ts: nowTs
             };
             saveRoom();
             closeModal('modal-member-detail');
@@ -3706,7 +3736,11 @@
         renderHeatmap();
 
         const tagMap = new Map();
-        periodSessions.forEach((s) => tagMap.set(s.tagId, (tagMap.get(s.tagId) || 0) + s.durationSec));
+        periodSessions.forEach((s) => {
+          const curT = getTag(s.tagId);
+          const rootId = (curT && curT.parentId && tags.some((x) => x.id === curT.parentId)) ? curT.parentId : s.tagId;
+          tagMap.set(rootId, (tagMap.get(rootId) || 0) + s.durationSec);
+        });
         const sortedTags = [...tagMap.entries()].sort((a, b) => b[1] - a[1]);
         renderDonutChart(sortedTags, totalSec);
 
@@ -4601,11 +4635,16 @@
       if (currentView === 'rooms' && roomState.roomCode) renderRoomsView();
     }, 200);
 
-    // Background heartbeat every 15s for Room & pending Cloud Account sync
+    // Adaptive heartbeat: 15s while active, 45s while tab is hidden (saves battery & bandwidth)
+    let lastHeartbeatAt = 0;
     setInterval(() => {
+      const nowMs = Date.now();
+      const minGap = document.hidden ? 45000 : 15000;
+      if (nowMs - lastHeartbeatAt < minGap) return;
+      lastHeartbeatAt = nowMs;
       if (roomState.roomCode) syncRoomPresence(false);
       if (accountState.username && accountState.dirty && navigator.onLine) syncCloudAccount(false);
-    }, 15000);
+    }, 5000);
 
 
     document.querySelectorAll('#room-gender-picker .gender-btn').forEach((btn) =>
