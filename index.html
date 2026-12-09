@@ -1352,7 +1352,7 @@
           </div>
         </div>
 
-        <div class="version-footer">Studydoro v4.9 • Sunset-Sky Gradient UI & High-Contrast Design</div>
+        <div class="version-footer">Studydoro v4.91 • Multi-Tone Ring Gradients & YPT Wake-Up Nudges</div>
       </div>
     </div>
   </div>
@@ -1462,6 +1462,11 @@
           <span id="md-pages-goal-txt">0 / 30p (0%)</span>
         </div>
         <div class="goal-pages-bar-wrap" style="margin-top:0;"><div class="goal-pages-bar-fill" id="md-pages-goal-bar"></div></div>
+      </div>
+
+      <div id="md-nudge-actions" style="display:none; grid-template-columns:1fr 1fr; gap:8px; margin-top:12px;">
+        <button type="button" class="btn-secondary" id="btn-nudge-wakeup" style="font-weight:800;">⏰ Wake Up!</button>
+        <button type="button" class="btn-primary" id="btn-nudge-study">🔥 Let's Study!</button>
       </div>
     </div>
   </div>
@@ -1789,17 +1794,25 @@
     };
 
     const SWATCHES = ['#ff6b1a', '#22c55e', '#3b82f6', '#a855f7', '#ec4899', '#eab308', '#06b6d4', '#ef4444'];
-    const RING_SWATCHES = ['#ff7a45', '#3b82f6', '#22c55e', '#a855f7', '#ec4899', '#06b6d4', '#eab308', '#e5e7eb'];
+    const RING_SWATCHES = [
+      '#ff7a45', '#22c55e', '#3b82f6', '#a855f7', '#ec4899', '#06b6d4', '#eab308',
+      '#10b981', '#6366f1', '#f43f5e', '#14b8a6', '#8b5cf6', '#f97316', '#e5e7eb'
+    ];
     const RING_GRAD_PAIRS = {
-      '#ff7a45': { start: '#ff7a45', mid: '#d6988f', end: '#56b4e9' },
-      '#ff6b1a': { start: '#ff7a45', mid: '#d6988f', end: '#56b4e9' },
-      '#3b82f6': { start: '#3b82f6', mid: '#6366f1', end: '#38bdf8' },
-      '#22c55e': { start: '#22c55e', mid: '#10b981', end: '#38bdf8' },
-      '#a855f7': { start: '#a855f7', mid: '#ec4899', end: '#6366f1' },
-      '#ec4899': { start: '#ec4899', mid: '#f43f5e', end: '#fb923c' },
-      '#06b6d4': { start: '#06b6d4', mid: '#3b82f6', end: '#34d399' },
-      '#eab308': { start: '#f59e0b', mid: '#fb923c', end: '#fde047' },
-      '#e5e7eb': { start: '#e2e8f0', mid: '#94a3b8', end: '#cbd5e1' }
+      '#ff7a45': { name: 'Sunset Coral → Sky', start: '#ff7a45', mid: '#d6988f', end: '#56b4e9' },
+      '#ff6b1a': { name: 'Sunset Coral → Sky', start: '#ff7a45', mid: '#d6988f', end: '#56b4e9' },
+      '#22c55e': { name: 'Emerald Mint → Cyan', start: '#22c55e', mid: '#2dd4bf', end: '#38bdf8' },
+      '#3b82f6': { name: 'Cobalt → Violet Sky', start: '#3b82f6', mid: '#818cf8', end: '#38bdf8' },
+      '#a855f7': { name: 'Orchid → Electric Rose', start: '#a855f7', mid: '#ec4899', end: '#38bdf8' },
+      '#ec4899': { name: 'Sakura → Warm Peach', start: '#ec4899', mid: '#f472b6', end: '#fb923c' },
+      '#06b6d4': { name: 'Lagoon → Lime Glow', start: '#06b6d4', mid: '#34d399', end: '#a3e635' },
+      '#eab308': { name: 'Solar Gold → Coral', start: '#facc15', mid: '#fb923c', end: '#f43f5e' },
+      '#10b981': { name: 'Aurora Borealis', start: '#10b981', mid: '#06b6d4', end: '#8b5cf6' },
+      '#6366f1': { name: 'Midnight Indigo → Cyan', start: '#6366f1', mid: '#3b82f6', end: '#2dd4bf' },
+      '#f43f5e': { name: 'Crimson → Amber', start: '#f43f5e', mid: '#fb7185', end: '#fbbf24' },
+      '#14b8a6': { name: 'Teal Oasis → Gold', start: '#14b8a6', mid: '#38bdf8', end: '#fde047' },
+      '#8b5cf6': { name: 'Cyberpunk Neon', start: '#8b5cf6', mid: '#d946ef', end: '#06b6d4' },
+      '#e5e7eb': { name: 'Nordic Silver', start: '#f8fafc', mid: '#94a3b8', end: '#64748b' }
     };
 
     const DEFAULT_TAGS = [
@@ -1874,8 +1887,11 @@
       roomName: '',
       joinedRooms: [],
       members: {},
+      outgoingNudge: null,
+      seenNudgeIds: [],
       ...loadJSON(KEYS.ROOM, {})
     };
+    if (!Array.isArray(roomState.seenNudgeIds)) roomState.seenNudgeIds = [];
     if (!Array.isArray(roomState.joinedRooms)) roomState.joinedRooms = [];
     const saveRoom = () => saveJSON(KEYS.ROOM, roomState);
 
@@ -2384,10 +2400,15 @@
       amb.classList.toggle('running', active.running && !isDraggingRing);
 
       let html = `<defs>
-        <linearGradient id="studydoroRingGrad" gradientUnits="userSpaceOnUse" x1="140" y1="18" x2="140" y2="262">
+        <linearGradient id="studydoroRingGrad" gradientUnits="userSpaceOnUse" x1="36" y1="24" x2="244" y2="256">
           <stop offset="0%" stop-color="${pair.start}"/>
-          <stop offset="50%" stop-color="${pair.mid}"/>
+          <stop offset="48%" stop-color="${pair.mid}"/>
           <stop offset="100%" stop-color="${pair.end}"/>
+        </linearGradient>
+        <linearGradient id="studydoroRingSheen" gradientUnits="userSpaceOnUse" x1="244" y1="24" x2="36" y2="256">
+          <stop offset="0%" stop-color="#ffffff" stop-opacity="0.34"/>
+          <stop offset="50%" stop-color="${pair.end}" stop-opacity="0.12"/>
+          <stop offset="100%" stop-color="${pair.start}" stop-opacity="0.28"/>
         </linearGradient>
       </defs>` + DIAL_TICKS_SVG;
       if (canDragRing()) html += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="transparent" stroke-width="44"/>`;
@@ -2432,26 +2453,35 @@
           } else if (i === active.cycle - 1) {
             const activeEnd = start + segSpan * remFrac;
             if (remFrac > 0.001) {
-              html += `<path d="${describeArc(cx, cy, r, start, activeEnd)}" fill="none" stroke="${gradStroke}" stroke-width="12" stroke-linecap="${cap}"/>`;
+              const segD = describeArc(cx, cy, r, start, activeEnd);
+              html += `<path d="${segD}" fill="none" stroke="${gradStroke}" stroke-width="16" stroke-linecap="${cap}" opacity="0.24"/>`;
+              html += `<path d="${segD}" fill="none" stroke="${gradStroke}" stroke-width="12" stroke-linecap="${cap}"/>`;
+              html += `<path d="${segD}" fill="none" stroke="url(#studydoroRingSheen)" stroke-width="4" stroke-linecap="${cap}"/>`;
             }
             knobPos = polar(cx, cy, r, activeEnd);
           } else {
-            html += `<path d="${describeArc(cx, cy, r, start, end)}" fill="none" stroke="${gradStroke}" stroke-width="12" stroke-linecap="round" opacity="0.92"/>`;
+            const futD = describeArc(cx, cy, r, start, end);
+            html += `<path d="${futD}" fill="none" stroke="${gradStroke}" stroke-width="12" stroke-linecap="round" opacity="0.9"/>`;
+            html += `<path d="${futD}" fill="none" stroke="url(#studydoroRingSheen)" stroke-width="3.5" stroke-linecap="round" opacity="0.7"/>`;
           }
         }
         if (knobPos) {
           html += `<circle cx="${knobPos.x.toFixed(2)}" cy="${knobPos.y.toFixed(2)}" r="${knobR}" fill="${pair.start}" stroke="#ffffff" stroke-width="3"/>`;
         }
       } else {
-        // TIMER, BREAK & 1-CYCLE POMODORO: Full 360° ring with Sunset Coral -> Sky Blue gradient
+        // TIMER, BREAK & 1-CYCLE POMODORO: Full 360° dual-layer chromatic gradient ring with glowing head orb
         const span = 359.7 * remFrac;
         const cap = hasStarted ? 'butt' : 'round';
         html += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="var(--ring-track)" stroke-width="12"/>`;
         if (span > 0.2) {
-          html += `<path d="${describeArc(cx, cy, r, 0, span)}" fill="none" stroke="${gradStroke}" stroke-width="12" stroke-linecap="${cap}"/>`;
+          const arcD = describeArc(cx, cy, r, 0, span);
+          html += `<path d="${arcD}" fill="none" stroke="${gradStroke}" stroke-width="16" stroke-linecap="${cap}" opacity="0.24"/>`;
+          html += `<path d="${arcD}" fill="none" stroke="${gradStroke}" stroke-width="12" stroke-linecap="${cap}"/>`;
+          html += `<path d="${arcD}" fill="none" stroke="url(#studydoroRingSheen)" stroke-width="4" stroke-linecap="${cap}"/>`;
         }
         const knobDeg = remFrac >= 0.9995 ? 0 : remFrac <= 0.0005 ? 0 : span;
         const dot = polar(cx, cy, r, knobDeg);
+        html += `<circle cx="${dot.x.toFixed(2)}" cy="${dot.y.toFixed(2)}" r="${knobR + 5}" fill="${pair.end}" opacity="0.28"/>`;
         html += `<circle cx="${dot.x.toFixed(2)}" cy="${dot.y.toFixed(2)}" r="${knobR}" fill="${pair.start}" stroke="#ffffff" stroke-width="3"/>`;
       }
 
@@ -2697,6 +2727,7 @@
         liveStartedAt,
         activeTag: tag.name,
         tagColor: tag.color,
+        nudge: (roomState.outgoingNudge && Date.now() - roomState.outgoingNudge.ts < 180000) ? roomState.outgoingNudge : null,
         lastSeen: Date.now()
       };
     }
@@ -2763,6 +2794,29 @@
           }
           merged[roomState.userId] = me;
           roomState.members = merged;
+          // Check incoming YPT Wake Up / Let's Study nudges addressed to me
+          Object.values(merged).forEach((mem) => {
+            if (!mem || mem.userId === roomState.userId || !mem.nudge) return;
+            const n = mem.nudge;
+            if (n.toUserId === roomState.userId && n.id && !roomState.seenNudgeIds.includes(n.id) && (Date.now() - (n.ts || 0) < 180000)) {
+              roomState.seenNudgeIds.push(n.id);
+              if (roomState.seenNudgeIds.length > 50) roomState.seenNudgeIds = roomState.seenNudgeIds.slice(-50);
+              const fromName = mem.name || 'Friend';
+              const title = n.type === 'wakeup' ? `⏰ Wake Up! (${fromName})` : `🔥 Let's Study! (${fromName})`;
+              const body = n.type === 'wakeup'
+                ? `${fromName} sent you a Wake Up call in ${roomState.roomName || roomState.roomCode}!`
+                : `${fromName} invited you to start studying together now!`;
+              haptic(25);
+              showToast(`${title} — ${body}`);
+              if ('Notification' in window && Notification.permission === 'granted') {
+                if ('serviceWorker' in navigator) {
+                  navigator.serviceWorker.ready.then((reg) => reg.showNotification(title, { body, icon: './icon-192.png', tag: 'studydoro-nudge' })).catch(() => {});
+                } else {
+                  try { new Notification(title, { body, icon: './icon-192.png' }); } catch {}
+                }
+              }
+            }
+          });
           saveRoom();
           syncStatus = 'online';
           const lastSyncEl = document.getElementById('room-last-sync');
@@ -2955,6 +3009,31 @@
         document.getElementById('md-pages-goal-bar').style.width = `${pPct}%`;
       } else {
         pBlock.style.display = 'none';
+      }
+
+      const nudgeBox = document.getElementById('md-nudge-actions');
+      if (nudgeBox) {
+        if (isMe) {
+          nudgeBox.style.display = 'none';
+        } else {
+          nudgeBox.style.display = 'grid';
+          const sendNudge = async (type) => {
+            requestAlertPermissionIfNeeded();
+            haptic(12);
+            roomState.outgoingNudge = {
+              id: 'ndg_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
+              toUserId: m.userId,
+              type,
+              ts: Date.now()
+            };
+            saveRoom();
+            closeModal('modal-member-detail');
+            showToast(type === 'wakeup' ? `⏰ Sent Wake Up alert to ${m.name}!` : `🔥 Sent Let's Study alert to ${m.name}!`);
+            await syncRoomPresence(false);
+          };
+          document.getElementById('btn-nudge-wakeup').onclick = () => sendNudge('wakeup');
+          document.getElementById('btn-nudge-study').onclick = () => sendNudge('study');
+        }
       }
 
       openModal('modal-member-detail');
@@ -3625,13 +3704,15 @@
     function renderRingColorSwatches() {
       const el = document.getElementById('set-ring-colors');
       el.innerHTML = RING_SWATCHES.map((c) => {
-        const p = RING_GRAD_PAIRS[c.toLowerCase()] || { start: c, end: c };
-        const bg = `linear-gradient(135deg, ${p.start}, ${p.end})`;
+        const p = RING_GRAD_PAIRS[c.toLowerCase()] || { name: c, start: c, mid: c, end: c };
+        const bg = `linear-gradient(135deg, ${p.start} 0%, ${p.mid} 50%, ${p.end} 100%)`;
         const isSel = c.toLowerCase() === (settings.ringColor || '#ff7a45').toLowerCase() || (c === '#ff7a45' && settings.ringColor === '#ff6b1a');
-        return `<div class="color-swatch ${isSel ? 'selected' : ''}" style="background:${bg}; ${c === '#e5e7eb' ? 'border:1px solid var(--border);' : ''}" data-rc="${c}" title="${c === '#ff7a45' ? 'Sunset Coral → Sky Blue' : c}"></div>`;
+        return `<div class="color-swatch ${isSel ? 'selected' : ''}" style="background:${bg}; width:32px; height:32px; ${c === '#e5e7eb' ? 'border:1px solid var(--border);' : ''}" data-rc="${c}" title="${escapeHtml(p.name)}"></div>`;
       }).join('');
       el.querySelectorAll('.color-swatch').forEach((s) => s.addEventListener('click', () => {
-        settings.ringColor = s.dataset.rc; saveSettings(); applyRingColor(); renderRingColorSwatches(); haptic(6);
+        settings.ringColor = s.dataset.rc; saveSettings(); applyRingColor(); renderRingColorSwatches(); renderTimerView(); haptic(6);
+        const p = RING_GRAD_PAIRS[s.dataset.rc.toLowerCase()];
+        if (p && p.name) showToast(`Theme: ${p.name}`);
       }));
     }
 
@@ -3949,7 +4030,7 @@
       const a = document.createElement('a'); a.href = url; a.download = filename; document.body.appendChild(a); a.click(); a.remove();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
     }
-    const buildBackupPayload = () => JSON.stringify({ app: 'Studydoro', version: 4.9, exportedAt: Date.now(), settings, tags, sessions }, null, 2);
+    const buildBackupPayload = () => JSON.stringify({ app: 'Studydoro', version: 4.91, exportedAt: Date.now(), settings, tags, sessions }, null, 2);
 
     async function shareOrDownloadBackup() {
       const filename = `studydoro-backup-${getLocalDayKey(new Date())}.json`, content = buildBackupPayload();
