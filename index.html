@@ -1051,7 +1051,6 @@
         <button class="adj-btn primary" data-delta="-1">-1m</button>
         <button class="adj-btn primary" data-delta="1">+1m</button>
         <button class="adj-btn" data-delta="5">+5m</button>
-        <button class="adj-btn primary" id="btn-streak-bonus" data-delta="5" style="display:none;" title="3-Day Streak Reward: +5m focus">🔥 +5m</button>
       </div>
 
       <div class="controls">
@@ -1129,7 +1128,7 @@
           </div>
           <div class="streak-reward-strip" id="streak-reward-strip">
             <div class="reward-pill" data-req="1">1d • Spark Badge</div>
-            <div class="reward-pill" data-req="3">3d • +5m Bonus</div>
+            <div class="reward-pill" data-req="3">3d • Momentum</div>
             <div class="reward-pill" data-req="5">5d • Gold Crown</div>
           </div>
         </div>
@@ -1465,16 +1464,16 @@
             <label class="form-label">Completion Alert (Pomodoro &amp; Timer only)</label>
             <div style="display:flex; gap:8px; align-items:center;">
               <select class="form-select" id="set-alert-sound" style="flex:1;">
-                <option value="beep_1s">Beep-Beep (1 sec)</option>
-                <option value="triple_beep_1_5s">Triple Beep (1.5 sec)</option>
-                <option value="ring_2s">Ring (2 sec)</option>
-                <option value="double_bell_2s">Double Bell (2 sec)</option>
-                <option value="chime_2_5s">Melody Chime (2.5 sec)</option>
-                <option value="digital_alarm_3s">Digital Alarm (3 sec)</option>
-                <option value="zen_gong_3s">Zen Gong (3 sec)</option>
-                <option value="ring_4s">Long Ring (4 sec)</option>
-                <option value="vibrate">Vibrate Only (1.5 sec)</option>
-                <option value="none">None (Silent)</option>
+                <option value="beep_1s">🔔 Beep-Beep (1 sec)</option>
+                <option value="triple_beep_1s">🎵 Triple Beep (1 sec)</option>
+                <option value="ring_1s">📞 Ring (1 sec)</option>
+                <option value="bell_1s">🛎️ Soft Bell (1 sec)</option>
+                <option value="chime_1s">✨ Melody Chime (1 sec)</option>
+                <option value="digital_1s">⌚ Digital Watch (1 sec)</option>
+                <option value="zen_1s">🪷 Zen Tap (1 sec)</option>
+                <option value="bubble_1s">💧 Pop Drop (1 sec)</option>
+                <option value="vibrate">📳 Vibrate Only (1 sec)</option>
+                <option value="none">🔇 None (Silent)</option>
               </select>
               <button type="button" class="pill-btn" id="btn-test-alert-sound" title="Preview selected alert" style="height:40px; padding:0 14px;">▶ Test</button>
             </div>
@@ -1513,7 +1512,7 @@
           </div>
         </div>
 
-        <div class="version-footer">Studydoro V5.9 • Low-Bandwidth Group Chat Room & Unread Badges</div>
+        <div class="version-footer">Studydoro V6.0 • 1-Sec Alert Sounds, Clean Timer Bar & Chat Reliability Fix</div>
       </div>
     </div>
   </div>
@@ -2031,6 +2030,11 @@
     let tags = loadJSON(KEYS.TAGS, DEFAULT_TAGS);
     if (!Array.isArray(tags) || tags.length === 0) tags = [...DEFAULT_TAGS];
     let settings = { ...DEFAULT_SETTINGS, ...loadJSON(KEYS.SETTINGS, {}) };
+    const LEGACY_SOUND_MAP = {
+      triple_beep_1_5s: 'triple_beep_1s', ring_2s: 'ring_1s', ring_4s: 'ring_1s',
+      double_bell_2s: 'bell_1s', chime_2_5s: 'chime_1s', digital_alarm_3s: 'digital_1s', zen_gong_3s: 'zen_1s'
+    };
+    if (LEGACY_SOUND_MAP[settings.alertSound]) settings.alertSound = LEGACY_SOUND_MAP[settings.alertSound];
     if (!tags.some((t) => t.id === settings.selectedTagId)) settings.selectedTagId = tags[0].id;
     let sessions = loadJSON(KEYS.SESSIONS, []);
     if (!Array.isArray(sessions)) sessions = [];
@@ -2209,12 +2213,13 @@
     }
 
     function playCompletionBeepBeep(overrideSound = null) {
-      const choice = overrideSound || settings.alertSound || 'beep_1s';
+      const rawChoice = overrideSound || settings.alertSound || 'beep_1s';
+      const choice = LEGACY_SOUND_MAP[rawChoice] || rawChoice;
       stopActiveAlertSound();
       if (choice === 'none') return;
       if (choice === 'vibrate') {
         if (navigator.vibrate) {
-          try { navigator.vibrate([220, 120, 220, 120, 360]); } catch {}
+          try { navigator.vibrate([220, 120, 220, 120, 280]); } catch {}
         }
         return;
       }
@@ -2235,14 +2240,14 @@
           if (freqEnd && freqEnd !== freq) {
             osc.frequency.exponentialRampToValueAtTime(freqEnd, now + start + dur);
           }
-          const attack = Math.min(0.025, dur * 0.25);
+          const attack = Math.min(0.02, dur * 0.22);
           gain.gain.setValueAtTime(0.0001, now + start);
           gain.gain.exponentialRampToValueAtTime(vol, now + start + attack);
           gain.gain.exponentialRampToValueAtTime(0.0001, now + start + dur);
           osc.connect(gain);
           gain.connect(ctx.destination);
           osc.start(now + start);
-          osc.stop(now + start + dur + 0.03);
+          osc.stop(now + start + dur + 0.025);
           activeAlertStopFns.push(() => {
             try { gain.gain.cancelScheduledValues(ctx.currentTime); gain.gain.setValueAtTime(0.0001, ctx.currentTime); osc.stop(); } catch {}
           });
@@ -2251,60 +2256,52 @@
         const triggerSound = () => {
           const now = ctx.currentTime + 0.02;
           if (choice === 'beep_1s') {
+            // Classic crisp two-tone Beep-Beep (~0.95s)
             scheduleTone(now, 0.00, 0.36, 880, 'sine', 0.26);
-            scheduleTone(now, 0.50, 0.42, 1046.5, 'sine', 0.26);
-          } else if (choice === 'triple_beep_1_5s') {
-            scheduleTone(now, 0.00, 0.28, 784, 'sine', 0.24);
-            scheduleTone(now, 0.42, 0.28, 987.8, 'sine', 0.25);
-            scheduleTone(now, 0.84, 0.54, 1174.7, 'sine', 0.26);
-          } else if (choice === 'ring_2s') {
-            // Classic pleasant 2-second ring warble
-            for (let i = 0; i < 12; i++) {
-              const t = i * 0.16;
-              scheduleTone(now, t, 0.14, i % 2 === 0 ? 1120 : 1380, 'triangle', 0.22);
+            scheduleTone(now, 0.48, 0.44, 1046.5, 'sine', 0.26);
+          } else if (choice === 'triple_beep_1s') {
+            // Three brisk ascending beeps (~0.96s)
+            scheduleTone(now, 0.00, 0.22, 784, 'sine', 0.24);
+            scheduleTone(now, 0.30, 0.22, 987.8, 'sine', 0.25);
+            scheduleTone(now, 0.60, 0.36, 1174.7, 'sine', 0.26);
+          } else if (choice === 'ring_1s') {
+            // Classic pleasant 1-second ring warble (~0.98s)
+            for (let i = 0; i < 6; i++) {
+              scheduleTone(now, i * 0.155, 0.14, i % 2 === 0 ? 1120 : 1380, 'triangle', 0.22);
             }
-          } else if (choice === 'double_bell_2s') {
-            // Twin resonant desk bells (~2s total)
-            [0.0, 0.72].forEach((offset) => {
-              scheduleTone(now, offset, 1.15, 1046.5, 'sine', 0.24);
-              scheduleTone(now, offset, 0.75, 2093.0, 'sine', 0.09);
-              scheduleTone(now, offset, 0.45, 3136.0, 'sine', 0.04);
-            });
-          } else if (choice === 'chime_2_5s') {
-            // Warm 4-note ascending chime (~2.5s)
-            const chord = [
-              { s: 0.00, d: 0.90, f: 523.25 },
-              { s: 0.30, d: 1.00, f: 659.25 },
-              { s: 0.60, d: 1.10, f: 783.99 },
-              { s: 0.92, d: 1.50, f: 1046.5 }
+          } else if (choice === 'bell_1s') {
+            // Single resonant desk bell with harmonic shimmer (~1.0s)
+            scheduleTone(now, 0.00, 0.98, 1046.5, 'sine', 0.26);
+            scheduleTone(now, 0.00, 0.65, 2093.0, 'sine', 0.10);
+            scheduleTone(now, 0.00, 0.40, 3136.0, 'sine', 0.05);
+          } else if (choice === 'chime_1s') {
+            // Bright 3-note uplifting chime (~1.0s)
+            const notes = [
+              { s: 0.00, d: 0.52, f: 523.25 },
+              { s: 0.20, d: 0.58, f: 659.25 },
+              { s: 0.40, d: 0.60, f: 783.99 }
             ];
-            chord.forEach((n) => {
-              scheduleTone(now, n.s, n.d, n.f, 'sine', 0.20);
-              scheduleTone(now, n.s, n.d * 0.65, n.f * 2, 'triangle', 0.05);
+            notes.forEach((n) => {
+              scheduleTone(now, n.s, n.d, n.f, 'sine', 0.22);
+              scheduleTone(now, n.s, n.d * 0.6, n.f * 2, 'triangle', 0.05);
             });
-          } else if (choice === 'digital_alarm_3s') {
-            // Wristwatch-style 3-second dual-pulse alarm
-            [0.0, 1.0, 2.0].forEach((cycle) => {
-              scheduleTone(now, cycle + 0.00, 0.13, 1760, 'square', 0.11);
-              scheduleTone(now, cycle + 0.18, 0.13, 1760, 'square', 0.11);
-              scheduleTone(now, cycle + 0.36, 0.13, 1760, 'square', 0.11);
+          } else if (choice === 'digital_1s') {
+            // Crisp wristwatch 4-pulse beep (~0.92s)
+            [0.00, 0.16, 0.48, 0.64].forEach((t) => {
+              scheduleTone(now, t, 0.12, 1760, 'square', 0.11);
             });
-          } else if (choice === 'zen_gong_3s') {
-            // Deep meditative bowl fade (~3s)
-            scheduleTone(now, 0.00, 2.95, 220, 'sine', 0.28, 216);
-            scheduleTone(now, 0.00, 2.50, 440, 'sine', 0.13, 437);
-            scheduleTone(now, 0.00, 1.80, 659.25, 'triangle', 0.06);
-          } else if (choice === 'ring_4s') {
-            // Extended 4-second double ring burst (1.6s ring, 0.6s pause, 1.7s ring)
-            for (let i = 0; i < 10; i++) {
-              scheduleTone(now, i * 0.16, 0.14, i % 2 === 0 ? 1080 : 1360, 'triangle', 0.22);
-            }
-            for (let i = 0; i < 11; i++) {
-              scheduleTone(now, 2.20 + i * 0.16, 0.14, i % 2 === 0 ? 1080 : 1360, 'triangle', 0.22);
-            }
+          } else if (choice === 'zen_1s') {
+            // Warm meditative singing bowl tap (~1.0s)
+            scheduleTone(now, 0.00, 0.98, 330, 'sine', 0.26, 326);
+            scheduleTone(now, 0.00, 0.78, 660, 'sine', 0.11, 656);
+            scheduleTone(now, 0.00, 0.50, 990, 'triangle', 0.05);
+          } else if (choice === 'bubble_1s') {
+            // Crisp double water-drop pop (~0.88s)
+            scheduleTone(now, 0.00, 0.26, 520, 'sine', 0.24, 980);
+            scheduleTone(now, 0.38, 0.34, 660, 'sine', 0.25, 1320);
           } else {
             scheduleTone(now, 0.00, 0.36, 880, 'sine', 0.26);
-            scheduleTone(now, 0.50, 0.42, 1046.5, 'sine', 0.26);
+            scheduleTone(now, 0.48, 0.44, 1046.5, 'sine', 0.26);
           }
         };
 
@@ -3107,8 +3104,7 @@
           saveResetBtn.textContent = `✓ End & Save (${formatTimerText(elapsed)})`;
         }
       }
-      const bBtn = document.getElementById('btn-streak-bonus');
-      if (bBtn) bBtn.style.display = computeStreak() >= 3 ? 'inline-block' : 'none';
+
     }
 
     /* ==================== 7. YPT LIVE STUDY ROOMS ENGINE ==================== */
@@ -3585,6 +3581,23 @@
       }
     }
 
+    let chatLastErrorText = '';
+
+    async function extractSupabaseErr(res) {
+      try {
+        const txt = await res.text();
+        if (!txt) return `HTTP ${res.status}`;
+        try {
+          const j = JSON.parse(txt);
+          return j.message || j.error || j.hint || `HTTP ${res.status}`;
+        } catch {
+          return txt.slice(0, 90);
+        }
+      } catch {
+        return `HTTP ${res.status}`;
+      }
+    }
+
     async function fetchRoomMessages(forceFull = false) {
       const code = roomState.roomCode;
       const base = getActiveCloudUrl();
@@ -3602,26 +3615,36 @@
           : `${base}/rest/v1/room_messages?room_code=eq.${codeEnc}&select=id,user_id,user_name,message,created_at&order=created_at.desc&limit=60`;
 
         const res = await fetch(url, { headers: sbHeaders() });
-        if (res.status === 404 || res.status === 400) {
+        if (res.status === 404) {
           chatSetupMissing = true;
+          chatLastErrorText = 'room_messages table not found (404)';
           if (currentView === 'rooms' && roomSubTab === 'chat') renderRoomChat(false);
           return;
         }
-        if (!res.ok) return;
+        if (!res.ok) {
+          chatLastErrorText = await extractSupabaseErr(res);
+          if (currentView === 'rooms' && roomSubTab === 'chat') {
+            const statusEl = document.getElementById('room-chat-status');
+            if (statusEl) statusEl.textContent = `Chat error (${res.status})`;
+          }
+          return;
+        }
         chatSetupMissing = false;
+        chatLastErrorText = '';
         const rows = await res.json();
         if (!Array.isArray(rows)) return;
 
         if (useIncremental) {
           if (rows.length > 0) {
-            const existingIds = new Set(cached.map((x) => String(x.id)));
+            const cleanCached = cached.filter((x) => !String(x.id).startsWith('tmp_'));
+            const existingIds = new Set(cleanCached.map((x) => String(x.id)));
             rows.forEach((r) => {
               if (r && !existingIds.has(String(r.id))) {
-                cached.push(r);
+                cleanCached.push(r);
                 existingIds.add(String(r.id));
               }
             });
-            roomChatCache[code] = cached.slice(-80);
+            roomChatCache[code] = cleanCached.slice(-80);
             if (currentView === 'rooms' && roomSubTab === 'chat') renderRoomChat(false);
             else updateChatUnreadBadge();
           }
@@ -3629,7 +3652,6 @@
           roomChatCache[code] = rows.reverse();
           roomChatLoaded[code] = true;
           if (!roomState.chatLastReadAt[code] && roomChatCache[code].length > 0) {
-            // On first ever open for this room, don't overwhelm with old unread count
             roomState.chatLastReadAt[code] = Number(roomChatCache[code][roomChatCache[code].length - 1].created_at || 0);
             saveRoom();
           }
@@ -3666,34 +3688,44 @@
       };
 
       try {
+        // Use return=minimal (identical to room_members & rooms) to avoid PostgREST SELECT/representation issues
         const res = await fetch(`${base}/rest/v1/room_messages`, {
           method: 'POST',
-          headers: sbHeaders({ 'Prefer': 'return=representation' }),
+          headers: sbHeaders({ 'Prefer': 'return=minimal' }),
           body: JSON.stringify(payload)
         });
-        if (res.status === 404 || res.status === 400) {
+        if (res.status === 404) {
           chatSetupMissing = true;
           renderRoomChat(false);
           showToast('Create room_messages table in Supabase first');
           return;
         }
-        if (!res.ok) throw new Error('Send failed');
-        const createdRows = await res.json();
-        const savedMsg = (Array.isArray(createdRows) && createdRows[0]) ? createdRows[0] : { id: 'tmp_' + nowTs, ...payload };
-        roomChatCache[code] = roomChatCache[code] || [];
-        if (!roomChatCache[code].some((m) => String(m.id) === String(savedMsg.id))) {
-          roomChatCache[code].push(savedMsg);
-          roomChatCache[code] = roomChatCache[code].slice(-80);
+        if (!res.ok) {
+          const reason = await extractSupabaseErr(res);
+          chatLastErrorText = reason;
+          const statusEl = document.getElementById('room-chat-status');
+          if (statusEl) statusEl.textContent = `Error ${res.status}: ${reason.slice(0, 38)}`;
+          showToast(`Chat send error (${res.status}): ${reason.slice(0, 70)}`);
+          return;
         }
+        chatSetupMissing = false;
+        chatLastErrorText = '';
+        const localMsg = { id: 'tmp_' + nowTs, ...payload };
+        roomChatCache[code] = roomChatCache[code] || [];
+        roomChatCache[code].push(localMsg);
+        roomChatCache[code] = roomChatCache[code].slice(-80);
         roomChatLoaded[code] = true;
         inp.value = '';
         haptic(6);
         markRoomChatRead(code);
         renderRoomChat(true);
-      } catch {
-        showToast('Failed to send message — try again');
+        // Sync real server row IDs shortly after so delete button appears
+        setTimeout(() => fetchRoomMessages(true), 600);
+      } catch (err) {
+        const msg = (err && err.message) ? err.message : 'Network error';
+        showToast(`Failed to send (${msg})`);
       } finally {
-        setTimeout(() => { chatSendInFlight = false; btn.disabled = false; }, 600);
+        setTimeout(() => { chatSendInFlight = false; btn.disabled = false; }, 500);
       }
     }
 
@@ -3707,7 +3739,11 @@
           `${base}/rest/v1/room_messages?id=eq.${encodeURIComponent(msgId)}&user_id=eq.${encodeURIComponent(roomState.userId)}`,
           { method: 'DELETE', headers: sbHeaders({ 'Prefer': 'return=minimal' }) }
         );
-        if (!res.ok) throw new Error();
+        if (!res.ok) {
+          const reason = await extractSupabaseErr(res);
+          showToast(`Delete failed (${res.status}): ${reason.slice(0, 60)}`);
+          return;
+        }
         roomChatCache[code] = (roomChatCache[code] || []).filter((m) => String(m.id) !== String(msgId));
         renderRoomChat(false);
         showToast('Message deleted');
@@ -3963,11 +3999,6 @@
       if ((dayTotals.get(getLocalDayKey(d)) || 0) < 60) d.setDate(d.getDate() - 1);
       while ((dayTotals.get(getLocalDayKey(d)) || 0) >= 60) { streak++; d.setDate(d.getDate() - 1); }
       return streak;
-    }
-
-    function getStreakBonusMin() {
-      const s = computeStreak();
-      return s >= 3 ? 5 : 0;
     }
 
     function renderStreakRewards(streak) {
@@ -4830,7 +4861,7 @@
       const a = document.createElement('a'); a.href = url; a.download = filename; document.body.appendChild(a); a.click(); a.remove();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
     }
-    const buildBackupPayload = () => JSON.stringify({ app: 'Studydoro', version: 5.9, exportedAt: Date.now(), settings, tags, sessions }, null, 2);
+    const buildBackupPayload = () => JSON.stringify({ app: 'Studydoro', version: 6.0, exportedAt: Date.now(), settings, tags, sessions }, null, 2);
 
     async function shareOrDownloadBackup() {
       const filename = `studydoro-backup-${getLocalDayKey(new Date())}.json`, content = buildBackupPayload();
