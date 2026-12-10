@@ -1512,7 +1512,7 @@
           </div>
         </div>
 
-        <div class="version-footer">Studydoro V6.1 • Create or Join New Group Directly Inside Room</div>
+        <div class="version-footer">Studydoro V6.2 • Pomodoro-Only End & Save, Live Top Notif & Cycle Sound Fix</div>
       </div>
     </div>
   </div>
@@ -2340,13 +2340,19 @@
     let stickyNotifPending = false;
     let lastStickyRenderedKey = '';
 
+    let lastStickyPushTs = 0;
     function updateStickyTopNotification(force = false) {
       if (!('Notification' in window) || Notification.permission !== 'granted') return;
-      if (!('serviceWorker' in navigator)) return;
       const elapsed = getElapsedSec();
       const isIdle = !active.running && elapsed === 0;
-      const stateKey = isIdle ? 'idle' : `${active.mode}|${active.phase}|${active.cycle}|${active.running}|${elapsed}|${settings.selectedTagId}`;
+      // Round display second for live countdown so we update cleanly once per second max
+      const dispSec = active.mode === 'stopwatch'
+        ? elapsed
+        : (isInOvertime(elapsed) ? (elapsed - active.targetSec) : Math.max(0, active.targetSec - elapsed));
+      const stateKey = isIdle ? 'idle' : `${active.mode}|${active.phase}|${active.cycle}|${active.running}|${dispSec}|${settings.selectedTagId}`;
+      const nowMs = Date.now();
       if (!force && stateKey === lastStickyRenderedKey) return;
+      if (!force && !isIdle && (nowMs - lastStickyPushTs < 850)) return;
 
       if (stickyNotifInFlight) {
         stickyNotifPending = true;
@@ -2354,12 +2360,14 @@
       }
       stickyNotifInFlight = true;
       lastStickyRenderedKey = stateKey;
+      lastStickyPushTs = nowMs;
 
-      navigator.serviceWorker.ready.then((reg) => {
+      const showLiveNotif = (reg) => {
         if (isIdle) {
-          return reg.getNotifications({ tag: 'studydoro-top-live' }).then((list) => {
-            list.forEach((n) => n.close());
-          });
+          if (reg && reg.getNotifications) {
+            return reg.getNotifications({ tag: 'studydoro-top-live' }).then((list) => list.forEach((n) => n.close()));
+          }
+          return Promise.resolve();
         }
         const tagObj = getTag(settings.selectedTagId);
         const tagLabel = getTagFullLabel(tagObj);
@@ -2383,7 +2391,7 @@
           title = active.running ? `⏱ Stopwatch • ${formatTimerText(elapsed)}` : `⏸ Stopwatch Paused • ${formatTimerText(elapsed)}`;
           body = `${tagLabel} • Counting up`;
         }
-        return reg.showNotification(title, {
+        const opts = {
           body,
           icon: './icon-192.png',
           badge: './icon-192.png',
@@ -2391,8 +2399,19 @@
           renotify: false,
           silent: true,
           requireInteraction: Boolean(active.running)
-        });
-      }).catch(() => {}).finally(() => {
+        };
+        if (reg && reg.showNotification) {
+          return reg.showNotification(title, opts);
+        }
+        try { new Notification(title, opts); } catch {}
+        return Promise.resolve();
+      };
+
+      const swPromise = ('serviceWorker' in navigator && navigator.serviceWorker.controller)
+        ? navigator.serviceWorker.ready.then((reg) => showLiveNotif(reg))
+        : showLiveNotif(null);
+
+      swPromise.catch(() => showLiveNotif(null)).finally(() => {
         stickyNotifInFlight = false;
         if (stickyNotifPending) {
           stickyNotifPending = false;
@@ -2403,15 +2422,20 @@
 
     function sendBackgroundAlert(title, body) {
       if (!('Notification' in window) || Notification.permission !== 'granted') return;
-      if (!document.hidden) return;
-      if ('serviceWorker' in navigator) {
+      const opts = {
+        body,
+        icon: './icon-192.png',
+        badge: './icon-192.png',
+        tag: 'studydoro-alert-' + Date.now(),
+        renotify: true,
+        silent: false
+      };
+      if ('serviceWorker' in navigator && navigator.serviceWorker.controller) {
         navigator.serviceWorker.ready
-          .then((reg) => reg.showNotification(title, { body, icon: './icon-192.png', badge: './icon-192.png', tag: 'studydoro-alert' }))
-          .catch(() => {
-            try { new Notification(title, { body, icon: './icon-192.png', tag: 'studydoro-alert' }); } catch {}
-          });
+          .then((reg) => reg.showNotification(title, opts))
+          .catch(() => { try { new Notification(title, opts); } catch {} });
       } else {
-        try { new Notification(title, { body, icon: './icon-192.png', tag: 'studydoro-alert' }); } catch {}
+        try { new Notification(title, opts); } catch {}
       }
     }
 
@@ -2693,7 +2717,17 @@
         if (sinceEnd < active.targetSec) { active.running = true; active.startedAt = endTs; active.sessionStartTs = endTs; }
       }
       saveActive();
-      if (logged) { playCompletionBeepBeep(); sendBackgroundAlert('Studydoro', `Completed ${formatDuration(logged.durationSec)} (${getTag(logged.tagId).name})`); showToast(`Saved ${formatDuration(logged.durationSec)} to ${getTag(logged.tagId).name}`, { loggedId: logged.id }); openPagesPopup(logged.id); }
+      if (completedNaturally) {
+        playCompletionBeepBeep();
+      }
+      if (logged) {
+        sendBackgroundAlert('Studydoro', `Completed ${formatDuration(logged.durationSec)} (${getTag(logged.tagId).name})`);
+        showToast(`Saved ${formatDuration(logged.durationSec)} to ${getTag(logged.tagId).name}`, { loggedId: logged.id });
+        openPagesPopup(logged.id);
+      } else if (completedNaturally && !wasFocus) {
+        sendBackgroundAlert('Studydoro', 'Break finished — ready for next Focus cycle!');
+        showToast('Break finished — ready for Focus');
+      }
     }
 
     function stepBackPomodoroPhase() {
@@ -3120,8 +3154,7 @@
       const endSaveBar = document.getElementById('end-save-bar');
       const saveResetBtn = document.getElementById('btn-save-reset-pomo');
       if (endSaveBar && saveResetBtn) {
-        const isFocusMode = (active.mode === 'timer' || active.mode === 'stopwatch' || (active.mode === 'pomodoro' && active.phase === 'focus'));
-        const showEndSave = isFocusMode && !active.running && elapsed > 0;
+        const showEndSave = (active.mode === 'pomodoro' && active.phase === 'focus') && !active.running && elapsed > 0;
         endSaveBar.classList.toggle('show', showEndSave);
         if (showEndSave) {
           saveResetBtn.textContent = `✓ End & Save (${formatTimerText(elapsed)})`;
@@ -4884,7 +4917,7 @@
       const a = document.createElement('a'); a.href = url; a.download = filename; document.body.appendChild(a); a.click(); a.remove();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
     }
-    const buildBackupPayload = () => JSON.stringify({ app: 'Studydoro', version: 6.1, exportedAt: Date.now(), settings, tags, sessions }, null, 2);
+    const buildBackupPayload = () => JSON.stringify({ app: 'Studydoro', version: 6.2, exportedAt: Date.now(), settings, tags, sessions }, null, 2);
 
     async function shareOrDownloadBackup() {
       const filename = `studydoro-backup-${getLocalDayKey(new Date())}.json`, content = buildBackupPayload();
@@ -5362,8 +5395,7 @@
     document.getElementById('btn-prev-phase').addEventListener('click', stepBackPomodoroPhase);
     function savePausedPomodoroAndResetCycle() {
       const modeNow = active.mode;
-      const isFocusMode = (modeNow === 'timer' || modeNow === 'stopwatch' || (modeNow === 'pomodoro' && active.phase === 'focus'));
-      if (!isFocusMode || active.running) return;
+      if (modeNow !== 'pomodoro' || active.phase !== 'focus' || active.running) return;
       const now = Date.now();
       const elapsed = getElapsedSec(now);
       if (elapsed < 15) {
@@ -5653,6 +5685,7 @@
       renderAllCurrent();
     };
 
+    document.addEventListener('pointerdown', () => { unlockSharedAudio(); }, { passive: true });
     if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
 
     applyTheme();
