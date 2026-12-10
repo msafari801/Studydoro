@@ -1512,7 +1512,7 @@
           </div>
         </div>
 
-        <div class="version-footer">Studydoro V6.0 • 1-Sec Alert Sounds, Clean Timer Bar & Chat Reliability Fix</div>
+        <div class="version-footer">Studydoro V6.1 • Create or Join New Group Directly Inside Room</div>
       </div>
     </div>
   </div>
@@ -1649,6 +1649,29 @@
       <div style="display:flex; flex-direction:column; gap:8px; margin-top:12px;">
         <button class="btn-primary" id="btn-save-cloud-url">Test &amp; Sync Now</button>
         <button class="btn-secondary" data-close="modal-cloud">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="modal-add-group">
+    <div class="modal">
+      <div class="modal-head">
+        <div class="modal-title">Add or Create Group</div>
+        <button class="icon-btn" data-close="modal-add-group">✕</button>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Join Existing Group by Invite Code</label>
+        <div style="display:flex; gap:8px;">
+          <input class="form-input" id="modal-join-group-code" placeholder="e.g. STD-7182" maxlength="16" style="text-transform:uppercase; font-weight:700; letter-spacing:1px;" />
+          <button type="button" class="btn-primary" id="btn-modal-join-group" style="width:auto; padding:0 16px; white-space:nowrap;">Join</button>
+        </div>
+      </div>
+      <div style="border-top:1px solid var(--border); padding-top:12px; margin-top:12px;">
+        <label class="form-label">Or Create a New Group Directly</label>
+        <div style="display:flex; gap:8px;">
+          <input class="form-input" id="modal-create-group-name" placeholder="New group name (e.g. Surgery 1405)" maxlength="28" />
+          <button type="button" class="btn-secondary" id="btn-modal-create-group" style="width:auto; padding:0 16px; white-space:nowrap;">Create</button>
+        </div>
       </div>
     </div>
   </div>
@@ -4861,7 +4884,7 @@
       const a = document.createElement('a'); a.href = url; a.download = filename; document.body.appendChild(a); a.click(); a.remove();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
     }
-    const buildBackupPayload = () => JSON.stringify({ app: 'Studydoro', version: 6.0, exportedAt: Date.now(), settings, tags, sessions }, null, 2);
+    const buildBackupPayload = () => JSON.stringify({ app: 'Studydoro', version: 6.1, exportedAt: Date.now(), settings, tags, sessions }, null, 2);
 
     async function shareOrDownloadBackup() {
       const filename = `studydoro-backup-${getLocalDayKey(new Date())}.json`, content = buildBackupPayload();
@@ -5492,19 +5515,70 @@
     });
 
 
-    document.getElementById('btn-ypt-add-group').addEventListener('click', () => {
-      const code = prompt('کد دعوت گروه جدید را وارد کن (مثلاً STD-1234):');
-      if (!code) return;
-      const clean = code.trim().toUpperCase().replace(/[^A-Z0-9-]/g, '');
-      if (clean.length < 3) return;
+    async function activateJoinedGroup(code, displayName = '') {
+      const clean = String(code || '').trim().toUpperCase().replace(/[^A-Z0-9-]/g, '');
+      if (clean.length < 3) return false;
       if (!roomState.joinedRooms.includes(clean)) roomState.joinedRooms.push(clean);
       roomState.roomCode = clean;
-      roomState.roomName = `Room ${clean}`;
+      roomState.roomName = displayName || `Room ${clean}`;
+      roomSubTab = 'group';
       saveRoom();
-      syncRoomPresence(true);
+      closeModal('modal-add-group');
+      await syncRoomPresence(true);
       renderRoomsView();
       fetchRoomMessages(true);
+      return true;
+    }
+
+    document.getElementById('btn-ypt-add-group').addEventListener('click', () => {
+      haptic(6);
+      document.getElementById('modal-join-group-code').value = '';
+      document.getElementById('modal-create-group-name').value = '';
+      openModal('modal-add-group');
+      setTimeout(() => document.getElementById('modal-join-group-code').focus(), 60);
+    });
+
+    document.getElementById('btn-modal-join-group').addEventListener('click', async () => {
+      const inp = document.getElementById('modal-join-group-code');
+      const clean = inp.value.trim().toUpperCase().replace(/[^A-Z0-9-]/g, '');
+      if (clean.length < 3) { showToast('Enter a valid invite code (e.g. STD-1234)'); return; }
+      const btn = document.getElementById('btn-modal-join-group');
+      btn.disabled = true;
+      const roomTitle = await verifyRoomExists(clean);
+      btn.disabled = false;
+      const resolvedName = (typeof roomTitle === 'string' && roomTitle !== 'unverified') ? roomTitle : `Room ${clean}`;
+      await activateJoinedGroup(clean, resolvedName);
       showToast(`Switched to ${clean}`);
+    });
+
+    document.getElementById('modal-join-group-code').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') { e.preventDefault(); document.getElementById('btn-modal-join-group').click(); }
+    });
+
+    document.getElementById('btn-modal-create-group').addEventListener('click', async () => {
+      const inp = document.getElementById('modal-create-group-name');
+      const rName = inp.value.trim() || 'Study Squad';
+      if (!roomState.userName) {
+        const curAcc = (typeof accountState !== 'undefined' && accountState.username) ? accountState.username : 'Student';
+        roomState.userName = curAcc;
+      }
+      const code = 'STD-' + Math.random().toString(36).slice(2, 6).toUpperCase();
+      const base = getActiveCloudUrl();
+      if (base && navigator.onLine) {
+        try {
+          await fetch(`${base}/rest/v1/rooms?on_conflict=room_code`, {
+            method: 'POST',
+            headers: sbHeaders({ 'Prefer': 'resolution=merge-duplicates,return=minimal' }),
+            body: JSON.stringify({ room_code: code, name: rName, created_at: Date.now() })
+          });
+        } catch {}
+      }
+      await activateJoinedGroup(code, rName);
+      showToast(`Created & switched to ${code}`);
+    });
+
+    document.getElementById('modal-create-group-name').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') { e.preventDefault(); document.getElementById('btn-modal-create-group').click(); }
     });
 
     document.getElementById('pages-popup-input').addEventListener('focus', pausePagesPopupAutoClose);
