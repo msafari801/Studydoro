@@ -1358,7 +1358,7 @@
           </div>
         </div>
 
-        <div class="version-footer">Studydoro V5.5 • Reliable Cloud Sync Verification, Safe Import & Room Cleanup</div>
+        <div class="version-footer">Studydoro V5.6 • Pre-Overtime Beep-Beep & Paused Study Room Sync</div>
       </div>
     </div>
   </div>
@@ -2238,7 +2238,13 @@
       window.scrollTo(0, 0);
       if (viewName === 'timer') renderTimerView();
       else if (viewName === 'stats') { periodAnchor = getStudyNowDate(); renderStatsView(); }
-      else if (viewName === 'rooms') { renderRoomsView(); syncRoomPresence(true); }
+      else if (viewName === 'rooms') {
+        if (active.running) {
+          // Keep live running timestamp accurate
+        }
+        renderRoomsView();
+        syncRoomPresence(true);
+      }
       else if (viewName === 'settings') populateSettingsView();
     }
 
@@ -2443,11 +2449,21 @@
       saveActive(); renderTimerView(); showToast('Returned to previous phase');
     }
 
+    let overtimeAlertedSessionKey = '';
     function checkCompletion() {
       if (!active.running || active.mode === 'stopwatch') return;
       const now = Date.now(), elapsed = getElapsedSec(now);
       if (elapsed >= active.targetSec) {
-        if (settings.overtimeEnabled && (active.mode === 'timer' || active.phase === 'focus')) return;
+        if (settings.overtimeEnabled && (active.mode === 'timer' || active.phase === 'focus')) {
+          const ovKey = `${active.mode}_${active.sessionStartTs || active.startedAt}_${active.targetSec}`;
+          if (overtimeAlertedSessionKey !== ovKey) {
+            overtimeAlertedSessionKey = ovKey;
+            haptic(25);
+            playCompletionBeepBeep();
+            sendBackgroundAlert('Studydoro', `${formatDuration(active.targetSec)} target reached — now in Overtime (+00:01)`);
+          }
+          return;
+        }
         const realEndTs = active.startedAt + (active.targetSec - active.elapsedBeforePauseSec) * 1000;
         if (active.mode === 'pomodoro') advancePomodoroPhase(true, active.targetSec, realEndTs, true);
         else if (active.mode === 'timer') {
@@ -2461,9 +2477,17 @@
 
     function togglePlayPause() {
       haptic(14); unlockSharedAudio(); requestAlertPermissionIfNeeded(); const now = Date.now();
-      if (active.running) { active.elapsedBeforePauseSec = getElapsedSec(now); active.running = false; active.startedAt = null; }
-      else { if (!active.sessionStartTs) active.sessionStartTs = now; active.startedAt = now; active.running = true; }
-      saveActive(); renderTimerView();
+      if (active.running) {
+        active.elapsedBeforePauseSec = Math.max(0, Math.floor(getExactElapsedSec(now)));
+        active.running = false;
+        active.startedAt = null;
+      } else {
+        if (!active.sessionStartTs) active.sessionStartTs = now;
+        active.startedAt = now;
+        active.running = true;
+      }
+      saveActive();
+      renderAllCurrent();
     }
 
     function discardCurrent() {
@@ -3103,11 +3127,13 @@
       // Top YPT live banner
       const curTag = getTag(settings.selectedTagId);
       const elapsedNow = getElapsedSec();
-      const isMyStudying = active.running && (active.mode === 'stopwatch' || active.mode === 'timer' || active.phase === 'focus');
+      const isFocusModeNow = (active.mode === 'stopwatch' || active.mode === 'timer' || active.phase === 'focus');
+      const isMyStudying = active.running && isFocusModeNow;
+      const activeUnloggedSec = (isFocusModeNow && elapsedNow > 0) ? elapsedNow : 0;
       document.getElementById('ypt-now-status').textContent = isMyStudying
         ? `FOCUSING • ${getTagFullLabel(curTag).toUpperCase()}`
         : (elapsedNow > 0 ? 'PAUSED' : 'READY TO FOCUS');
-      document.getElementById('ypt-now-tag').textContent = `Today: ${formatDurationHMS(getMyTodaySec())} • ${getMyTodayPages()}p`;
+      document.getElementById('ypt-now-tag').textContent = `Today: ${formatDurationHMS(getMyTodaySec() + activeUnloggedSec)} • ${getMyTodayPages()}p`;
       document.getElementById('ypt-now-timer').textContent = active.mode === 'stopwatch'
         ? formatTimerText(elapsedNow)
         : formatTimerText(Math.max(0, active.targetSec - elapsedNow));
@@ -4288,7 +4314,7 @@
       const a = document.createElement('a'); a.href = url; a.download = filename; document.body.appendChild(a); a.click(); a.remove();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
     }
-    const buildBackupPayload = () => JSON.stringify({ app: 'Studydoro', version: 5.5, exportedAt: Date.now(), settings, tags, sessions }, null, 2);
+    const buildBackupPayload = () => JSON.stringify({ app: 'Studydoro', version: 5.6, exportedAt: Date.now(), settings, tags, sessions }, null, 2);
 
     async function shareOrDownloadBackup() {
       const filename = `studydoro-backup-${getLocalDayKey(new Date())}.json`, content = buildBackupPayload();
