@@ -466,6 +466,24 @@
     .ctrl-play:active { transform: scale(0.92); }
     .ctrl-play svg { width: 28px; height: 28px; }
 
+    .end-save-bar {
+      display: none; justify-content: center; margin: 4px 0 6px;
+    }
+    .end-save-bar.show { display: flex; }
+    .end-save-pill {
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      padding: 9px 18px; border-radius: 999px;
+      background: linear-gradient(135deg, rgba(34, 197, 94, 0.22), rgba(16, 185, 129, 0.14));
+      border: 1.5px solid rgba(34, 197, 94, 0.65);
+      color: #4ade80; font-size: 13px; font-weight: 800; letter-spacing: 0.2px;
+      box-shadow: 0 4px 14px rgba(34, 197, 94, 0.18);
+      transition: transform 0.12s, background 0.15s;
+    }
+    [data-theme="light"] .end-save-pill {
+      background: linear-gradient(135deg, rgba(22, 163, 74, 0.16), rgba(5, 150, 105, 0.1));
+      border-color: #16a34a; color: #15803d;
+    }
+    .end-save-pill:active { transform: scale(0.95); }
     .sub-controls { display: flex; justify-content: center; gap: 14px; min-height: 24px; }
     .text-link-btn { font-size: 12px; font-weight: 600; color: var(--text-muted); padding: 4px 10px; border-radius: 8px; }
     .text-link-btn:active { background: var(--surface-2); }
@@ -956,9 +974,12 @@
         </button>
       </div>
 
+      <div class="end-save-bar" id="end-save-bar">
+        <button type="button" class="end-save-pill" id="btn-save-reset-pomo">✓ End &amp; Save Session</button>
+      </div>
+
       <div class="sub-controls" id="sub-controls">
         <button class="text-link-btn" id="btn-prev-phase">← Prev Phase</button>
-        <button class="text-link-btn" id="btn-save-reset-pomo" style="display:none; color:#4ade80; font-weight:700;">✓ Save &amp; Reset Cycle</button>
         <button class="text-link-btn" id="btn-skip-nosave">Skip without saving →</button>
       </div>
     </div>
@@ -1358,7 +1379,7 @@
           </div>
         </div>
 
-        <div class="version-footer">Studydoro V5.6 • Pre-Overtime Beep-Beep & Paused Study Room Sync</div>
+        <div class="version-footer">Studydoro V5.7 • Universal Pause End & Save Bar (Pomodoro, Timer & Stopwatch)</div>
       </div>
     </div>
   </div>
@@ -2430,7 +2451,7 @@
         active.cycle = active.phase === 'long' ? 1 : Math.min(settings.pomoCycles, active.cycle + 1);
         active.phase = 'focus'; active.targetSec = settings.pomoFocusMin * 60;
       }
-      active.running = false; active.startedAt = null; active.sessionStartTs = null; active.elapsedBeforePauseSec = 0;
+      overtimeAlertedSessionKey = ''; active.running = false; active.startedAt = null; active.sessionStartTs = null; active.elapsedBeforePauseSec = 0;
 
       if (allowAutoBreak && wasFocus && completedNaturally && settings.autoStartBreak && !settings.overtimeEnabled) {
         const sinceEnd = Math.max(0, Math.floor((Date.now() - endTs) / 1000));
@@ -2443,7 +2464,7 @@
     function stepBackPomodoroPhase() {
       if (active.mode !== 'pomodoro') return;
       haptic(8);
-      active.running = false; active.startedAt = null; active.sessionStartTs = null; active.elapsedBeforePauseSec = 0;
+      overtimeAlertedSessionKey = ''; active.running = false; active.startedAt = null; active.sessionStartTs = null; active.elapsedBeforePauseSec = 0;
       if (active.phase === 'focus' && active.cycle > 1) active.cycle -= 1;
       active.phase = 'focus'; active.targetSec = settings.pomoFocusMin * 60;
       saveActive(); renderTimerView(); showToast('Returned to previous phase');
@@ -2494,7 +2515,7 @@
       const elapsed = getElapsedSec();
       if (elapsed >= 120 && !confirm(`Discard ${formatDuration(elapsed)} without saving?`)) return;
       haptic(10);
-      active.running = false; active.startedAt = null; active.sessionStartTs = null; active.elapsedBeforePauseSec = 0;
+      overtimeAlertedSessionKey = ''; active.running = false; active.startedAt = null; active.sessionStartTs = null; active.elapsedBeforePauseSec = 0;
       if (active.mode === 'pomodoro') {
         active.targetSec = active.phase === 'focus' ? settings.pomoFocusMin * 60 : active.phase === 'short' ? settings.pomoShortMin * 60 : settings.pomoLongMin * 60;
       } else if (active.mode === 'timer') active.targetSec = settings.timerDefaultMin * 60;
@@ -2859,10 +2880,15 @@
       }
 
       document.getElementById('sub-controls').style.visibility = active.mode === 'pomodoro' ? 'visible' : 'hidden';
+      const endSaveBar = document.getElementById('end-save-bar');
       const saveResetBtn = document.getElementById('btn-save-reset-pomo');
-      if (saveResetBtn) {
-        const showSaveReset = active.mode === 'pomodoro' && active.phase === 'focus' && !active.running && elapsed >= 15;
-        saveResetBtn.style.display = showSaveReset ? 'inline-block' : 'none';
+      if (endSaveBar && saveResetBtn) {
+        const isFocusMode = (active.mode === 'timer' || active.mode === 'stopwatch' || (active.mode === 'pomodoro' && active.phase === 'focus'));
+        const showEndSave = isFocusMode && !active.running && elapsed > 0;
+        endSaveBar.classList.toggle('show', showEndSave);
+        if (showEndSave) {
+          saveResetBtn.textContent = `✓ End & Save (${formatTimerText(elapsed)})`;
+        }
       }
       const bBtn = document.getElementById('btn-streak-bonus');
       if (bBtn) bBtn.style.display = computeStreak() >= 3 ? 'inline-block' : 'none';
@@ -4314,7 +4340,7 @@
       const a = document.createElement('a'); a.href = url; a.download = filename; document.body.appendChild(a); a.click(); a.remove();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
     }
-    const buildBackupPayload = () => JSON.stringify({ app: 'Studydoro', version: 5.6, exportedAt: Date.now(), settings, tags, sessions }, null, 2);
+    const buildBackupPayload = () => JSON.stringify({ app: 'Studydoro', version: 5.7, exportedAt: Date.now(), settings, tags, sessions }, null, 2);
 
     async function shareOrDownloadBackup() {
       const filename = `studydoro-backup-${getLocalDayKey(new Date())}.json`, content = buildBackupPayload();
@@ -4791,22 +4817,28 @@
     document.getElementById('btn-finish').addEventListener('click', finishAndSave);
     document.getElementById('btn-prev-phase').addEventListener('click', stepBackPomodoroPhase);
     function savePausedPomodoroAndResetCycle() {
-      if (active.mode !== 'pomodoro' || active.phase !== 'focus') return;
+      const modeNow = active.mode;
+      const isFocusMode = (modeNow === 'timer' || modeNow === 'stopwatch' || (modeNow === 'pomodoro' && active.phase === 'focus'));
+      if (!isFocusMode || active.running) return;
       const now = Date.now();
       const elapsed = getElapsedSec(now);
       if (elapsed < 15) {
-        showToast('At least 15s needed to save');
+        showToast('At least 15s needed to save (use Reset ↺ to discard)');
         return;
       }
       haptic(14);
       const startTs = active.sessionStartTs || (now - elapsed * 1000);
-      const logged = logSession(elapsed, startTs, 'pomodoro');
-      active = createIdleActive('pomodoro');
+      const logged = logSession(elapsed, startTs, modeNow);
+      active = createIdleActive(modeNow);
+      overtimeAlertedSessionKey = '';
       saveActive();
       renderAllCurrent();
       if (logged) {
         playCompletionBeepBeep();
-        showToast(`Saved ${formatDuration(logged.durationSec)} & reset cycle to 1/${settings.pomoCycles}`, { loggedId: logged.id });
+        const resetMsg = modeNow === 'pomodoro'
+          ? `Saved ${formatDuration(logged.durationSec)} & reset cycle to 1/${settings.pomoCycles}`
+          : `Saved ${formatDuration(logged.durationSec)} & reset ${modeNow}`;
+        showToast(resetMsg, { loggedId: logged.id });
         openPagesPopup(logged.id);
       }
     }
