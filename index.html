@@ -544,6 +544,96 @@
       background: var(--surface-2); border-radius: 12px; padding: 11px 12px; margin-bottom: 12px;
     }
 
+    /* ==================== v5.9: LOW-BANDWIDTH GROUP CHAT ROOM ==================== */
+    .room-subtabs {
+      display: grid; grid-template-columns: 1fr 1fr; background: var(--surface); border: 1px solid var(--border);
+      box-shadow: inset 0 1px 0 var(--inner-hl); border-radius: 14px; padding: 3px; gap: 4px; margin: 2px 0 10px;
+    }
+    .room-subtab {
+      padding: 8px 10px; border-radius: 10px; font-size: 12.5px; font-weight: 700; color: var(--text-muted);
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px; transition: all 0.18s;
+    }
+    .room-subtab.active {
+      background: var(--ring-grad); color: #ffffff;
+      box-shadow: 0 4px 14px color-mix(in srgb, var(--ring-color) 32%, transparent);
+    }
+    .chat-unread-badge {
+      display: none; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 999px;
+      background: var(--danger); color: #ffffff; font-size: 10px; font-weight: 800;
+      align-items: center; justify-content: center; font-variant-numeric: tabular-nums;
+    }
+    .chat-unread-badge.show { display: inline-flex; }
+    .room-subtab.active .chat-unread-badge { background: rgba(0, 0, 0, 0.28); }
+
+    .room-chat-card {
+      background: linear-gradient(180deg, color-mix(in srgb, var(--surface-2) 32%, var(--surface)), var(--surface));
+      border: 1px solid var(--border); border-radius: 18px; padding: 12px;
+      display: flex; flex-direction: column; gap: 10px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.24), inset 0 1px 0 var(--inner-hl);
+    }
+    [data-theme="light"] .room-chat-card {
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06), inset 0 1px 0 #ffffff;
+    }
+    .chat-head-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding-bottom: 8px; border-bottom: 1px solid color-mix(in srgb, var(--border) 75%, transparent);
+      font-size: 11.5px; font-weight: 700; color: var(--text-muted);
+    }
+    .chat-messages {
+      display: flex; flex-direction: column; gap: 8px;
+      height: min(44dvh, 360px); min-height: 220px; overflow-y: auto;
+      padding: 4px 2px; scroll-behavior: smooth;
+    }
+    .chat-day-sep {
+      align-self: center; font-size: 10.5px; font-weight: 700; color: var(--text-muted);
+      background: var(--surface-2); border: 1px solid var(--border);
+      padding: 2px 10px; border-radius: 999px; margin: 4px 0;
+    }
+    .chat-row { display: flex; flex-direction: column; max-width: 84%; gap: 2px; }
+    .chat-row.me { align-self: flex-end; align-items: flex-end; }
+    .chat-row.other { align-self: flex-start; align-items: flex-start; }
+    .chat-sender {
+      font-size: 10.5px; font-weight: 700; color: var(--ring-end); padding: 0 6px;
+    }
+    .chat-bubble {
+      padding: 8px 12px; border-radius: 15px; font-size: 13.5px; line-height: 1.5;
+      word-break: break-word; white-space: pre-wrap; user-select: text;
+    }
+    .chat-row.me .chat-bubble {
+      background: linear-gradient(135deg, color-mix(in srgb, var(--ring-color) 26%, var(--surface-2)), color-mix(in srgb, var(--ring-end) 20%, var(--surface-2)));
+      border: 1px solid color-mix(in srgb, var(--ring-color) 45%, var(--border));
+      border-bottom-right-radius: 4px; color: var(--text);
+    }
+    .chat-row.other .chat-bubble {
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-bottom-left-radius: 4px; color: var(--text);
+    }
+    .chat-meta {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 10px; color: var(--text-muted); padding: 0 6px; font-variant-numeric: tabular-nums;
+    }
+    .chat-del-btn {
+      font-size: 10px; color: var(--text-muted); padding: 1px 4px; border-radius: 4px; opacity: 0.7;
+    }
+    .chat-del-btn:hover { color: var(--danger); opacity: 1; }
+    .chat-input-row {
+      display: flex; align-items: center; gap: 8px; padding-top: 6px;
+      border-top: 1px solid color-mix(in srgb, var(--border) 75%, transparent);
+    }
+    .chat-input {
+      flex: 1; height: 40px; padding: 0 13px; border-radius: 13px;
+      background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
+      font-size: 13.5px; outline: none;
+    }
+    .chat-input:focus { border-color: var(--ring-color); }
+    .chat-send-btn {
+      height: 40px; padding: 0 16px; border-radius: 13px; background: var(--ring-grad);
+      color: #ffffff; font-size: 13px; font-weight: 800; flex-shrink: 0;
+      box-shadow: 0 4px 14px color-mix(in srgb, var(--ring-color) 32%, transparent);
+    }
+    .chat-send-btn:disabled { opacity: 0.55; }
+    .chat-send-btn:active { transform: scale(0.95); }
+
     /* ==================== PROGRESS / STATS VIEW ==================== */
     .stats-subtabs {
       display: grid; grid-template-columns: 1fr 1fr; background: var(--surface); border: 1px solid var(--border);
@@ -1277,11 +1367,36 @@
           <div id="ypt-joined-rooms" style="display:flex; gap:6px; flex-wrap:wrap; margin-top:8px;"></div>
         </div>
 
-        <div class="section-title">
-          <span>STUDY GROUP (TODAY'S TOTAL)</span>
-          <span id="room-last-sync" style="text-transform:none; letter-spacing:0; font-weight:500;">Local</span>
+        <div class="room-subtabs">
+          <button type="button" class="room-subtab active" data-roomtab="group">Study Group</button>
+          <button type="button" class="room-subtab" data-roomtab="chat">
+            Group Chat <span class="chat-unread-badge" id="room-chat-unread">0</span>
+          </button>
         </div>
-        <div class="ypt-grid" id="room-member-list"></div>
+
+        <div id="room-panel-group">
+          <div class="section-title" style="margin-top:8px;">
+            <span>STUDY GROUP (TODAY'S TOTAL)</span>
+            <span id="room-last-sync" style="text-transform:none; letter-spacing:0; font-weight:500;">Local</span>
+          </div>
+          <div class="ypt-grid" id="room-member-list"></div>
+        </div>
+
+        <div id="room-panel-chat" style="display:none;">
+          <div class="room-chat-card">
+            <div class="chat-head-row">
+              <span id="room-chat-status">Group Chat • Text Only</span>
+              <button type="button" class="today-chip" id="btn-chat-refresh" style="padding:3px 9px;">↻ Refresh</button>
+            </div>
+            <div class="chat-messages" id="room-chat-messages">
+              <div class="empty-state" style="padding:28px 10px;">Loading messages...</div>
+            </div>
+            <div class="chat-input-row">
+              <input class="chat-input" id="room-chat-input" dir="auto" maxlength="300" placeholder="پیام بنویس... / Write a message..." autocomplete="off" />
+              <button type="button" class="chat-send-btn" id="btn-chat-send">Send</button>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -1341,9 +1456,28 @@
             <div class="toggle-info"><strong>Overtime Mode</strong><span>Keep counting (+00:01) after countdown ends</span></div>
             <label class="switch"><input type="checkbox" id="set-overtime" /><span class="slider"></span></label>
           </div>
-          <div class="toggle-row" style="margin-bottom:14px;">
+          <div class="toggle-row" style="margin-bottom:12px;">
             <div class="toggle-info"><strong>Auto-Start Break</strong><span>Start break automatically (when Overtime is off)</span></div>
             <label class="switch"><input type="checkbox" id="set-auto-break" /><span class="slider"></span></label>
+          </div>
+
+          <div class="form-group" style="margin-bottom:14px;">
+            <label class="form-label">Completion Alert (Pomodoro &amp; Timer only)</label>
+            <div style="display:flex; gap:8px; align-items:center;">
+              <select class="form-select" id="set-alert-sound" style="flex:1;">
+                <option value="beep_1s">Beep-Beep (1 sec)</option>
+                <option value="triple_beep_1_5s">Triple Beep (1.5 sec)</option>
+                <option value="ring_2s">Ring (2 sec)</option>
+                <option value="double_bell_2s">Double Bell (2 sec)</option>
+                <option value="chime_2_5s">Melody Chime (2.5 sec)</option>
+                <option value="digital_alarm_3s">Digital Alarm (3 sec)</option>
+                <option value="zen_gong_3s">Zen Gong (3 sec)</option>
+                <option value="ring_4s">Long Ring (4 sec)</option>
+                <option value="vibrate">Vibrate Only (1.5 sec)</option>
+                <option value="none">None (Silent)</option>
+              </select>
+              <button type="button" class="pill-btn" id="btn-test-alert-sound" title="Preview selected alert" style="height:40px; padding:0 14px;">▶ Test</button>
+            </div>
           </div>
 
           <div class="form-row">
@@ -1379,7 +1513,7 @@
           </div>
         </div>
 
-        <div class="version-footer">Studydoro V5.7 • Universal Pause End & Save Bar (Pomodoro, Timer & Stopwatch)</div>
+        <div class="version-footer">Studydoro V5.9 • Low-Bandwidth Group Chat Room & Unread Badges</div>
       </div>
     </div>
   </div>
@@ -1852,7 +1986,7 @@
       pomoFocusMin: 25, pomoShortMin: 5, pomoLongMin: 15, pomoCycles: 4,
       timerDefaultMin: 30, dailyGoalMin: 420, dailyGoalPages: 30, calendar: 'shamsi', theme: 'dark',
       selectedTagId: 'tag_study', ringColor: '#ff7a45', dayStartHour: 0,
-      overtimeEnabled: false, autoStartBreak: false, chartType: 'line',
+      overtimeEnabled: false, autoStartBreak: false, alertSound: 'beep_1s', chartType: 'line',
       lastBackupAt: 0, backupBannerDismissedAt: 0
     };
 
@@ -1903,7 +2037,7 @@
 
     function createIdleActive(mode) {
       const targetSec = mode === 'pomodoro' ? settings.pomoFocusMin * 60 : mode === 'timer' ? settings.timerDefaultMin * 60 : 0;
-      return { mode, phase: 'focus', cycle: 1, running: false, startedAt: null, sessionStartTs: null, elapsedBeforePauseSec: 0, targetSec };
+      return { mode, phase: 'focus', cycle: 1, running: false, startedAt: null, sessionStartTs: null, elapsedBeforePauseSec: 0, targetSec, overtimeAlerted: false };
     }
     let active = loadJSON(KEYS.ACTIVE, null);
     if (!active || !active.mode) active = createIdleActive('pomodoro');
@@ -1919,10 +2053,12 @@
       members: {},
       outgoingNudge: null,
       seenNudgeIds: [],
+      chatLastReadAt: {},
       ...loadJSON(KEYS.ROOM, {})
     };
     if (!Array.isArray(roomState.seenNudgeIds)) roomState.seenNudgeIds = [];
     if (!Array.isArray(roomState.joinedRooms)) roomState.joinedRooms = [];
+    if (!roomState.chatLastReadAt || typeof roomState.chatLastReadAt !== 'object') roomState.chatLastReadAt = {};
     const saveRoom = () => saveJSON(KEYS.ROOM, roomState);
 
     let accountState = {
@@ -2066,35 +2202,116 @@
       }
     }
 
-    function playCompletionBeepBeep() {
+    let activeAlertStopFns = [];
+    function stopActiveAlertSound() {
+      activeAlertStopFns.forEach((fn) => { try { fn(); } catch {} });
+      activeAlertStopFns = [];
+    }
+
+    function playCompletionBeepBeep(overrideSound = null) {
+      const choice = overrideSound || settings.alertSound || 'beep_1s';
+      stopActiveAlertSound();
+      if (choice === 'none') return;
+      if (choice === 'vibrate') {
+        if (navigator.vibrate) {
+          try { navigator.vibrate([220, 120, 220, 120, 360]); } catch {}
+        }
+        return;
+      }
+
+      if (navigator.vibrate) {
+        try { navigator.vibrate([120, 80, 120]); } catch {}
+      }
+
       try {
         const ctx = unlockSharedAudio();
         if (!ctx) return;
-        const triggerNotes = () => {
-          const now = ctx.currentTime + 0.02;
-          // ~1s crisp two-tone "beep-beep": 0.0s-0.36s beep 1, 0.50s-0.88s beep 2
-          const notes = [
-            { start: 0.00, dur: 0.36, freq: 880 },
-            { start: 0.50, dur: 0.38, freq: 1046.5 }
-          ];
-          notes.forEach((n) => {
-            const osc = ctx.createOscillator();
-            const gain = ctx.createGain();
-            osc.type = 'sine';
-            osc.frequency.setValueAtTime(n.freq, now + n.start);
-            gain.gain.setValueAtTime(0.0001, now + n.start);
-            gain.gain.exponentialRampToValueAtTime(0.26, now + n.start + 0.025);
-            gain.gain.exponentialRampToValueAtTime(0.0001, now + n.start + n.dur);
-            osc.connect(gain);
-            gain.connect(ctx.destination);
-            osc.start(now + n.start);
-            osc.stop(now + n.start + n.dur + 0.02);
+
+        const scheduleTone = (now, start, dur, freq, type = 'sine', vol = 0.24, freqEnd = null) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, now + start);
+          if (freqEnd && freqEnd !== freq) {
+            osc.frequency.exponentialRampToValueAtTime(freqEnd, now + start + dur);
+          }
+          const attack = Math.min(0.025, dur * 0.25);
+          gain.gain.setValueAtTime(0.0001, now + start);
+          gain.gain.exponentialRampToValueAtTime(vol, now + start + attack);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + start + dur);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + start);
+          osc.stop(now + start + dur + 0.03);
+          activeAlertStopFns.push(() => {
+            try { gain.gain.cancelScheduledValues(ctx.currentTime); gain.gain.setValueAtTime(0.0001, ctx.currentTime); osc.stop(); } catch {}
           });
         };
+
+        const triggerSound = () => {
+          const now = ctx.currentTime + 0.02;
+          if (choice === 'beep_1s') {
+            scheduleTone(now, 0.00, 0.36, 880, 'sine', 0.26);
+            scheduleTone(now, 0.50, 0.42, 1046.5, 'sine', 0.26);
+          } else if (choice === 'triple_beep_1_5s') {
+            scheduleTone(now, 0.00, 0.28, 784, 'sine', 0.24);
+            scheduleTone(now, 0.42, 0.28, 987.8, 'sine', 0.25);
+            scheduleTone(now, 0.84, 0.54, 1174.7, 'sine', 0.26);
+          } else if (choice === 'ring_2s') {
+            // Classic pleasant 2-second ring warble
+            for (let i = 0; i < 12; i++) {
+              const t = i * 0.16;
+              scheduleTone(now, t, 0.14, i % 2 === 0 ? 1120 : 1380, 'triangle', 0.22);
+            }
+          } else if (choice === 'double_bell_2s') {
+            // Twin resonant desk bells (~2s total)
+            [0.0, 0.72].forEach((offset) => {
+              scheduleTone(now, offset, 1.15, 1046.5, 'sine', 0.24);
+              scheduleTone(now, offset, 0.75, 2093.0, 'sine', 0.09);
+              scheduleTone(now, offset, 0.45, 3136.0, 'sine', 0.04);
+            });
+          } else if (choice === 'chime_2_5s') {
+            // Warm 4-note ascending chime (~2.5s)
+            const chord = [
+              { s: 0.00, d: 0.90, f: 523.25 },
+              { s: 0.30, d: 1.00, f: 659.25 },
+              { s: 0.60, d: 1.10, f: 783.99 },
+              { s: 0.92, d: 1.50, f: 1046.5 }
+            ];
+            chord.forEach((n) => {
+              scheduleTone(now, n.s, n.d, n.f, 'sine', 0.20);
+              scheduleTone(now, n.s, n.d * 0.65, n.f * 2, 'triangle', 0.05);
+            });
+          } else if (choice === 'digital_alarm_3s') {
+            // Wristwatch-style 3-second dual-pulse alarm
+            [0.0, 1.0, 2.0].forEach((cycle) => {
+              scheduleTone(now, cycle + 0.00, 0.13, 1760, 'square', 0.11);
+              scheduleTone(now, cycle + 0.18, 0.13, 1760, 'square', 0.11);
+              scheduleTone(now, cycle + 0.36, 0.13, 1760, 'square', 0.11);
+            });
+          } else if (choice === 'zen_gong_3s') {
+            // Deep meditative bowl fade (~3s)
+            scheduleTone(now, 0.00, 2.95, 220, 'sine', 0.28, 216);
+            scheduleTone(now, 0.00, 2.50, 440, 'sine', 0.13, 437);
+            scheduleTone(now, 0.00, 1.80, 659.25, 'triangle', 0.06);
+          } else if (choice === 'ring_4s') {
+            // Extended 4-second double ring burst (1.6s ring, 0.6s pause, 1.7s ring)
+            for (let i = 0; i < 10; i++) {
+              scheduleTone(now, i * 0.16, 0.14, i % 2 === 0 ? 1080 : 1360, 'triangle', 0.22);
+            }
+            for (let i = 0; i < 11; i++) {
+              scheduleTone(now, 2.20 + i * 0.16, 0.14, i % 2 === 0 ? 1080 : 1360, 'triangle', 0.22);
+            }
+          } else {
+            scheduleTone(now, 0.00, 0.36, 880, 'sine', 0.26);
+            scheduleTone(now, 0.50, 0.42, 1046.5, 'sine', 0.26);
+          }
+        };
+
         if (ctx.state === 'suspended') {
-          ctx.resume().then(triggerNotes).catch(() => {});
+          ctx.resume().then(triggerSound).catch(() => {});
         } else {
-          triggerNotes();
+          triggerSound();
         }
       } catch {}
     }
@@ -2260,11 +2477,9 @@
       if (viewName === 'timer') renderTimerView();
       else if (viewName === 'stats') { periodAnchor = getStudyNowDate(); renderStatsView(); }
       else if (viewName === 'rooms') {
-        if (active.running) {
-          // Keep live running timestamp accurate
-        }
         renderRoomsView();
         syncRoomPresence(true);
+        if (roomState.roomCode) fetchRoomMessages(!roomChatLoaded[roomState.roomCode]);
       }
       else if (viewName === 'settings') populateSettingsView();
     }
@@ -2451,7 +2666,7 @@
         active.cycle = active.phase === 'long' ? 1 : Math.min(settings.pomoCycles, active.cycle + 1);
         active.phase = 'focus'; active.targetSec = settings.pomoFocusMin * 60;
       }
-      overtimeAlertedSessionKey = ''; active.running = false; active.startedAt = null; active.sessionStartTs = null; active.elapsedBeforePauseSec = 0;
+      overtimeAlertedSessionKey = ''; active.overtimeAlerted = false; active.running = false; active.startedAt = null; active.sessionStartTs = null; active.elapsedBeforePauseSec = 0;
 
       if (allowAutoBreak && wasFocus && completedNaturally && settings.autoStartBreak && !settings.overtimeEnabled) {
         const sinceEnd = Math.max(0, Math.floor((Date.now() - endTs) / 1000));
@@ -2464,7 +2679,7 @@
     function stepBackPomodoroPhase() {
       if (active.mode !== 'pomodoro') return;
       haptic(8);
-      overtimeAlertedSessionKey = ''; active.running = false; active.startedAt = null; active.sessionStartTs = null; active.elapsedBeforePauseSec = 0;
+      overtimeAlertedSessionKey = ''; active.overtimeAlerted = false; active.running = false; active.startedAt = null; active.sessionStartTs = null; active.elapsedBeforePauseSec = 0;
       if (active.phase === 'focus' && active.cycle > 1) active.cycle -= 1;
       active.phase = 'focus'; active.targetSec = settings.pomoFocusMin * 60;
       saveActive(); renderTimerView(); showToast('Returned to previous phase');
@@ -2477,9 +2692,10 @@
       if (elapsed >= active.targetSec) {
         if (settings.overtimeEnabled && (active.mode === 'timer' || active.phase === 'focus')) {
           const ovKey = `${active.mode}_${active.sessionStartTs || active.startedAt}_${active.targetSec}`;
-          if (overtimeAlertedSessionKey !== ovKey) {
+          if (!active.overtimeAlerted && overtimeAlertedSessionKey !== ovKey) {
             overtimeAlertedSessionKey = ovKey;
-            haptic(25);
+            active.overtimeAlerted = true;
+            saveJSON(KEYS.ACTIVE, active);
             playCompletionBeepBeep();
             sendBackgroundAlert('Studydoro', `${formatDuration(active.targetSec)} target reached — now in Overtime (+00:01)`);
           }
@@ -2490,7 +2706,7 @@
         else if (active.mode === 'timer') {
           const startTs = active.sessionStartTs || (realEndTs - active.targetSec * 1000);
           const logged = logSession(active.targetSec, startTs, 'timer');
-          active = createIdleActive('timer'); saveActive();
+          active = createIdleActive('timer'); overtimeAlertedSessionKey = ''; saveActive();
           if (logged) { playCompletionBeepBeep(); sendBackgroundAlert('Studydoro', `Completed ${formatDuration(logged.durationSec)} (${getTag(logged.tagId).name})`); showToast(`Saved ${formatDuration(logged.durationSec)} to ${getTag(logged.tagId).name}`, { loggedId: logged.id }); openPagesPopup(logged.id); }
         }
       }
@@ -2515,7 +2731,7 @@
       const elapsed = getElapsedSec();
       if (elapsed >= 120 && !confirm(`Discard ${formatDuration(elapsed)} without saving?`)) return;
       haptic(10);
-      overtimeAlertedSessionKey = ''; active.running = false; active.startedAt = null; active.sessionStartTs = null; active.elapsedBeforePauseSec = 0;
+      overtimeAlertedSessionKey = ''; active.overtimeAlerted = false; active.running = false; active.startedAt = null; active.sessionStartTs = null; active.elapsedBeforePauseSec = 0;
       if (active.mode === 'pomodoro') {
         active.targetSec = active.phase === 'focus' ? settings.pomoFocusMin * 60 : active.phase === 'short' ? settings.pomoShortMin * 60 : settings.pomoLongMin * 60;
       } else if (active.mode === 'timer') active.targetSec = settings.timerDefaultMin * 60;
@@ -2532,13 +2748,13 @@
       } else if (active.mode === 'timer') {
         if (elapsed >= 15) {
           const logged = logSession(elapsed, active.sessionStartTs || (now - elapsed * 1000), 'timer');
-          active = createIdleActive('timer'); saveActive();
+          active = createIdleActive('timer'); overtimeAlertedSessionKey = ''; saveActive();
           if (logged) { playCompletionBeepBeep(); sendBackgroundAlert('Studydoro', `Completed ${formatDuration(logged.durationSec)} (${getTag(logged.tagId).name})`); showToast(`Saved ${formatDuration(logged.durationSec)} to ${getTag(logged.tagId).name}`, { loggedId: logged.id }); openPagesPopup(logged.id); }
         } else showToast('Run timer first to save');
       } else if (active.mode === 'stopwatch') {
         if (elapsed >= 15) {
           const logged = logSession(elapsed, active.sessionStartTs || (now - elapsed * 1000), 'stopwatch');
-          active = createIdleActive('stopwatch'); saveActive();
+          active = createIdleActive('stopwatch'); overtimeAlertedSessionKey = ''; saveActive();
           if (logged) { sendBackgroundAlert('Studydoro', `Completed ${formatDuration(logged.durationSec)} (${getTag(logged.tagId).name})`); showToast(`Saved ${formatDuration(logged.durationSec)} to ${getTag(logged.tagId).name}`, { loggedId: logged.id }); openPagesPopup(logged.id); }
         } else showToast('Stopwatch needs at least 15s to save');
       }
@@ -2553,6 +2769,7 @@
       } else {
         const minAllowed = active.running || elapsed > 0 ? elapsed + 5 : 60;
         active.targetSec = Math.max(minAllowed, Math.min(300 * 60, active.targetSec + deltaSec));
+        if (elapsed < active.targetSec) { active.overtimeAlerted = false; overtimeAlertedSessionKey = ''; }
       }
       saveActive(); renderTimerView();
     }
@@ -3175,12 +3392,20 @@
           roomState.roomCode = btn.dataset.switchRc;
           roomState.roomName = `Room ${roomState.roomCode}`;
           saveRoom(); syncRoomPresence(true); renderRoomsView();
+          fetchRoomMessages(true);
         }));
       } else if (joinedEl) joinedEl.innerHTML = '';
 
       const activeG = inferGender(roomState.userName, roomState.gender);
       const gBtn = document.getElementById('btn-ypt-toggle-gender');
       if (gBtn) gBtn.textContent = activeG === 'girl' ? 'Desk A' : 'Desk B';
+
+      document.querySelectorAll('.room-subtab').forEach((t) =>
+        t.classList.toggle('active', t.dataset.roomtab === roomSubTab)
+      );
+      document.getElementById('room-panel-group').style.display = roomSubTab === 'group' ? 'block' : 'none';
+      document.getElementById('room-panel-chat').style.display = roomSubTab === 'chat' ? 'block' : 'none';
+      updateChatUnreadBadge();
 
       roomState.members = roomState.members || {};
       roomState.members[roomState.userId] = buildMyMemberPayload();
@@ -3217,6 +3442,9 @@
       document.getElementById('active-room-stats').textContent =
         `${membersArr.length} members • ${onlineCnt} online • ${studyingCnt} studying now`;
 
+      // Skip rebuilding member cards while user is inside Group Chat (keeps typing & scrolling silky smooth)
+      if (roomSubTab !== 'group') return;
+
       const listEl = document.getElementById('room-member-list');
       listEl.innerHTML = membersArr.map((m, idx) => {
         const g = inferGender(m.name, m.gender);
@@ -3241,6 +3469,251 @@
           openMemberDetailModal(tile.dataset.memberUid, parseInt(tile.dataset.memberRank, 10) || 1);
         });
       });
+    }
+
+    /* ==================== 7.5 LOW-BANDWIDTH GROUP CHAT ENGINE ==================== */
+    let roomSubTab = 'group'; // 'group' | 'chat'
+    const roomChatCache = {}; // { [roomCode]: Array<msg> }
+    const roomChatLoaded = {}; // { [roomCode]: boolean }
+    let chatFetchInFlight = false;
+    let chatSendInFlight = false;
+    let chatSetupMissing = false;
+
+    function getChatSenderColor(uid) {
+      const m = (roomState.members || {})[uid];
+      if (m && m.tagColor) return safeColor(m.tagColor, '#56b4e9');
+      const palette = ['#ff7a45', '#56b4e9', '#4ade80', '#c084fc', '#f472b6', '#facc15', '#2dd4bf'];
+      let h = 0;
+      const s = String(uid || '');
+      for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0;
+      return palette[h % palette.length];
+    }
+
+    function markRoomChatRead(code) {
+      if (!code) return;
+      const msgs = roomChatCache[code] || [];
+      const latestTs = msgs.length ? Number(msgs[msgs.length - 1].created_at || 0) : Date.now();
+      roomState.chatLastReadAt[code] = Math.max(roomState.chatLastReadAt[code] || 0, latestTs);
+      saveRoom();
+      updateChatUnreadBadge();
+    }
+
+    function updateChatUnreadBadge() {
+      const badge = document.getElementById('room-chat-unread');
+      if (!badge || !roomState.roomCode) return;
+      const code = roomState.roomCode;
+      if (currentView === 'rooms' && roomSubTab === 'chat') {
+        badge.classList.remove('show');
+        badge.textContent = '0';
+        return;
+      }
+      const msgs = roomChatCache[code] || [];
+      const lastRead = Number((roomState.chatLastReadAt || {})[code] || 0);
+      const unread = msgs.filter((m) => m.user_id !== roomState.userId && Number(m.created_at || 0) > lastRead).length;
+      badge.textContent = unread > 99 ? '99+' : String(unread);
+      badge.classList.toggle('show', unread > 0);
+    }
+
+    function renderRoomChat(forceScrollBottom = false) {
+      const code = roomState.roomCode;
+      const box = document.getElementById('room-chat-messages');
+      const statusEl = document.getElementById('room-chat-status');
+      if (!box || !code) return;
+
+      if (chatSetupMissing) {
+        if (statusEl) statusEl.textContent = 'Chat table not configured yet';
+        box.innerHTML = `<div class="empty-state" style="padding:22px 12px; line-height:1.6;">
+          <strong>Group Chat Needs 1-Time Setup</strong><br/>
+          Run the <code>room_messages</code> SQL snippet in your Supabase SQL Editor, then tap Refresh.
+        </div>`;
+        return;
+      }
+
+      const msgs = roomChatCache[code] || [];
+      if (statusEl) {
+        statusEl.textContent = navigator.onLine
+          ? `Group Chat • ${msgs.length} messages`
+          : `Offline • ${msgs.length} cached`;
+      }
+
+      if (msgs.length === 0) {
+        box.innerHTML = `<div class="empty-state" style="padding:28px 12px;">
+          No messages yet.<br/><span style="font-size:11.5px;">Say hi or share your study plan with the room!</span>
+        </div>`;
+        return;
+      }
+
+      const wasNearBottom = (box.scrollHeight - box.scrollTop - box.clientHeight) < 60;
+      const calMode = settings.calendar;
+      const todayKey = getLocalDayKey(new Date());
+      let lastDayKey = '';
+      let html = '';
+
+      msgs.forEach((m) => {
+        const ts = Number(m.created_at || Date.now());
+        const d = new Date(ts);
+        const dk = getLocalDayKey(d);
+        if (dk !== lastDayKey) {
+          lastDayKey = dk;
+          const dayLbl = dk === todayKey ? 'Today' : formatDate(d, calMode);
+          html += `<div class="chat-day-sep">${escapeHtml(dayLbl)}</div>`;
+        }
+        const isMe = m.user_id === roomState.userId;
+        const senderColor = getChatSenderColor(m.user_id);
+        const delBtn = (isMe && m.id && !String(m.id).startsWith('tmp_'))
+          ? `<button type="button" class="chat-del-btn" data-del-msg="${escapeHtml(String(m.id))}" title="Delete message">✕</button>`
+          : '';
+        html += `<div class="chat-row ${isMe ? 'me' : 'other'}">
+          ${isMe ? '' : `<div class="chat-sender" style="color:${senderColor};">${escapeHtml(m.user_name || 'Student')}</div>`}
+          <div class="chat-bubble" dir="auto">${escapeHtml(m.message || '')}</div>
+          <div class="chat-meta"><span>${formatClock(ts)}</span>${delBtn}</div>
+        </div>`;
+      });
+
+      box.innerHTML = html;
+      box.querySelectorAll('[data-del-msg]').forEach((btn) => {
+        btn.addEventListener('click', () => deleteChatMessage(btn.dataset.delMsg));
+      });
+
+      if (forceScrollBottom || wasNearBottom) {
+        requestAnimationFrame(() => { box.scrollTop = box.scrollHeight; });
+      }
+      if (currentView === 'rooms' && roomSubTab === 'chat') {
+        markRoomChatRead(code);
+      } else {
+        updateChatUnreadBadge();
+      }
+    }
+
+    async function fetchRoomMessages(forceFull = false) {
+      const code = roomState.roomCode;
+      const base = getActiveCloudUrl();
+      if (!code || !base || !navigator.onLine || chatFetchInFlight) return;
+      chatFetchInFlight = true;
+
+      try {
+        const codeEnc = encodeURIComponent(code);
+        const cached = roomChatCache[code] || [];
+        const useIncremental = !forceFull && roomChatLoaded[code] && cached.length > 0;
+        const lastTs = useIncremental ? Number(cached[cached.length - 1].created_at || 0) : 0;
+
+        const url = useIncremental
+          ? `${base}/rest/v1/room_messages?room_code=eq.${codeEnc}&created_at=gt.${lastTs}&select=id,user_id,user_name,message,created_at&order=created_at.asc&limit=40`
+          : `${base}/rest/v1/room_messages?room_code=eq.${codeEnc}&select=id,user_id,user_name,message,created_at&order=created_at.desc&limit=60`;
+
+        const res = await fetch(url, { headers: sbHeaders() });
+        if (res.status === 404 || res.status === 400) {
+          chatSetupMissing = true;
+          if (currentView === 'rooms' && roomSubTab === 'chat') renderRoomChat(false);
+          return;
+        }
+        if (!res.ok) return;
+        chatSetupMissing = false;
+        const rows = await res.json();
+        if (!Array.isArray(rows)) return;
+
+        if (useIncremental) {
+          if (rows.length > 0) {
+            const existingIds = new Set(cached.map((x) => String(x.id)));
+            rows.forEach((r) => {
+              if (r && !existingIds.has(String(r.id))) {
+                cached.push(r);
+                existingIds.add(String(r.id));
+              }
+            });
+            roomChatCache[code] = cached.slice(-80);
+            if (currentView === 'rooms' && roomSubTab === 'chat') renderRoomChat(false);
+            else updateChatUnreadBadge();
+          }
+        } else {
+          roomChatCache[code] = rows.reverse();
+          roomChatLoaded[code] = true;
+          if (!roomState.chatLastReadAt[code] && roomChatCache[code].length > 0) {
+            // On first ever open for this room, don't overwhelm with old unread count
+            roomState.chatLastReadAt[code] = Number(roomChatCache[code][roomChatCache[code].length - 1].created_at || 0);
+            saveRoom();
+          }
+          if (currentView === 'rooms' && roomSubTab === 'chat') renderRoomChat(true);
+          else updateChatUnreadBadge();
+        }
+      } catch {} finally {
+        chatFetchInFlight = false;
+      }
+    }
+
+    async function sendRoomChatMessage() {
+      const code = roomState.roomCode;
+      const base = getActiveCloudUrl();
+      const inp = document.getElementById('room-chat-input');
+      const btn = document.getElementById('btn-chat-send');
+      if (!code || !inp || chatSendInFlight) return;
+      const text = inp.value.trim().slice(0, 300);
+      if (!text) return;
+      if (!base || !navigator.onLine) {
+        showToast('Internet connection is required to send messages');
+        return;
+      }
+
+      chatSendInFlight = true;
+      btn.disabled = true;
+      const nowTs = Date.now();
+      const payload = {
+        room_code: code,
+        user_id: roomState.userId,
+        user_name: (roomState.userName || 'Student').slice(0, 24),
+        message: text,
+        created_at: nowTs
+      };
+
+      try {
+        const res = await fetch(`${base}/rest/v1/room_messages`, {
+          method: 'POST',
+          headers: sbHeaders({ 'Prefer': 'return=representation' }),
+          body: JSON.stringify(payload)
+        });
+        if (res.status === 404 || res.status === 400) {
+          chatSetupMissing = true;
+          renderRoomChat(false);
+          showToast('Create room_messages table in Supabase first');
+          return;
+        }
+        if (!res.ok) throw new Error('Send failed');
+        const createdRows = await res.json();
+        const savedMsg = (Array.isArray(createdRows) && createdRows[0]) ? createdRows[0] : { id: 'tmp_' + nowTs, ...payload };
+        roomChatCache[code] = roomChatCache[code] || [];
+        if (!roomChatCache[code].some((m) => String(m.id) === String(savedMsg.id))) {
+          roomChatCache[code].push(savedMsg);
+          roomChatCache[code] = roomChatCache[code].slice(-80);
+        }
+        roomChatLoaded[code] = true;
+        inp.value = '';
+        haptic(6);
+        markRoomChatRead(code);
+        renderRoomChat(true);
+      } catch {
+        showToast('Failed to send message — try again');
+      } finally {
+        setTimeout(() => { chatSendInFlight = false; btn.disabled = false; }, 600);
+      }
+    }
+
+    async function deleteChatMessage(msgId) {
+      const code = roomState.roomCode;
+      const base = getActiveCloudUrl();
+      if (!code || !base || !msgId || !navigator.onLine) return;
+      if (!confirm('Delete this message?')) return;
+      try {
+        const res = await fetch(
+          `${base}/rest/v1/room_messages?id=eq.${encodeURIComponent(msgId)}&user_id=eq.${encodeURIComponent(roomState.userId)}`,
+          { method: 'DELETE', headers: sbHeaders({ 'Prefer': 'return=minimal' }) }
+        );
+        if (!res.ok) throw new Error();
+        roomChatCache[code] = (roomChatCache[code] || []).filter((m) => String(m.id) !== String(msgId));
+        renderRoomChat(false);
+        showToast('Message deleted');
+      } catch {
+        showToast('Could not delete message');
+      }
     }
 
     function openMemberDetailModal(uid, rank = 1) {
@@ -3468,6 +3941,7 @@
       haptic(8);
       registerWebPushSubscription(false);
       syncRoomPresence(true);
+      fetchRoomMessages(true);
       showToast('Syncing study room...');
     });
 
@@ -4031,6 +4505,7 @@
       renderRingColorSwatches();
       document.getElementById('set-overtime').checked = Boolean(settings.overtimeEnabled);
       document.getElementById('set-auto-break').checked = Boolean(settings.autoStartBreak);
+      document.getElementById('set-alert-sound').value = settings.alertSound || 'beep_1s';
       document.getElementById('set-pomo-focus').value = settings.pomoFocusMin;
       document.getElementById('set-pomo-short').value = settings.pomoShortMin;
       document.getElementById('set-pomo-long').value = settings.pomoLongMin;
@@ -4047,6 +4522,7 @@
       const clamp = (v, min, max, fb) => { const n = parseInt(v, 10); return isNaN(n) ? fb : Math.max(min, Math.min(max, n)); };
       settings.overtimeEnabled = document.getElementById('set-overtime').checked;
       settings.autoStartBreak = document.getElementById('set-auto-break').checked;
+      settings.alertSound = document.getElementById('set-alert-sound').value || 'beep_1s';
       settings.pomoFocusMin = clamp(document.getElementById('set-pomo-focus').value, 1, 240, 25);
       settings.pomoShortMin = clamp(document.getElementById('set-pomo-short').value, 1, 60, 5);
       settings.pomoLongMin = clamp(document.getElementById('set-pomo-long').value, 1, 120, 15);
@@ -4068,9 +4544,23 @@
       }
     }
 
-    ['set-overtime', 'set-auto-break', 'set-pomo-focus', 'set-pomo-short', 'set-pomo-long',
+    ['set-overtime', 'set-auto-break', 'set-alert-sound', 'set-pomo-focus', 'set-pomo-short', 'set-pomo-long',
      'set-pomo-cycles', 'set-timer-default', 'set-daily-goal', 'set-daily-pages-goal', 'set-day-start', 'set-calendar', 'set-theme']
       .forEach((id) => document.getElementById(id).addEventListener('change', autoSaveSettings));
+
+    document.getElementById('set-alert-sound').addEventListener('change', () => {
+      const val = document.getElementById('set-alert-sound').value;
+      if (val !== 'none') playCompletionBeepBeep(val);
+      if (val === 'vibrate') showToast('Vibrate alert selected');
+      else if (val === 'none') showToast('Silent mode (No completion sound)');
+    });
+
+    document.getElementById('btn-test-alert-sound').addEventListener('click', () => {
+      const val = document.getElementById('set-alert-sound').value || 'beep_1s';
+      if (val === 'none') { showToast('Alert is set to None (Silent)'); return; }
+      playCompletionBeepBeep(val);
+      if (val === 'vibrate') showToast('Testing vibration...');
+    });
 
     /* ==================== 10. MODALS ==================== */
     let pendingImportData = null;
@@ -4340,7 +4830,7 @@
       const a = document.createElement('a'); a.href = url; a.download = filename; document.body.appendChild(a); a.click(); a.remove();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
     }
-    const buildBackupPayload = () => JSON.stringify({ app: 'Studydoro', version: 5.7, exportedAt: Date.now(), settings, tags, sessions }, null, 2);
+    const buildBackupPayload = () => JSON.stringify({ app: 'Studydoro', version: 5.9, exportedAt: Date.now(), settings, tags, sessions }, null, 2);
 
     async function shareOrDownloadBackup() {
       const filename = `studydoro-backup-${getLocalDayKey(new Date())}.json`, content = buildBackupPayload();
@@ -4834,7 +5324,7 @@
       saveActive();
       renderAllCurrent();
       if (logged) {
-        playCompletionBeepBeep();
+        if (modeNow !== 'stopwatch') playCompletionBeepBeep();
         const resetMsg = modeNow === 'pomodoro'
           ? `Saved ${formatDuration(logged.durationSec)} & reset cycle to 1/${settings.pomoCycles}`
           : `Saved ${formatDuration(logged.durationSec)} & reset ${modeNow}`;
@@ -4908,14 +5398,47 @@
 
     // Adaptive heartbeat: 15s while active, 45s while tab is hidden (saves battery & bandwidth)
     let lastHeartbeatAt = 0;
+    let lastChatPollAt = 0;
     setInterval(() => {
       const nowMs = Date.now();
+      if (roomState.roomCode && currentView === 'rooms' && !document.hidden) {
+        const chatGap = roomSubTab === 'chat' ? 5000 : 30000;
+        if (nowMs - lastChatPollAt >= chatGap) {
+          lastChatPollAt = nowMs;
+          fetchRoomMessages(false);
+        }
+      }
       const minGap = document.hidden ? 45000 : 15000;
       if (nowMs - lastHeartbeatAt < minGap) return;
       lastHeartbeatAt = nowMs;
       if (roomState.roomCode) syncRoomPresence(false);
       if (accountState.username && accountState.dirty && navigator.onLine) syncCloudAccount(false);
     }, 5000);
+
+    document.querySelectorAll('.room-subtab').forEach((tab) => {
+      tab.addEventListener('click', () => {
+        haptic(6);
+        roomSubTab = tab.dataset.roomtab;
+        renderRoomsView();
+        if (roomSubTab === 'chat' && roomState.roomCode) {
+          markRoomChatRead(roomState.roomCode);
+          renderRoomChat(true);
+          fetchRoomMessages(!roomChatLoaded[roomState.roomCode]);
+        }
+      });
+    });
+
+    document.getElementById('btn-chat-refresh').addEventListener('click', () => {
+      haptic(6);
+      fetchRoomMessages(true);
+    });
+    document.getElementById('btn-chat-send').addEventListener('click', sendRoomChatMessage);
+    document.getElementById('room-chat-input').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        sendRoomChatMessage();
+      }
+    });
 
 
     document.querySelectorAll('#room-gender-picker .gender-btn').forEach((btn) =>
@@ -4949,6 +5472,7 @@
       saveRoom();
       syncRoomPresence(true);
       renderRoomsView();
+      fetchRoomMessages(true);
       showToast(`Switched to ${clean}`);
     });
 
