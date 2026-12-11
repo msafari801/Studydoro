@@ -920,6 +920,65 @@
     .toast-qual-row.show { display: flex; }
     .toast-q-btn { padding: 4px 9px; border-radius: 8px; background: var(--surface); border: 1px solid var(--border); font-size: 11px; font-weight: 700; color: var(--text); }
 
+    html[data-pattern="aurora"] body {
+      background-image:
+        radial-gradient(circle at 12% -8%, color-mix(in srgb, var(--ring-color) 24%, transparent), transparent 48%),
+        radial-gradient(circle at 88% 8%, color-mix(in srgb, var(--ring-end) 22%, transparent), transparent 50%),
+        radial-gradient(circle at 50% 95%, color-mix(in srgb, var(--ring-mid) 16%, transparent), transparent 52%);
+    }
+    html[data-pattern="neon"] .card,
+    html[data-pattern="neon"] .period-summary-card,
+    html[data-pattern="neon"] .ypt-tile,
+    html[data-pattern="neon"] .session-card {
+      border-color: color-mix(in srgb, var(--ring-color) 36%, var(--border));
+      box-shadow: 0 0 18px color-mix(in srgb, var(--ring-color) 12%, transparent), inset 0 1px 0 var(--inner-hl);
+    }
+    html[data-pattern="pastel"] .card,
+    html[data-pattern="pastel"] .period-summary-card,
+    html[data-pattern="pastel"] .ypt-tile,
+    html[data-pattern="pastel"] .session-card {
+      background: var(--surface);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12), inset 0 1px 0 var(--inner-hl);
+    }
+
+    /* ==================== DAILY TASKS CHECKLIST (MAX 10/DAY) ==================== */
+    .tasks-hero-card {
+      background: linear-gradient(145deg, color-mix(in srgb, var(--ring-color) 16%, var(--surface)), var(--surface) 70%);
+      border: 1px solid color-mix(in srgb, var(--ring-color) 32%, var(--border));
+      border-radius: 18px; padding: 14px; margin-bottom: 12px;
+    }
+    .tasks-progress-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      font-size: 12px; font-weight: 700; color: var(--text-muted); margin-top: 8px; font-variant-numeric: tabular-nums;
+    }
+    .tasks-add-row {
+      display: flex; gap: 8px; margin-bottom: 12px;
+    }
+    .task-list { display: flex; flex-direction: column; gap: 8px; }
+    .task-item {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 15px;
+      padding: 11px 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      box-shadow: inset 0 1px 0 var(--inner-hl); transition: opacity 0.18s, border-color 0.18s;
+    }
+    .task-item.done { opacity: 0.72; border-color: color-mix(in srgb, var(--done-color) 40%, var(--border)); }
+    .task-check-btn {
+      width: 24px; height: 24px; border-radius: 8px; border: 2px solid var(--border);
+      display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+      font-size: 13px; font-weight: 800; color: #ffffff; background: transparent;
+    }
+    .task-item.done .task-check-btn {
+      border-color: var(--done-color); background: var(--done-color);
+    }
+    .task-title-txt {
+      flex: 1; font-size: 13.5px; font-weight: 600; line-height: 1.45;
+      word-break: break-word; user-select: text;
+    }
+    .task-item.done .task-title-txt { text-decoration: line-through; color: var(--text-muted); }
+    .task-del-btn {
+      font-size: 13px; color: var(--text-muted); padding: 4px 8px; border-radius: 8px; flex-shrink: 0;
+    }
+    .task-del-btn:hover { color: var(--danger); background: rgba(239, 68, 68, 0.12); }
+
     #print-report { display: none; }
     @media print {
       @page { margin: 14mm; size: A4 portrait; }
@@ -1255,6 +1314,38 @@
       </div>
     </div>
 
+    <!-- ==================== VIEW 1.5: DAILY TASKS (MAX 10 / DAY) ==================== -->
+    <div id="view-tasks" class="view">
+      <div class="topbar">
+        <div class="page-title-block">
+          <span class="page-date-sub" id="tasks-date-sub">TODAY</span>
+          <span class="page-title">Daily Tasks</span>
+        </div>
+        <button class="pill-btn" id="btn-clear-done-tasks" title="Remove completed tasks">Clear Done</button>
+      </div>
+
+      <div class="tasks-hero-card">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+          <strong style="font-size:14px;">چک‌لیست امروز (حداکثر ۱۰ مورد)</strong>
+          <span id="tasks-count-pill" style="font-size:12px; font-weight:800; color:var(--ring-color); font-variant-numeric:tabular-nums;">0 / 10</span>
+        </div>
+        <div class="goal-bar-wrap" style="margin-top:8px; margin-bottom:0;">
+          <div class="goal-bar-fill" id="tasks-progress-bar" style="width:0%;"></div>
+        </div>
+        <div class="tasks-progress-row">
+          <span id="tasks-done-summary">0 of 0 completed</span>
+          <span>Auto-resets each new day</span>
+        </div>
+      </div>
+
+      <div class="tasks-add-row">
+        <input class="form-input" id="new-task-input" dir="auto" maxlength="120" placeholder="تسک جدید امروز را بنویس... (مثلاً مرور فصل ۳)" autocomplete="off" />
+        <button type="button" class="btn-primary" id="btn-add-task" style="width:auto; padding:0 18px; white-space:nowrap;">+ Add</button>
+      </div>
+
+      <div class="task-list" id="daily-task-list"></div>
+    </div>
+
     <!-- ==================== VIEW 3: YPT STUDY ROOMS ==================== -->
     <div id="view-rooms" class="view">
       <div class="topbar">
@@ -1447,6 +1538,15 @@
               <select class="form-select" id="set-calendar"><option value="shamsi">Shamsi (Jalali)</option><option value="gregorian">Gregorian</option></select>
             </div>
           </div>
+          <div class="form-group" style="margin-top:10px;">
+            <label class="form-label">Visual Pattern (الگوی ظاهری)</label>
+            <select class="form-select" id="set-appearance-pattern">
+              <option value="gradient">✨ Sunset Gradient (Default)</option>
+              <option value="aurora">🌌 Aurora Mesh Glow</option>
+              <option value="neon">⚡ Crisp Neon Rim</option>
+              <option value="pastel">🌸 Soft Matte Pastel</option>
+            </select>
+          </div>
         </div>
 
         <div class="card">
@@ -1512,17 +1612,21 @@
           </div>
         </div>
 
-        <div class="version-footer">Studydoro V6.2 • Pomodoro-Only End & Save, Live Top Notif & Cycle Sound Fix</div>
+        <div class="version-footer">Studydoro V6.3 • Account Deduplication, Daily Tasks (10/Day) & Richer Themes</div>
       </div>
     </div>
   </div>
 
   <!-- ==================== 4-TAB BOTTOM NAVIGATION ==================== -->
   <nav class="bottom-nav">
-    <div class="bottom-nav-inner">
+    <div class="bottom-nav-inner" style="grid-template-columns: repeat(5, 1fr);">
       <button class="nav-item active" data-nav="timer" title="Timer">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M9 2h6"/></svg>
         <span class="nav-lbl">Timer</span>
+      </button>
+      <button class="nav-item" data-nav="tasks" title="Daily Tasks">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        <span class="nav-lbl">Tasks</span>
       </button>
       <button class="nav-item" data-nav="stats" title="Progress">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>
@@ -1978,7 +2082,8 @@
     const SWATCHES = ['#ff6b1a', '#22c55e', '#3b82f6', '#a855f7', '#ec4899', '#eab308', '#06b6d4', '#ef4444'];
     const RING_SWATCHES = [
       '#ff7a45', '#22c55e', '#3b82f6', '#a855f7', '#ec4899', '#06b6d4', '#eab308',
-      '#10b981', '#6366f1', '#f43f5e', '#14b8a6', '#8b5cf6', '#f97316', '#e5e7eb'
+      '#10b981', '#6366f1', '#f43f5e', '#14b8a6', '#8b5cf6', '#f97316', '#e5e7eb',
+      '#38bdf8', '#fb7185', '#a3e635', '#f59e0b', '#c084fc', '#2dd4bf'
     ];
     const RING_GRAD_PAIRS = {
       '#ff7a45': { name: 'Sunset Coral → Sky', start: '#ff7a45', mid: '#d6988f', end: '#56b4e9' },
@@ -1994,7 +2099,13 @@
       '#f43f5e': { name: 'Crimson → Amber', start: '#f43f5e', mid: '#fb7185', end: '#fbbf24' },
       '#14b8a6': { name: 'Teal Oasis → Gold', start: '#14b8a6', mid: '#38bdf8', end: '#fde047' },
       '#8b5cf6': { name: 'Cyberpunk Neon', start: '#8b5cf6', mid: '#d946ef', end: '#06b6d4' },
-      '#e5e7eb': { name: 'Nordic Silver', start: '#f8fafc', mid: '#94a3b8', end: '#64748b' }
+      '#e5e7eb': { name: 'Nordic Silver', start: '#f8fafc', mid: '#94a3b8', end: '#64748b' },
+      '#38bdf8': { name: 'Glacier Blue → Mint', start: '#38bdf8', mid: '#22d3ee', end: '#34d399' },
+      '#fb7185': { name: 'Rose Quartz → Peach', start: '#fb7185', mid: '#f472b6', end: '#fdba74' },
+      '#a3e635': { name: 'Matcha Lime → Teal', start: '#a3e635', mid: '#4ade80', end: '#14b8a6' },
+      '#f59e0b': { name: 'Amber Flame → Ruby', start: '#f59e0b', mid: '#f97316', end: '#ef4444' },
+      '#c084fc': { name: 'Lavender Mist → Sky', start: '#c084fc', mid: '#a78bfa', end: '#60a5fa' },
+      '#2dd4bf': { name: 'Aqua Reef → Indigo', start: '#2dd4bf', mid: '#06b6d4', end: '#6366f1' }
     };
 
     const DEFAULT_TAGS = [
@@ -2008,7 +2119,7 @@
       pomoFocusMin: 25, pomoShortMin: 5, pomoLongMin: 15, pomoCycles: 4,
       timerDefaultMin: 30, dailyGoalMin: 420, dailyGoalPages: 30, calendar: 'shamsi', theme: 'dark',
       selectedTagId: 'tag_study', ringColor: '#ff7a45', dayStartHour: 0,
-      overtimeEnabled: false, autoStartBreak: false, alertSound: 'beep_1s', chartType: 'line',
+      overtimeEnabled: false, autoStartBreak: false, alertSound: 'beep_1s', chartType: 'line', appearancePattern: 'gradient',
       lastBackupAt: 0, backupBannerDismissedAt: 0
     };
 
@@ -2519,6 +2630,7 @@
       document.querySelectorAll('.nav-item').forEach((n) => n.classList.toggle('active', n.dataset.nav === viewName));
       window.scrollTo(0, 0);
       if (viewName === 'timer') renderTimerView();
+      else if (viewName === 'tasks') renderTasksView();
       else if (viewName === 'stats') { periodAnchor = getStudyNowDate(); renderStatsView(); }
       else if (viewName === 'rooms') {
         renderRoomsView();
@@ -2530,6 +2642,7 @@
 
     function renderAllCurrent() {
       renderTimerView();
+      if (currentView === 'tasks') renderTasksView();
       if (currentView === 'stats') renderStatsView();
       if (currentView === 'rooms') renderRoomsView();
       if (currentView === 'settings') populateSettingsView();
@@ -2549,6 +2662,7 @@
 
     function applyTheme() {
       document.documentElement.setAttribute('data-theme', settings.theme);
+      document.documentElement.setAttribute('data-pattern', settings.appearancePattern || 'gradient');
       document.getElementById('meta-theme').setAttribute('content', settings.theme === 'dark' ? '#090a0e' : '#f2f4f9');
       const btn = document.getElementById('btn-theme');
       btn.innerHTML = settings.theme === 'dark'
@@ -3247,6 +3361,7 @@
       const wk = getMyWeekStats();
       return {
         userId: roomState.userId,
+        accountUsername: (accountState && accountState.username) ? String(accountState.username).trim().toLowerCase() : '',
         name: roomState.userName || 'Student',
         gender: roomState.gender || 'auto',
         todayKey: getStudyDayKey(Date.now()),
@@ -3335,15 +3450,67 @@
           const merged = {};
           const MEMBER_TTL_MS = 36 * 3600 * 1000;
           const nowTs = Date.now();
+          const myAccountKey = accountState && accountState.username ? String(accountState.username).trim().toLowerCase() : '';
+
+          const getMemberIdentityKey = (m) => {
+            if (!m) return '';
+            const acc = String(m.accountUsername || m.username || '').trim().toLowerCase();
+            if (acc) return `acc:${acc}`;
+            const nm = String(m.name || '').trim().toLowerCase();
+            if (myAccountKey && nm === myAccountKey) return `acc:${myAccountKey}`;
+            return `uid:${String(m.userId || '')}`;
+          };
+
+          const shouldReplaceMember = (prev, cand) => {
+            if (!prev) return true;
+            if (cand.userId === roomState.userId && prev.userId !== roomState.userId) return true;
+            if (prev.userId === roomState.userId && cand.userId !== roomState.userId) return false;
+            const prevStudying = Boolean(prev.isStudying);
+            const candStudying = Boolean(cand.isStudying);
+            if (candStudying !== prevStudying) return candStudying;
+            const prevSeen = Number(prev.lastSeen || 0);
+            const candSeen = Number(cand.lastSeen || 0);
+            if (Math.abs(candSeen - prevSeen) > 4000) return candSeen > prevSeen;
+            return Number(cand.todaySec || 0) >= Number(prev.todaySec || 0);
+          };
+
           if (Array.isArray(memRows)) {
             memRows.forEach((row) => {
               if (!row || !row.user_id || !row.data) return;
               const seenTs = Number(row.last_seen || row.data.lastSeen || 0);
               if (row.user_id !== roomState.userId && seenTs > 0 && (nowTs - seenTs > MEMBER_TTL_MS)) return;
-              merged[row.user_id] = row.data;
+              const cand = { ...row.data, userId: row.data.userId || row.user_id, lastSeen: seenTs || Number(row.data.lastSeen || 0) };
+              const idKey = getMemberIdentityKey(cand);
+              if (!idKey) return;
+              if (shouldReplaceMember(merged[idKey], cand)) {
+                merged[idKey] = cand;
+              }
             });
           }
-          merged[roomState.userId] = me;
+
+          const myIdKey = getMemberIdentityKey(me);
+          // Clean up any stale entries belonging to the same userId or same account identity
+          Object.keys(merged).forEach((k) => {
+            const entry = merged[k];
+            if (!entry) return;
+            const sameUid = entry.userId === roomState.userId;
+            const sameAcc = myIdKey && getMemberIdentityKey(entry) === myIdKey;
+            if (sameUid || sameAcc) delete merged[k];
+          });
+          // Also remove stale cloud rows for the same account under different user_id so duplicate tiles never reappear
+          if (myAccountKey && Array.isArray(memRows)) {
+            memRows.forEach((row) => {
+              if (!row || !row.user_id || row.user_id === roomState.userId || !row.data) return;
+              const rAcc = String(row.data.accountUsername || row.data.username || row.data.name || '').trim().toLowerCase();
+              if (rAcc === myAccountKey) {
+                fetch(`${base}/rest/v1/room_members?room_code=eq.${codeEnc}&user_id=eq.${encodeURIComponent(row.user_id)}`, {
+                  method: 'DELETE',
+                  headers: sbHeaders({ 'Prefer': 'return=minimal' })
+                }).catch(() => {});
+              }
+            });
+          }
+          merged[myIdKey || roomState.userId] = me;
           roomState.members = merged;
           // Check incoming YPT Wake Up / Let's Study nudges addressed to me
           Object.values(merged).forEach((mem) => {
@@ -3467,7 +3634,19 @@
 
       const todayKey = getStudyDayKey(Date.now());
       const now = Date.now();
-      const membersArr = Object.values(roomState.members).map((m) => {
+      const myAccLower = (accountState && accountState.username) ? String(accountState.username).trim().toLowerCase() : '';
+      const dedupMap = new Map();
+      Object.values(roomState.members).forEach((rawM) => {
+        if (!rawM) return;
+        const accK = String(rawM.accountUsername || rawM.username || '').trim().toLowerCase();
+        const nmK = String(rawM.name || '').trim().toLowerCase();
+        const k = accK ? `acc:${accK}` : ((myAccLower && nmK === myAccLower) ? `acc:${myAccLower}` : `uid:${String(rawM.userId || '')}`);
+        const prev = dedupMap.get(k);
+        if (!prev || rawM.userId === roomState.userId || Number(rawM.lastSeen || 0) >= Number(prev.lastSeen || 0)) {
+          dedupMap.set(k, rawM);
+        }
+      });
+      const membersArr = [...dedupMap.values()].map((m) => {
         const isMe = m.userId === roomState.userId;
         const sameDay = m.todayKey === todayKey;
         const baseSec = sameDay ? (m.todaySec || 0) : 0;
@@ -4603,6 +4782,8 @@
       document.getElementById('set-day-start').value = String(settings.dayStartHour || 0);
       document.getElementById('set-calendar').value = settings.calendar;
       document.getElementById('set-theme').value = settings.theme;
+      const patSel = document.getElementById('set-appearance-pattern');
+      if (patSel) patSel.value = settings.appearancePattern || 'gradient';
     }
 
     function autoSaveSettings() {
@@ -4620,6 +4801,8 @@
       settings.dayStartHour = clamp(document.getElementById('set-day-start').value, 0, 6, 0);
       settings.calendar = document.getElementById('set-calendar').value;
       settings.theme = document.getElementById('set-theme').value;
+      const patSel = document.getElementById('set-appearance-pattern');
+      if (patSel) settings.appearancePattern = patSel.value || 'gradient';
       saveSettings(); applyTheme();
 
       if (!active.running && active.elapsedBeforePauseSec === 0) {
@@ -4632,7 +4815,7 @@
     }
 
     ['set-overtime', 'set-auto-break', 'set-alert-sound', 'set-pomo-focus', 'set-pomo-short', 'set-pomo-long',
-     'set-pomo-cycles', 'set-timer-default', 'set-daily-goal', 'set-daily-pages-goal', 'set-day-start', 'set-calendar', 'set-theme']
+     'set-pomo-cycles', 'set-timer-default', 'set-daily-goal', 'set-daily-pages-goal', 'set-day-start', 'set-calendar', 'set-theme', 'set-appearance-pattern']
       .forEach((id) => document.getElementById(id).addEventListener('change', autoSaveSettings));
 
     document.getElementById('set-alert-sound').addEventListener('change', () => {
@@ -4917,7 +5100,7 @@
       const a = document.createElement('a'); a.href = url; a.download = filename; document.body.appendChild(a); a.click(); a.remove();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
     }
-    const buildBackupPayload = () => JSON.stringify({ app: 'Studydoro', version: 6.2, exportedAt: Date.now(), settings, tags, sessions }, null, 2);
+    const buildBackupPayload = () => JSON.stringify({ app: 'Studydoro', version: 6.3, exportedAt: Date.now(), settings, tags, sessions }, null, 2);
 
     async function shareOrDownloadBackup() {
       const filename = `studydoro-backup-${getLocalDayKey(new Date())}.json`, content = buildBackupPayload();
@@ -5351,7 +5534,9 @@
           accountState.passHash = passHash;
           accountState.dirty = true;
           saveAccount();
-          if (!roomState.userName) { roomState.userName = username; saveRoom(); }
+          if (!roomState.userName) { roomState.userName = username; }
+          saveRoom();
+          if (roomState.roomCode) { window.__studydoroLastRoomSig = ''; syncRoomPresence(true); }
           const syncedOk = await syncCloudAccount(false);
           closeModal('modal-account');
           showToast(syncedOk
@@ -5363,7 +5548,9 @@
           accountState.username = username;
           accountState.passHash = passHash;
           saveAccount();
-          if (!roomState.userName) { roomState.userName = username; saveRoom(); }
+          if (!roomState.userName) { roomState.userName = username; }
+          saveRoom();
+          if (roomState.roomCode) { window.__studydoroLastRoomSig = ''; syncRoomPresence(true); }
           mergeCloudAndLocalData(existing.data || {}, true);
           const syncedOk = await syncCloudAccount(false);
           closeModal('modal-account');
@@ -5686,6 +5873,137 @@
     };
 
     document.addEventListener('pointerdown', () => { unlockSharedAudio(); }, { passive: true });
+    const TASKS_KEY = 'studydoro_daily_tasks_v1';
+    const MAX_DAILY_TASKS = 10;
+
+    function loadTodayTasks() {
+      const todayKey = getStudyDayKey(Date.now());
+      const raw = loadJSON(TASKS_KEY, null);
+      if (!raw || typeof raw !== 'object' || raw.dayKey !== todayKey || !Array.isArray(raw.items)) {
+        const fresh = { dayKey: todayKey, items: [] };
+        saveJSON(TASKS_KEY, fresh);
+        return fresh.items;
+      }
+      return raw.items.slice(0, MAX_DAILY_TASKS);
+    }
+
+    function saveTodayTasks(items) {
+      const todayKey = getStudyDayKey(Date.now());
+      const clean = (Array.isArray(items) ? items : []).slice(0, MAX_DAILY_TASKS);
+      saveJSON(TASKS_KEY, { dayKey: todayKey, items: clean });
+    }
+
+    function renderTasksView() {
+      const dateSub = document.getElementById('tasks-date-sub');
+      if (dateSub) dateSub.textContent = formatDate(getStudyNowDate(), settings.calendar).toUpperCase();
+
+      const items = loadTodayTasks();
+      const total = items.length;
+      const doneCnt = items.filter((t) => Boolean(t.done)).length;
+      const pct = total > 0 ? Math.round((doneCnt / total) * 100) : 0;
+
+      const countPill = document.getElementById('tasks-count-pill');
+      const barEl = document.getElementById('tasks-progress-bar');
+      const sumEl = document.getElementById('tasks-done-summary');
+      const addBtn = document.getElementById('btn-add-task');
+      const inpEl = document.getElementById('new-task-input');
+
+      if (countPill) countPill.textContent = `${total} / ${MAX_DAILY_TASKS}`;
+      if (barEl) barEl.style.width = `${pct}%`;
+      if (sumEl) sumEl.textContent = `${doneCnt} of ${total} completed`;
+      if (addBtn) {
+        addBtn.disabled = total >= MAX_DAILY_TASKS;
+        addBtn.style.opacity = total >= MAX_DAILY_TASKS ? '0.55' : '1';
+      }
+      if (inpEl) {
+        inpEl.placeholder = total >= MAX_DAILY_TASKS
+          ? 'حداکثر ۱۰ تسک روزانه تکمیل شده است'
+          : 'تسک جدید امروز را بنویس... (مثلاً مرور فصل ۳)';
+      }
+
+      const listEl = document.getElementById('daily-task-list');
+      if (!listEl) return;
+
+      if (total === 0) {
+        listEl.innerHTML = `<div class="empty-state">هنوز تسکی برای امروز ثبت نشده است.<br/><span style="font-size:12px;">تا ۱۰ تسک روزانه بنویس؛ فردا خودکار ریست می‌شود.</span></div>`;
+        return;
+      }
+
+      listEl.innerHTML = items.map((t, idx) => `
+        <div class="task-item ${t.done ? 'done' : ''}" data-tid="${escapeHtml(t.id)}">
+          <button type="button" class="task-check-btn" data-toggle-task="${escapeHtml(t.id)}" title="Toggle done">${t.done ? '✓' : ''}</button>
+          <div class="task-title-txt" dir="auto"><span style="color:var(--text-muted); font-size:11px; font-weight:700; margin-right:5px;">${idx + 1}.</span>${escapeHtml(t.title)}</div>
+          <button type="button" class="task-del-btn" data-del-task="${escapeHtml(t.id)}" title="Delete task">✕</button>
+        </div>
+      `).join('');
+
+      listEl.querySelectorAll('[data-toggle-task]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const cur = loadTodayTasks();
+          const target = cur.find((x) => x.id === btn.dataset.toggleTask);
+          if (!target) return;
+          target.done = !target.done;
+          saveTodayTasks(cur);
+          haptic(6);
+          renderTasksView();
+        });
+      });
+
+      listEl.querySelectorAll('[data-del-task]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const next = loadTodayTasks().filter((x) => x.id !== btn.dataset.delTask);
+          saveTodayTasks(next);
+          haptic(6);
+          renderTasksView();
+        });
+      });
+    }
+
+    function addDailyTaskFromInput() {
+      const inp = document.getElementById('new-task-input');
+      if (!inp) return;
+      const title = inp.value.trim().slice(0, 120);
+      if (!title) return;
+      const cur = loadTodayTasks();
+      if (cur.length >= MAX_DAILY_TASKS) {
+        showToast('حداکثر ۱۰ تسک در روز مجاز است');
+        return;
+      }
+      cur.push({
+        id: 'tsk_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
+        title,
+        done: false
+      });
+      saveTodayTasks(cur);
+      inp.value = '';
+      haptic(8);
+      renderTasksView();
+    }
+
+    document.getElementById('btn-add-task').addEventListener('click', addDailyTaskFromInput);
+    document.getElementById('new-task-input').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') { e.preventDefault(); addDailyTaskFromInput(); }
+    });
+    document.getElementById('btn-clear-done-tasks').addEventListener('click', () => {
+      const cur = loadTodayTasks();
+      const remaining = cur.filter((x) => !x.done);
+      if (remaining.length === cur.length) { showToast('تسک انجام‌شده‌ای برای حذف نیست'); return; }
+      saveTodayTasks(remaining);
+      haptic(8);
+      renderTasksView();
+      showToast('تسک‌های انجام‌شده پاک شدند');
+    });
+
+    // Check daily task reset on 30s interval in case day rolls over while app stays open
+    setInterval(() => {
+      const stored = loadJSON(TASKS_KEY, null);
+      const todayKey = getStudyDayKey(Date.now());
+      if (stored && stored.dayKey && stored.dayKey !== todayKey) {
+        loadTodayTasks();
+        if (currentView === 'tasks') renderTasksView();
+      }
+    }, 30000);
+
     if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
 
     applyTheme();
