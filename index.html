@@ -1326,7 +1326,7 @@
 
       <div class="tasks-hero-card">
         <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
-          <strong style="font-size:14px;">چک‌لیست امروز (حداکثر ۱۰ مورد)</strong>
+          <strong style="font-size:14px;">Today's Checklist (Max 10)</strong>
           <span id="tasks-count-pill" style="font-size:12px; font-weight:800; color:var(--ring-color); font-variant-numeric:tabular-nums;">0 / 10</span>
         </div>
         <div class="goal-bar-wrap" style="margin-top:8px; margin-bottom:0;">
@@ -1339,7 +1339,7 @@
       </div>
 
       <div class="tasks-add-row">
-        <input class="form-input" id="new-task-input" dir="auto" maxlength="120" placeholder="تسک جدید امروز را بنویس... (مثلاً مرور فصل ۳)" autocomplete="off" />
+        <input class="form-input" id="new-task-input" dir="auto" maxlength="120" placeholder="Add a new task for today... (e.g. Review Chapter 3)" autocomplete="off" />
         <button type="button" class="btn-primary" id="btn-add-task" style="width:auto; padding:0 18px; white-space:nowrap;">+ Add</button>
       </div>
 
@@ -1482,7 +1482,7 @@
               <div class="empty-state" style="padding:28px 10px;">Loading messages...</div>
             </div>
             <div class="chat-input-row">
-              <input class="chat-input" id="room-chat-input" dir="auto" maxlength="300" placeholder="پیام بنویس... / Write a message..." autocomplete="off" />
+              <input class="chat-input" id="room-chat-input" dir="auto" maxlength="300" placeholder="Write a message..." autocomplete="off" />
               <button type="button" class="chat-send-btn" id="btn-chat-send">Send</button>
             </div>
           </div>
@@ -1539,7 +1539,7 @@
             </div>
           </div>
           <div class="form-group" style="margin-top:10px;">
-            <label class="form-label">Visual Pattern (الگوی ظاهری)</label>
+            <label class="form-label">Visual Pattern</label>
             <select class="form-select" id="set-appearance-pattern">
               <option value="gradient">✨ Sunset Gradient (Default)</option>
               <option value="aurora">🌌 Aurora Mesh Glow</option>
@@ -1612,7 +1612,7 @@
           </div>
         </div>
 
-        <div class="version-footer">Studydoro V6.3 • Account Deduplication, Daily Tasks (10/Day) & Richer Themes</div>
+        <div class="version-footer">Studydoro V6.4 • Full English UI, Background Worker Timer & Native Notif Bridge</div>
       </div>
     </div>
   </div>
@@ -1820,7 +1820,7 @@
             <input class="form-input" id="new-tag-name" placeholder="e.g. Zanan1, Zanan2..." maxlength="32" />
           </div>
           <div class="form-group">
-            <label class="form-label">Parent Tag (زیرمجموعه)</label>
+            <label class="form-label">Parent Tag (Sub-tag)</label>
             <select class="form-select" id="new-tag-parent"><option value="">— Main Tag —</option></select>
           </div>
         </div>
@@ -1942,18 +1942,18 @@
 
   <div class="pages-popup" id="pages-popup" role="dialog" aria-label="Pages read">
     <div class="pages-popup-head">
-      <span>📖 چند صفحه خوندی؟ (اختیاری)</span>
+      <span>📖 Pages read? (optional)</span>
       <svg class="ring-fade-svg" viewBox="0 0 28 28" id="pages-ring-svg">
         <circle cx="14" cy="14" r="10" fill="none" stroke="var(--border)" stroke-width="2.5" opacity="0.35"/>
         <circle id="pages-ring-circle" cx="14" cy="14" r="10" fill="none" stroke="var(--ring-color)" stroke-width="2.8" stroke-linecap="round" transform="rotate(-90 14 14)"/>
       </svg>
     </div>
     <div class="pages-popup-body">
-      <input type="number" class="pages-mini-input" id="pages-popup-input" min="1" max="999" placeholder="صفحه" inputmode="numeric" />
+      <input type="number" class="pages-mini-input" id="pages-popup-input" min="1" max="999" placeholder="Pages" inputmode="numeric" />
       <button type="button" class="pages-chip-btn" data-add-pg="1">+1</button>
       <button type="button" class="pages-chip-btn" data-add-pg="5">+5</button>
       <button type="button" class="pages-chip-btn" data-add-pg="10">+10</button>
-      <button type="button" class="pages-save-btn" id="btn-pages-popup-save">ثبت</button>
+      <button type="button" class="pages-save-btn" id="btn-pages-popup-save">Save</button>
     </div>
   </div>
 
@@ -2615,7 +2615,7 @@
         s.updatedAt = Date.now();
         saveSessions();
         renderAllCurrent();
-        showToast(`ثبت شد: ${p} صفحه`);
+        showToast(`Saved: ${p} pages`);
       }
       closePagesPopupImmediate();
     }
@@ -3295,8 +3295,7 @@
       const femaleHints = [
         'sara', 'zahra', 'fatemeh', 'maryam', 'nazanin', 'parisa', 'mahsa', 'tara',
         'hana', 'helia', 'dorsa', 'kimia', 'mahtab', 'negar', 'niloofar', 'elham',
-        'shirin', 'leila', 'sanaz', 'bahar', 'setareh', 'yasaman', 'reyhaneh', 'zeinab',
-        'سارا', 'زهرا', 'فاطمه', 'مریم', 'نازنین', 'مهسا', 'تارا', 'هانا', 'نگار', 'نیلوفر', 'الهام', 'لیلا', 'بهار', 'ستاره'
+        'shirin', 'leila', 'sanaz', 'bahar', 'setareh', 'yasaman', 'reyhaneh', 'zeinab'
       ];
       if (femaleHints.some((h) => clean === h || clean.startsWith(h + ' '))) return 'girl';
       return 'boy';
@@ -5100,7 +5099,7 @@
       const a = document.createElement('a'); a.href = url; a.download = filename; document.body.appendChild(a); a.click(); a.remove();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
     }
-    const buildBackupPayload = () => JSON.stringify({ app: 'Studydoro', version: 6.3, exportedAt: Date.now(), settings, tags, sessions }, null, 2);
+    const buildBackupPayload = () => JSON.stringify({ app: 'Studydoro', version: 6.4, exportedAt: Date.now(), settings, tags, sessions }, null, 2);
 
     async function shareOrDownloadBackup() {
       const filename = `studydoro-backup-${getLocalDayKey(new Date())}.json`, content = buildBackupPayload();
@@ -5917,15 +5916,15 @@
       }
       if (inpEl) {
         inpEl.placeholder = total >= MAX_DAILY_TASKS
-          ? 'حداکثر ۱۰ تسک روزانه تکمیل شده است'
-          : 'تسک جدید امروز را بنویس... (مثلاً مرور فصل ۳)';
+          ? 'Maximum 10 daily tasks reached'
+          : 'Add a new task for today... (e.g. Review Chapter 3)';
       }
 
       const listEl = document.getElementById('daily-task-list');
       if (!listEl) return;
 
       if (total === 0) {
-        listEl.innerHTML = `<div class="empty-state">هنوز تسکی برای امروز ثبت نشده است.<br/><span style="font-size:12px;">تا ۱۰ تسک روزانه بنویس؛ فردا خودکار ریست می‌شود.</span></div>`;
+        listEl.innerHTML = `<div class="empty-state">No tasks added for today yet.<br/><span style="font-size:12px;">Add up to 10 daily tasks; they auto-reset tomorrow.</span></div>`;
         return;
       }
 
@@ -5966,7 +5965,7 @@
       if (!title) return;
       const cur = loadTodayTasks();
       if (cur.length >= MAX_DAILY_TASKS) {
-        showToast('حداکثر ۱۰ تسک در روز مجاز است');
+        showToast('Maximum 10 daily tasks allowed');
         return;
       }
       cur.push({
@@ -5987,11 +5986,11 @@
     document.getElementById('btn-clear-done-tasks').addEventListener('click', () => {
       const cur = loadTodayTasks();
       const remaining = cur.filter((x) => !x.done);
-      if (remaining.length === cur.length) { showToast('تسک انجام‌شده‌ای برای حذف نیست'); return; }
+      if (remaining.length === cur.length) { showToast('No completed tasks to clear'); return; }
       saveTodayTasks(remaining);
       haptic(8);
       renderTasksView();
-      showToast('تسک‌های انجام‌شده پاک شدند');
+      showToast('Completed tasks cleared');
     });
 
     // Check daily task reset on 30s interval in case day rolls over while app stays open
@@ -6003,6 +6002,87 @@
         if (currentView === 'tasks') renderTasksView();
       }
     }, 30000);
+
+    // ==================== BACKGROUND-SAFE WORKER TICKER & NATIVE BRIDGE ====================
+    // Web Worker timer avoids browser background-tab 1-minute throttling in PWA
+    try {
+      const workerBlob = new Blob([
+        'setInterval(() => postMessage("tick"), 1000);'
+      ], { type: 'application/javascript' });
+      const bgWorker = new Worker(URL.createObjectURL(workerBlob));
+      bgWorker.onmessage = () => {
+        if (active && active.running) {
+          checkCompletion();
+          updateStickyTopNotification(false);
+        }
+      };
+    } catch {}
+
+    // Native Capacitor LocalNotifications bridge (active when running inside Android/iOS APK)
+    (function initNativeNotificationBridge() {
+      const cap = window.Capacitor;
+      const ln = cap && cap.Plugins && cap.Plugins.LocalNotifications;
+      if (!cap || !ln || !cap.isNativePlatform || !cap.isNativePlatform()) return;
+
+      ln.requestPermissions().catch(() => {});
+
+      const origSticky = updateStickyTopNotification;
+      updateStickyTopNotification = function(force = false) {
+        try {
+          const elapsed = getElapsedSec();
+          const isIdle = !active.running && elapsed === 0;
+          if (isIdle) {
+            ln.cancel({ notifications: [{ id: 1001 }] }).catch(() => {});
+          } else {
+            const tagObj = getTag(settings.selectedTagId);
+            const tagLabel = getTagFullLabel(tagObj);
+            let title = 'Studydoro';
+            let body = '';
+            if (active.mode === 'pomodoro') {
+              const rem = Math.max(0, active.targetSec - elapsed);
+              title = active.phase === 'focus'
+                ? (active.running ? `🍅 Focus • ${formatTimerText(rem)}` : `⏸ Focus Paused • ${formatTimerText(rem)}`)
+                : (active.running ? `☕ Break • ${formatTimerText(rem)}` : `⏸ Break Paused • ${formatTimerText(rem)}`);
+              body = `${tagLabel} • Cycle ${active.cycle}/${settings.pomoCycles}`;
+            } else if (active.mode === 'timer') {
+              const rem = Math.max(0, active.targetSec - elapsed);
+              title = active.running ? `⏳ Timer • ${formatTimerText(rem)}` : `⏸ Timer Paused • ${formatTimerText(rem)}`;
+              body = `${tagLabel} • Countdown active`;
+            } else {
+              title = active.running ? `⏱ Stopwatch • ${formatTimerText(elapsed)}` : `⏸ Stopwatch Paused • ${formatTimerText(elapsed)}`;
+              body = `${tagLabel} • Counting up`;
+            }
+            ln.schedule({
+              notifications: [{
+                id: 1001,
+                title,
+                body,
+                ongoing: Boolean(active.running),
+                autoCancel: false,
+                silent: true
+              }]
+            }).catch(() => {});
+          }
+        } catch {}
+        origSticky(force);
+      };
+
+      const origBgAlert = sendBackgroundAlert;
+      sendBackgroundAlert = function(title, body) {
+        try {
+          ln.schedule({
+            notifications: [{
+              id: Math.floor(2000 + (Date.now() % 7000)),
+              title: title || 'Studydoro',
+              body: body || 'Session complete!',
+              sound: settings.alertSound === 'none' ? undefined : 'beep.wav',
+              schedule: { at: new Date(Date.now() + 80) }
+            }]
+          }).catch(() => {});
+        } catch {}
+        origBgAlert(title, body);
+      };
+    })();
 
     if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
 
