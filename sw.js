@@ -1,9 +1,11 @@
-const CACHE_NAME = 'studydoro-v6.3';
+const CACHE_NAME = 'studydoro-v6.4';
 const CORE_ASSETS = ['./', './index.html', './manifest.json', './icon.svg', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(CORE_ASSETS)).then(() => self.skipWaiting())
+    caches.open(CACHE_NAME)
+      .then((cache) => cache.addAll(CORE_ASSETS))
+      .then(() => self.skipWaiting())
   );
 });
 
@@ -20,26 +22,30 @@ self.addEventListener('fetch', (e) => {
   const url = new URL(e.request.url);
   if (url.origin !== location.origin) return;
 
-  if (e.request.mode === 'navigate') {
+  // Always prefer fresh network response for navigation & HTML so live updates apply promptly
+  if (e.request.mode === 'navigate' || url.pathname.endsWith('.html')) {
     e.respondWith(
       fetch(e.request)
         .then((res) => {
-          const copy = res.clone();
-          caches.open(CACHE_NAME).then((c) => c.put(e.request, copy));
+          if (res && res.status === 200) {
+            const copy = res.clone();
+            caches.open(CACHE_NAME).then((c) => c.put(e.request, copy)).catch(() => {});
+          }
           return res;
         })
-        .catch(() => caches.match('./index.html'))
+        .catch(() => caches.match(e.request).then((cached) => cached || caches.match('./index.html')))
     );
     return;
   }
 
+  // Stale-while-revalidate for static assets so updates don't stay stuck behind old cache
   e.respondWith(
     caches.match(e.request).then((cached) => {
       const net = fetch(e.request)
         .then((res) => {
           if (res && res.status === 200) {
             const copy = res.clone();
-            caches.open(CACHE_NAME).then((c) => c.put(e.request, copy));
+            caches.open(CACHE_NAME).then((c) => c.put(e.request, copy)).catch(() => {});
           }
           return res;
         })
